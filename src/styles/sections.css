@@ -3991,6 +3991,31 @@
     margin: 0;
 }
 
+/* Nota de status e CTA da secao de produto (Vinnx Automacao).
+   Mesmas proporcoes do restante da home: nota no tamanho do texto de card,
+   botao no tamanho do CTA do hero. */
+.offer-section-note {
+    max-width: 560px;
+    margin: 28px auto 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(228, 234, 245, 0.5);
+}
+
+.offer-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.offer-cta-row .btn-primary {
+    padding: 14px 36px;
+    font-size: var(--font-size-base);
+}
+
 .service-features {
     list-style: none;
     padding: 0;
@@ -4355,9 +4380,11 @@
     color: #edf2ff;
 }
 
+/* 0.45 dava 3.91:1 sobre o fundo #090909, abaixo do minimo AA de 4.5:1
+   para texto pequeno. 0.55 sobe para ~5.3:1 sem clarear demais o rotulo. */
 .testimonial-author span {
     font-size: 11px;
-    color: rgba(228, 234, 245, 0.45);
+    color: rgba(228, 234, 245, 0.55);
 }
 
 @media (max-width: 768px) {

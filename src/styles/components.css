@@ -550,7 +550,7 @@
     line-height: 1.6;
 }
 
-.footer-column h4 {
+.footer-column .footer-column-title {
     font-size: var(--font-size-sm);
     font-weight: 600;
     color: var(--color-text);
@@ -579,8 +579,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: var(--font-size-xs);
-    color: var(--color-gray-600);
+    /* Carrega razao social e CNPJ: precisa passar no contraste AA. */
+    font-size: 11px;
+    color: var(--color-gray-500);
     background: #000;
 }
 
@@ -596,6 +597,74 @@
 
 .footer-socials a:hover {
     color: var(--color-primary);
+}
+
+/* Pular para o conteudo (WCAG 2.4.1). Invisivel ate receber foco por teclado:
+   a navbar e, nas paginas legais, um sumario de ate 22 itens vem antes do
+   texto - sem isto quem usa teclado ou leitor de tela atravessa tudo de novo
+   a cada pagina. Fica em components.css porque vale para as 6 paginas. */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 10px 18px;
+    border-radius: 0 0 var(--radius-md) 0;
+    background: var(--color-primary);
+    color: #000;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* Foco visivel para teclado.
+   base.css zera o outline de a/button/[role=button] para tirar o realce azul
+   do navegador, o que apagava tambem o indicador de foco. Estas regras tem
+   especificidade maior e vem depois, entao devolvem o indicador onde ele
+   importa - navbar, menu mobile e rodape - em TODAS as paginas, ja que
+   components.css e carregado tanto pela home quanto pelas paginas internas. */
+.navbar a:focus-visible,
+.navbar-cta:focus-visible,
+.navbar-hamburger:focus-visible,
+.navbar-mobile-sheet a:focus-visible,
+.site-footer a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* Identificacao empresarial (razao social + CNPJ) */
+.footer-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: var(--space-2);
+    font-size: var(--font-size-xs);
+    line-height: 1.65;
+    color: var(--color-gray-500);
+}
+
+.footer-identity-name {
+    color: var(--color-gray-400);
+    font-weight: 600;
+}
+
+/* 11px e --color-gray-500 sobre #000 dao ~6.5:1. Com --font-size-xs (9px) e
+   --color-gray-600 o contraste ficava em 3.8:1, abaixo do minimo AA de 4.5:1
+   - e este bloco carrega o aviso de marcas e o CNPJ, que precisam ser lidos. */
+.footer-trademark {
+    max-width: var(--max-width);
+    margin: var(--space-10) auto 0;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--color-gray-500);
+}
+
+.footer-bottom span {
+    line-height: 1.7;
 }
 
 /* ---- Endmark ---- */

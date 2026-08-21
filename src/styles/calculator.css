@@ -646,3 +646,22 @@
         transition: none !important;
     }
 }
+
+/* Aviso de privacidade do campo de WhatsApp do diagnostico */
+.plan-diagnostic-privacy {
+    margin: 0;
+    max-width: 60ch;
+    color: rgba(228, 234, 245, 0.48);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.plan-diagnostic-privacy a {
+    color: rgba(228, 234, 245, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.plan-diagnostic-privacy a:hover {
+    color: var(--color-primary);
+}

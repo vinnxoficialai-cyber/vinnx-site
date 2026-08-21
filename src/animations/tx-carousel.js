@@ -2,12 +2,13 @@
  * Transaction Carousel - Rotating card stack animation
  */
 export function initTxCarousel() {
+    // Dados ficticios de demonstracao. Nao representam clientes nem transacoes reais.
     const transactions = [
-        { name: 'Marcos Vinicius', amount: '+R$95,00', label: 'PIX RECEBIDO', style: 'tx-cyan', icon: 'pix' },
-        { name: 'Paulo Lyra', amount: '+R$50,00', label: 'VENDA FEITA', style: 'tx-green', icon: 'dollar' },
-        { name: 'Gleyse Kelly', amount: '+R$78,00', label: 'NOVO PEDIDO', style: 'tx-orange', icon: 'store' },
-        { name: 'Elon Musk', amount: '+R$50,00', label: 'PIX RECEBIDO', style: 'tx-purple', icon: 'nubank' },
-        { name: 'Mysael Santos', amount: '+R$120,00', label: 'NOVA VENDA', style: 'tx-pink', icon: 'bag' },
+        { name: 'Ana M.', amount: '+R$95,00', label: 'PIX RECEBIDO', style: 'tx-cyan', icon: 'pix' },
+        { name: 'Bruno S.', amount: '+R$50,00', label: 'VENDA FEITA', style: 'tx-green', icon: 'dollar' },
+        { name: 'Carla T.', amount: '+R$78,00', label: 'NOVO PEDIDO', style: 'tx-orange', icon: 'store' },
+        { name: 'Diego R.', amount: '+R$50,00', label: 'PIX RECEBIDO', style: 'tx-purple', icon: 'nubank' },
+        { name: 'Elisa P.', amount: '+R$120,00', label: 'NOVA VENDA', style: 'tx-pink', icon: 'bag' },
     ];
 
     const svgIcons = {

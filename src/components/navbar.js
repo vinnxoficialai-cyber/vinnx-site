@@ -59,6 +59,15 @@ export function initNavbar() {
     mobileMenu.setAttribute('aria-hidden', 'true');
     hamburger.addEventListener('click', toggleMenu);
 
+    // O hamburguer e uma <div role="button">, e nao um <button>: o navegador
+    // nao converte Enter/Espaco em clique sozinho. Sem isto, quem navega por
+    // teclado chega ate ele pelo Tab e nao consegue abrir o menu.
+    hamburger.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        e.preventDefault(); // Espaco rolaria a pagina.
+        toggleMenu();
+    });
+
     // Close on any menu action.
     mobileMenu.querySelectorAll('a, button').forEach((target) => {
         target.addEventListener('click', () => {
