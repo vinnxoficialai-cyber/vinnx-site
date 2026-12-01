@@ -11,7 +11,7 @@
         padding: 8px clamp(12px, 3vw, 28px);
     }
 
-    .navbar-logo { width: clamp(28px, 8.5vw, 36px); height: auto; }
+    .navbar-logo { width: auto; height: clamp(26px, 8vw, 32px); }
     .navbar-brand { gap: clamp(4px, 1.4vw, 7px); }
     .navbar-name { font-size: clamp(21px, 6.6vw, 28px); }
     .navbar-cta { padding-inline: 0; border-inline-start: none; }
