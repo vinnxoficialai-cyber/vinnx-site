@@ -206,6 +206,14 @@
     font-weight: 600;
 }
 .recursos-previa-tela img.recursos-previa-larga { object-fit: contain; object-position: center; }
+/* Enquanto a tela do item baixa, a caixa mostra um brilho correndo no lugar do branco (01/12/2026). */
+.recursos-previa-tela[data-carregando] {
+    background: linear-gradient(100deg, var(--recurso-papel) 30%, color-mix(in srgb, var(--aba-borda) 55%, var(--recurso-papel)) 50%, var(--recurso-papel) 70%) 0 0 / 220% 100%;
+    animation: recursos-previa-carregando 1.1s linear infinite;
+}
+.recursos-previa-tela[data-carregando] img { opacity: 0; }
+@keyframes recursos-previa-carregando { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .recursos-previa-tela[data-carregando] { animation: none; } }
 .recursos-previa[data-com-tela] { cursor: pointer; }
 @media (hover: hover) {
     .recursos-previa[data-com-tela]:hover .recursos-previa-tela img { transform: scale(1.015); }

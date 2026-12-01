@@ -139,7 +139,11 @@ function htmlPartials(publicacao, barberPrevia) {
                     .replaceAll('{{inicioVinnx}}', publicacao && produto?.siteTeste ? institucional : '')
                     .replaceAll('{{paginaBarber}}', publicacao ? paginasPublicas.barber : '/barber')
                     .replaceAll('{{paginaBook}}', publicacao ? paginasPublicas.book : '/book')
-                    .replaceAll('href="/produtos/', 'href="' + (publicacao && produto?.siteTeste ? midiaPublica : '/') + 'produtos/');
+                    .replaceAll('href="/produtos/', 'href="' + (publicacao && produto?.siteTeste ? midiaPublica : '/') + 'produtos/')
+                    // 01/12/2026 (dono, com vídeo: "tem alguns cards que não está aparecendo a foto"): a prévia da cena do
+                    // painel também passa pelo caminho da mídia. Sem ele, em book.vinnxai.fun o "/produtos/..." vai para o
+                    // app do Book, que devolve uma página no lugar da imagem, e a tela ao lado fica em branco.
+                    .replaceAll('data-previa="/produtos/', 'data-previa="' + (publicacao && produto?.siteTeste ? midiaPublica : '/') + 'produtos/');
             },
         },
     };
@@ -181,7 +185,9 @@ export default defineConfig(({ mode }) => {
         throw new Error('A prévia do cadastro do Barber precisa usar um endereço local.');
     }
     return {
-        define: { __HUB_OFERTAS_URL__: JSON.stringify(hub) },
+        // __MIDIA_PRODUTO__: o começo do caminho das imagens que o JavaScript das páginas de produto monta. Publicado, é o
+        // caminho da mídia, que vale no vinnxai.com e no endereço do produto (book.vinnxai.fun); na prévia, a raiz.
+        define: { __HUB_OFERTAS_URL__: JSON.stringify(hub), __MIDIA_PRODUTO__: JSON.stringify(publicacao ? midiaPublica : '/') },
         root: '.',
         publicDir: 'public',
         // MPA: sem isto o dev server devolve a home para qualquer rota desconhecida.

@@ -135,8 +135,45 @@ window.addEventListener('popstate', () => {
 // sua tela ao lado (a imagem da tela ampliada, a prévia da cena do painel ou, sem tela, a ilustração); o clique no item, ou
 // na tela ao lado, abre o mesmo destino de antes.
 if (catalogo.classList.contains('recursos-catalogo-vitrine')) {
-    const ilustracoes = '/produtos/ilustracoes-servicos-barber.svg#';
+    const ilustracoes = __MIDIA_PRODUTO__ + 'produtos/ilustracoes-servicos-barber.svg#';
     const svg = 'http://www.w3.org/2000/svg';
+
+    // 01/12/2026 (dono, com vídeo: "tem alguns cards que não está aparecendo a foto"): a tela de cada item só era baixada
+    // no momento do mouse, e até chegar a caixa ficava em branco. Agora as telas da aba aberta vêm antes (as das outras
+    // abas, ao abrir a aba), a caixa mostra que está carregando e, se a imagem falhar, aparece o desenho do item.
+    function imagemDoItem(item) {
+        if (item.dataset.captura) return document.getElementById(item.dataset.captura)?.querySelector('img')?.getAttribute('src') || '';
+        return item.dataset.previa || '';
+    }
+    const jaPedidas = new Set();
+    const quandoLivre = window.requestIdleCallback ?? (fazer => setTimeout(fazer, 200));
+    function carregarTelasDoPainel(painel) {
+        // Sem disputar com o carregamento da página: espera o navegador ficar livre.
+        quandoLivre(() => {
+            for (const item of painel.querySelectorAll('.recurso-item')) {
+                const endereco = imagemDoItem(item);
+                if (!endereco || jaPedidas.has(endereco)) continue;
+                jaPedidas.add(endereco);
+                const antecipada = new Image();
+                antecipada.decoding = 'async';
+                antecipada.src = endereco;
+            }
+        });
+    }
+    abas.forEach((aba, indice) => aba.addEventListener('click', () => carregarTelasDoPainel(paineis[indice])));
+
+    function desenhoDoItem(item) {
+        const partes = [];
+        if (item.dataset.ilustracao) {
+            const desenho = document.createElementNS(svg, 'svg');
+            desenho.setAttribute('viewBox', '0 0 64 64');
+            const uso = document.createElementNS(svg, 'use');
+            uso.setAttribute('href', ilustracoes + item.dataset.ilustracao);
+            desenho.append(uso);
+            partes.push(desenho);
+        }
+        return partes;
+    }
 
     function mostrarNaVitrine(item) {
         const painel = item.closest('.recursos-painel');
@@ -147,31 +184,35 @@ if (catalogo.classList.contains('recursos-catalogo-vitrine')) {
         let imagem = item.dataset.previa || '';
         let legenda = item.dataset.legenda || item.querySelector('strong').textContent;
         if (item.dataset.captura) {
-            const janela = document.getElementById(item.dataset.captura);
-            imagem = janela?.querySelector('img')?.getAttribute('src') || '';
-            legenda = janela?.querySelector('h4')?.textContent || legenda;
+            legenda = document.getElementById(item.dataset.captura)?.querySelector('h4')?.textContent || legenda;
         }
+        imagem = imagemDoItem(item);
         previa.dataset.alvo = item.id;
         previa.toggleAttribute('data-com-tela', Boolean(item.dataset.captura || item.dataset.cenaAdmin));
+        if (!painel.hidden) carregarTelasDoPainel(painel);
         if (imagem) {
             const img = new Image();
-            // A tela bem mais larga que a vitrine aparece inteira (sem corte nas laterais); as outras, pelo topo.
-            img.addEventListener('load', () => img.classList.toggle('recursos-previa-larga', img.naturalWidth / img.naturalHeight > 1.75));
-            img.src = imagem;
+            const pronta = () => {
+                // A tela bem mais larga que a vitrine aparece inteira (sem corte nas laterais); as outras, pelo topo.
+                img.classList.toggle('recursos-previa-larga', img.naturalWidth / img.naturalHeight > 1.75);
+                tela.removeAttribute('data-carregando');
+            };
+            img.addEventListener('load', pronta);
+            img.addEventListener('error', () => {
+                if (previa.dataset.alvo !== item.id) return;
+                tela.removeAttribute('data-carregando');
+                tela.replaceChildren(...desenhoDoItem(item));
+            });
             img.alt = '';
             img.decoding = 'async';
+            img.src = imagem;
             tela.replaceChildren(img);
+            if (img.complete && img.naturalWidth) pronta();
+            else tela.setAttribute('data-carregando', '');
         } else {
             // 30/11/2026: o item sem tela no Book (emissão externa, a desenvolver) mostra a ilustração e a situação dele.
-            const partes = [];
-            if (item.dataset.ilustracao) {
-                const desenho = document.createElementNS(svg, 'svg');
-                desenho.setAttribute('viewBox', '0 0 64 64');
-                const uso = document.createElementNS(svg, 'use');
-                uso.setAttribute('href', ilustracoes + item.dataset.ilustracao);
-                desenho.append(uso);
-                partes.push(desenho);
-            }
+            tela.removeAttribute('data-carregando');
+            const partes = desenhoDoItem(item);
             const situacao = item.querySelector('.recurso-situacao')?.textContent;
             if (situacao) {
                 const aviso = document.createElement('span');
