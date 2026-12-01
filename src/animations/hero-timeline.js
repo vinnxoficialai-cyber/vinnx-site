@@ -25,6 +25,8 @@ export function initHeroTimeline() {
     titleLines.forEach((line) => {
         const lineDiv = document.createElement('div');
         lineDiv.className = 'hero-title-line';
+        // O idioma do site traduz a linha INTEIRA (a ordem das palavras muda; o destaque segue o pedaço): src/i18n/traducao.js, blocos.
+        lineDiv.setAttribute('data-i18n-bloco', '');
 
         line.forEach((word) => {
             const span = document.createElement('span');

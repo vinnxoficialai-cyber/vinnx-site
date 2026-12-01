@@ -14,20 +14,13 @@ export function initNavbar() {
 
     function syncAnchorOffset() {
         if (!nav) return;
-        const computed = window.getComputedStyle(nav);
-        const top = parseFloat(computed.top) || 0;
-        const height = nav.offsetHeight || 56;
-        const gap = -44;
-        const offset = Math.ceil(top + height + gap);
+        const offset = nav.offsetHeight + 8;
         document.documentElement.style.setProperty('--nav-anchor-offset', `${offset}px`);
     }
 
     function syncMenuPosition() {
         if (!nav || !sheet) return;
-        const rect = nav.getBoundingClientRect();
-        mobileMenu.style.setProperty('--nav-modal-left', `${Math.round(rect.left)}px`);
-        mobileMenu.style.setProperty('--nav-modal-width', `${Math.round(rect.width)}px`);
-        mobileMenu.style.setProperty('--nav-modal-top', `${Math.round(rect.bottom + 10)}px`);
+        mobileMenu.style.setProperty('--nav-modal-top', `${nav.offsetHeight}px`);
     }
 
     function openMenu() {
@@ -35,6 +28,7 @@ export function initNavbar() {
         mobileMenu.classList.add('open');
         hamburger.classList.add('active');
         hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.setAttribute('aria-label', 'Fechar menu de navegação');
         mobileMenu.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
     }
@@ -43,6 +37,7 @@ export function initNavbar() {
         mobileMenu.classList.remove('open');
         hamburger.classList.remove('active');
         hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Abrir menu de navegação');
         mobileMenu.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
     }
@@ -58,15 +53,6 @@ export function initNavbar() {
     hamburger.setAttribute('aria-expanded', 'false');
     mobileMenu.setAttribute('aria-hidden', 'true');
     hamburger.addEventListener('click', toggleMenu);
-
-    // O hamburguer e uma <div role="button">, e nao um <button>: o navegador
-    // nao converte Enter/Espaco em clique sozinho. Sem isto, quem navega por
-    // teclado chega ate ele pelo Tab e nao consegue abrir o menu.
-    hamburger.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
-        e.preventDefault(); // Espaco rolaria a pagina.
-        toggleMenu();
-    });
 
     // Close on any menu action.
     mobileMenu.querySelectorAll('a, button').forEach((target) => {
@@ -112,11 +98,6 @@ export function initNavbar() {
             closeMenu();
         }
     });
-
-    window.addEventListener('scroll', () => {
-        if (!mobileMenu.classList.contains('open')) return;
-        syncMenuPosition();
-    }, { passive: true });
 
     syncAnchorOffset();
     window.addEventListener('load', syncAnchorOffset, { once: true });

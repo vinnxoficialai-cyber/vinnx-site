@@ -1,0 +1,166 @@
+.configuracao-teste .configuracao-form > [data-etapa="0"] {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    overflow: hidden;
+    padding-bottom: 0;
+}
+[data-unidade-barber] {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+.unidade-abas {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: clamp(8px, 2vw, 26px);
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--cfg-linha);
+    background: var(--cfg-painel);
+}
+.unidade-abas [role="tab"] {
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--cfg-secundario);
+    cursor: pointer;
+}
+.unidade-abas [role="tab"]:hover { color: var(--cfg-texto); }
+.unidade-abas [role="tab"][aria-selected="true"] {
+    background: var(--janela-destaque);
+    border-bottom-color: var(--cfg-ativo);
+    color: var(--cfg-ativo);
+}
+.pagina-book .unidade-abas [role="tab"][aria-selected="true"] {
+    color: var(--book-verde-escuro);
+}
+.unidade-painel {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scroll-padding-block: 8px;
+    margin-inline: -5px;
+    padding: 6px 6px var(--janela-recuo);
+    gap: clamp(20px, 2vw, 28px);
+}
+.unidade-painel .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.unidade-grupo { display: grid; min-width: 0; gap: 16px; }
+.unidade-painel .configuracao-campo:has(> :required:enabled) > span::after {
+    content: " *" / "";
+    color: var(--cfg-foco);
+}
+.unidade-grupo + .unidade-grupo { padding-top: 20px; border-top: 1px solid var(--cfg-linha); }
+.unidade-painel :is(h2, h3) {
+    color: var(--cfg-texto);
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -.015em;
+    line-height: 1.35;
+}
+.unidade-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px clamp(16px, 2vw, 28px);
+}
+.unidade-inteiro { grid-column: 1 / -1; }
+.unidade-painel .configuracao-opcao { margin: 0; border-radius: 9px; }
+.unidade-painel .configuracao-logo { margin-top: 0; }
+.unidade-painel .configuracao-ajuda { margin-top: 0; }
+.unidade-painel :is(select, textarea) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid var(--cfg-contorno);
+    border-radius: 24px;
+    background-color: var(--cfg-campo);
+    color: var(--cfg-texto);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.unidade-painel textarea { min-height: 96px; resize: vertical; border-radius: 16px; }
+.configuracao-form .unidade-painel textarea { min-height: 96px; }
+.unidade-painel textarea::placeholder { color: var(--cfg-secundario); opacity: 1; }
+.unidade-painel :is(select, textarea, a):focus-visible { outline: 3px solid var(--cfg-foco); outline-offset: 3px; }
+.unidade-painel select:disabled { opacity: .6; }
+.unidade-painel .configuracao-logo-preview { object-fit: contain; }
+.unidade-painel .unidade-capa-preview { width: 72px; border-radius: 8px; }
+.unidade-painel [data-equipe-contagem] { color: var(--cfg-secundario); font-size: 14px; }
+.unidade-equipe-linha { display: grid; gap: 14px; }
+/* Profissionais que atendem (26/11): quantidade e o horário de cada um. */
+.profissionais-quantidade { max-width: 18rem; }
+.profissionais-lista { display: grid; gap: 14px; }
+.profissional { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 14px 16px; border: 1px solid var(--cfg-linha); border-radius: 10px; }
+.profissional > legend { padding-inline: 6px; font-weight: 700; }
+.profissional-horario { display: grid; gap: 12px; }
+.profissional-horario[hidden] { display: none; }
+.profissional-dias { display: flex; flex-wrap: wrap; gap: 6px; }
+.profissional-dia { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--cfg-linha); border-radius: 999px; cursor: pointer; }
+.profissional-dia:has(input:checked) { border-color: var(--cfg-ativo); }
+.unidade-equipe-linha .unidade-grade { align-items: end; }
+.unidade-mapa iframe { margin-top: 12px; min-height: 220px; }
+.unidade-painel a { color: var(--cfg-foco); text-underline-offset: 3px; }
+.unidade-painel iframe { display: block; width: 100%; min-height: 160px; border: 1px solid var(--cfg-linha); border-radius: 14px; }
+@media (min-width: 900px) {
+    .unidade-grupo:has(> [data-endereco-detalhes]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(16px, 2vw, 28px);
+        align-items: end;
+    }
+    .unidade-grupo:has(> [data-endereco-detalhes]) > :is(h2, .unidade-grade, .unidade-mapa) {
+        grid-column: 1 / -1;
+    }
+    .unidade-grupo:has(> [data-endereco-detalhes]) > .unidade-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+    .unidade-grade { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 530px) {
+    .unidade-abas { grid-template-columns: .78fr 1.08fr .88fr 1.26fr; gap: 2px; }
+    .unidade-abas [role="tab"] { min-height: 44px; padding-inline: 2px; font-size: 13px; }
+}
+/* Com teclado aberto ou tela deitada, o título entra na rolagem para dar espaço aos campos. */
+@media (max-height: 620px) {
+    .configuracao-teste .configuracao-form > [data-etapa="0"] {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        padding-top: 0;
+        scroll-padding-block: 62px 8px;
+    }
+    [data-unidade-barber] { display: contents; }
+    .unidade-abas {
+        order: -1;
+        flex: none;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        margin-bottom: 8px;
+        box-shadow: 0 -4px 0 4px var(--cfg-painel);
+    }
+    .unidade-painel {
+        flex: none;
+        overflow: visible;
+    }
+}
+@media (max-height: 620px) and (max-width: 350px) {
+    .unidade-abas { grid-template-columns: .78fr 1.08fr .88fr 1.26fr; }
+    .unidade-abas [role="tab"] { font-size: 12px; }
+}

@@ -1,0 +1,106 @@
+import financeiro from './capturas-financeiro-book.js';
+import pdv from './capturas-pdv-book.js';
+
+export default {
+    ...financeiro,
+    ...pdv,
+    'book-estoque': {
+        titulo: 'Estoque da clínica',
+        imagem: '/produtos/book-recursos-estoque.webp',
+        alt: 'Catálogo de produtos da clínica com quantidades disponíveis, estoque mínimo e preços de venda.',
+        largura: 1280,
+        altura: 890,
+    },
+    'book-categorias': {
+        titulo: 'Categorias de produtos',
+        imagem: '/produtos/book-recursos-categorias.webp',
+        alt: 'Aba Categorias do estoque do Book com a lista de categorias de produtos da clínica.',
+        largura: 1280,
+        altura: 940,
+    },
+    'book-profissionais': {
+        titulo: 'Profissionais da clínica',
+        imagem: '/produtos/book-recursos-profissionais.webp',
+        alt: 'Tela de gestão da equipe do Book com os profissionais e as funções de uma clínica fictícia.',
+        largura: 1280,
+        altura: 1070,
+    },
+    'book-fornecedores': {
+        titulo: 'Fornecedores de produtos',
+        imagem: '/produtos/book-recursos-fornecedores.webp',
+        alt: 'Aba Fornecedores do Book com os cadastros e contatos fictícios dos fornecedores da clínica.',
+        largura: 1280,
+        altura: 575,
+    },
+    // 30/11/2026: telas reais do Book geradas por tools/telas-book (dados fictícios da Clínica Ipê).
+    'book-fiscal-emissoes': {
+        titulo: 'Emitir notas',
+        imagem: '/produtos/book-fiscal-emissoes.webp',
+        alt: 'Fila de emissão do Book com quatro comandas sem nota da Clínica Ipê e o documento que sai de cada uma: NFS-e, NFC-e ou as duas.',
+        largura: 1800,
+        altura: 1125,
+    },
+    'book-fiscal-dados': {
+        titulo: 'Conferência antes de emitir',
+        imagem: '/produtos/book-fiscal-dados.webp',
+        alt: 'Prévia da emissão de uma comanda: uma NFS-e da limpeza de pele e uma NFC-e do óleo de massagem para a mesma cliente.',
+        largura: 840,
+        altura: 958,
+    },
+    'book-fiscal-catalogo': {
+        titulo: 'Catálogo fiscal',
+        imagem: '/produtos/book-fiscal-catalogo.webp',
+        alt: 'Catálogo fiscal do Book com os produtos da clínica, o NCM e o CFOP de cada um e a confirmação da equipe.',
+        largura: 1800,
+        altura: 1125,
+    },
+    'book-fiscal-xml': {
+        titulo: 'Exportar para a contabilidade',
+        imagem: '/produtos/book-fiscal-xml.webp',
+        alt: 'Lista de notas fiscais do Book com o menu Exportar aberto: planilha, XML e DANFE das notas autorizadas.',
+        largura: 1800,
+        altura: 1125,
+    },
+    'book-fiscal-historico': {
+        titulo: 'Notas fiscais',
+        imagem: '/produtos/book-fiscal-historico.webp',
+        alt: 'Notas fiscais emitidas no mês pela Clínica Ipê, com tipo, cliente, origem, valor e situação de cada nota.',
+        largura: 1800,
+        altura: 1125,
+    },
+    'book-fiscal-cancelamento': {
+        titulo: 'Detalhe da nota',
+        imagem: '/produtos/book-fiscal-cancelamento.webp',
+        alt: 'Detalhe de uma NFS-e autorizada com a linha do tempo e o botão para cancelar a nota.',
+        largura: 960,
+        altura: 958,
+    },
+    'book-fiscal-recebidas': {
+        titulo: 'Notas recebidas',
+        imagem: '/produtos/book-fiscal-recebidas.webp',
+        alt: 'Aba Recebidas com a importação de XML e três notas de fornecedores da clínica.',
+        largura: 1800,
+        altura: 1125,
+    },
+    'book-fiscal-importar': {
+        titulo: 'Importar planilha',
+        imagem: '/produtos/book-fiscal-importar.webp',
+        alt: 'Importação de planilha CSV do catálogo fiscal, com as etapas de arquivo, conferência e resultado.',
+        largura: 960,
+        altura: 958,
+    },
+    'book-relatorios-financeiro': {
+        titulo: 'Relatórios financeiros',
+        imagem: '/produtos/book-relatorios-financeiro.webp',
+        alt: 'Aba Financeiro dos relatórios do Book com vendas, ticket médio, resultado confirmado e as entradas e saídas por categoria.',
+        largura: 1800,
+        altura: 1295,
+    },
+    'book-contas-bancarias': {
+        titulo: 'Contas bancárias',
+        imagem: '/produtos/book-contas-bancarias.webp',
+        alt: 'Contas bancárias da clínica com os saldos, a previsão de caixa e os próximos recebimentos.',
+        largura: 1800,
+        altura: 2794,
+    },
+};

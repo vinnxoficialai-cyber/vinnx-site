@@ -1,0 +1,440 @@
+.produto-book .produto-planos {
+    --cobranca-borda: var(--book-borda);
+    --cobranca-tinta: var(--book-verde-escuro);
+    --cobranca-fundo: var(--book-fundo);
+    --cobranca-texto-ativo: var(--book-branco);
+}
+.produto-barber .produto-planos {
+    --cobranca-borda: var(--barber-borda-forte);
+    --cobranca-tinta: var(--barber-superficie-alta);
+    --cobranca-fundo: var(--barber-branco);
+    --cobranca-texto-ativo: var(--barber-titulo);
+}
+
+#planos.produto-planos .planos-cabecalho {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 46px;
+}
+
+.planos-cobranca {
+    display: inline-flex;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--cobranca-borda);
+    border-radius: 99px;
+    background: var(--cobranca-fundo);
+}
+
+.planos-cobranca :is(input, legend), .plano-anterior .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.planos-cobranca label { position: relative; cursor: pointer; }
+.planos-cobranca label > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 9px;
+    padding: 0 18px;
+    border-radius: 99px;
+    color: var(--cobranca-tinta);
+    font-weight: 650;
+    font-size: 15px;
+}
+.planos-cobranca small {
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--plano-faixa);
+    color: var(--cobranca-tinta);
+    font-size: 11px;
+    letter-spacing: .025em;
+}
+.planos-cobranca input:checked + span {
+    color: var(--cobranca-texto-ativo);
+    background: var(--cobranca-tinta);
+}
+.planos-cobranca input:focus-visible + span, .planos-contato:focus-visible {
+    outline: 2px solid var(--cobranca-tinta);
+    outline-offset: 3px;
+}
+
+.produto-planos .valor-mensal,
+#planos.produto-planos:has(input[value="mensal"]:checked) .valor-anual { display: none; }
+#planos.produto-planos:has(input[value="mensal"]:checked) .valor-mensal { display: block; }
+
+.plano-anterior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px 8px;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--plano-divisor);
+    color: var(--plano-texto);
+    font-size: 13px;
+}
+.plano-desconto {
+    padding: 2px 6px;
+    border: 1px solid var(--plano-botao-borda);
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+#planos.produto-planos .plano-parcela {
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+    column-gap: 5px;
+    font-size: 14px;
+}
+#planos.produto-planos .plano-parcela strong {
+    font-size: clamp(34px, 3.8vw, 49px);
+}
+#planos.produto-planos .plano-indicado .plano-parcela strong {
+    font-size: clamp(38px, 4.2vw, 54px);
+}
+.plano-periodo {
+    margin-top: 6px;
+    color: var(--plano-texto);
+    text-align: center;
+    font-size: 13px;
+}
+
+.planos-beneficios {
+    --intervalo-beneficios: 14px;
+    display: flex;
+    overflow: hidden;
+    max-width: 1080px;
+    margin: clamp(26px, 4vw, 46px) auto 0;
+}
+
+.planos-beneficios > ul {
+    display: flex;
+    flex: none;
+    min-width: 100%;
+    gap: var(--intervalo-beneficios);
+    margin: 0;
+    padding: 0 var(--intervalo-beneficios) 0 0;
+    list-style: none;
+    animation: deslizar-beneficios 38s linear infinite;
+}
+
+.planos-beneficios li {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 19px;
+    border: 1px solid var(--plano-borda);
+    border-radius: 16px;
+    background: var(--plano-fundo);
+    color: var(--plano-titulo);
+    text-align: start;
+}
+
+.planos-beneficios strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+
+.planos-beneficios p {
+    margin: 3px 0 0;
+    color: var(--plano-texto);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.planos-beneficio-icone {
+    display: grid;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--plano-botao-borda);
+    border-radius: 12px;
+    background: var(--plano-botao-fundo);
+    color: var(--plano-faixa);
+}
+
+.planos-beneficio-icone svg { width: 19px; height: 19px; }
+
+.planos-beneficios li:nth-child(even) {
+    background: transparent;
+    color: var(--cobranca-tinta);
+    border-color: var(--cobranca-tinta);
+}
+.planos-beneficios li:nth-child(even) p { color: inherit; }
+.planos-beneficios li:nth-child(even) .planos-beneficio-icone {
+    border-color: currentColor;
+    background: transparent;
+    color: inherit;
+}
+
+@keyframes deslizar-beneficios {
+    to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+    .planos-beneficios > ul {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+        padding: 0;
+        animation: none;
+    }
+    .planos-beneficios > [aria-hidden="true"] { display: none; }
+}
+
+.planos-contato {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    margin: 24px 0 0 auto;
+    color: var(--cobranca-tinta);
+    font-size: 14px;
+    font-weight: 600;
+}
+.planos-contato:hover { text-decoration: underline; }
+
+.produto-planos [hidden] { display: none !important; }
+.produto-planos .oferta-status { text-align: center; }
+.produto-planos .plano :is(h3, li), [data-oferta-faq] { overflow-wrap: anywhere; }
+.oferta-status:empty { display: none; }
+.produto-planos .oferta-repetir {
+    display: block;
+    margin: 12px auto;
+    color: var(--cobranca-tinta);
+    text-decoration: underline;
+}
+@media (min-width: 701px) {
+    #planos .planos-quantidade-variavel {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 12px;
+    }
+}
+
+@media (min-width: 701px) {
+    #planos.produto-planos .planos-grade { align-items: stretch; }
+    #planos.produto-planos .plano:not(.plano-indicado) {
+        margin-block: clamp(43px, 4.5vw, 52px);
+    }
+}
+@media (min-width: 701px) and (max-width: 980px) {
+    #planos.produto-planos .planos-grade { width: 100%; }
+}
+@media (max-width: 700px) {
+    #planos.produto-planos .planos-cabecalho { margin-bottom: 28px; }
+    .planos-contato { margin: 16px auto 0; }
+}
+
+
+/* 30/11/2026 (dono: "vamos tentar fazer desse jeito mais com o mesmo visual do book"; depois, "pode fazer o mesmo no
+   barber"): os planos em cards brancos e separados, sobre um fundo claro, nas cores de cada produto (--pc-*). O seletor
+   com o id duas vezes passa na frente das regras do card antigo (produtos.css e acima). */
+.produto-book #planos {
+    --pc-secao: var(--book-fundo);
+    --pc-cartao: var(--book-branco);
+    --pc-titulo: var(--book-verde-escuro);
+    --pc-texto: var(--book-salvia);
+    --pc-apagado: var(--book-salvia-clara);
+    --pc-divisor: var(--book-borda);
+    --pc-chip: var(--book-fundo);
+    /* dono: "colocar essa borda nos outros cards tambem ... com uma tonalidade mais clara" */
+    --pc-borda: color-mix(in srgb, var(--book-verde-escuro) 30%, var(--book-borda));
+    --pc-borda-destaque: var(--book-verde-escuro);
+    --pc-selo: var(--book-verde-escuro);
+    --pc-selo-tinta: var(--book-branco);
+    --pc-botao-borda: color-mix(in srgb, var(--book-verde-escuro) 22%, var(--book-borda));
+    --pc-botao-tinta: var(--book-verde-escuro);
+    --pc-botao-hover: var(--book-fundo);
+    --pc-destaque-botao: var(--book-verde-escuro);
+    --pc-destaque-botao-tinta: var(--book-branco);
+    --pc-destaque-botao-hover: var(--book-salvia);
+    --pc-check: var(--book-salvia);
+    --pc-sombra: var(--book-verde-escuro);
+}
+.produto-barber #planos {
+    --pc-secao: color-mix(in srgb, var(--barber-borda) 6%, var(--barber-branco));
+    --pc-cartao: var(--barber-branco);
+    --pc-titulo: var(--barber-superficie-alta);
+    --pc-texto: var(--barber-borda);
+    --pc-apagado: var(--barber-borda-forte);
+    --pc-divisor: color-mix(in srgb, var(--barber-borda) 14%, var(--barber-branco));
+    --pc-chip: color-mix(in srgb, var(--barber-destaque) 22%, var(--barber-branco));
+    --pc-borda: color-mix(in srgb, var(--barber-superficie-alta) 26%, var(--barber-branco));
+    --pc-borda-destaque: var(--barber-superficie-alta);
+    --pc-selo: var(--barber-superficie-alta);
+    --pc-selo-tinta: var(--barber-destaque);
+    --pc-botao-borda: color-mix(in srgb, var(--barber-superficie-alta) 24%, var(--barber-branco));
+    --pc-botao-tinta: var(--barber-superficie-alta);
+    --pc-botao-hover: color-mix(in srgb, var(--barber-destaque) 16%, var(--barber-branco));
+    --pc-destaque-botao: var(--barber-gradiente-acao);
+    --pc-destaque-botao-tinta: var(--barber-fundo);
+    --pc-destaque-botao-hover: var(--barber-destaque);
+    --pc-check: var(--barber-borda);
+    --pc-sombra: var(--barber-superficie-alta);
+}
+#planos#planos.planos-cartoes {
+    max-width: 1100px;
+    background: var(--pc-secao);
+    box-shadow: 0 0 0 100vmax var(--pc-secao);
+    clip-path: inset(0 -100vmax);
+}
+#planos#planos.planos-cartoes .planos-cabecalho { gap: 16px; }
+#planos#planos.planos-cartoes .planos-subtitulo {
+    max-width: 46ch;
+    margin: -4px 0 6px;
+    color: var(--pc-texto);
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+}
+#planos#planos.planos-cartoes .planos-grade {
+    width: min(100%, 1080px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+#planos#planos.planos-cartoes .plano {
+    --demo-link: var(--pc-titulo);
+    z-index: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 27px 25px 25px;
+    overflow: visible;
+    border: 2px solid var(--pc-borda);
+    border-radius: 18px;
+    background: var(--pc-cartao);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--pc-sombra) 6%, transparent),
+        0 10px 28px color-mix(in srgb, var(--pc-sombra) 7%, transparent);
+    color: var(--pc-titulo);
+}
+#planos#planos.planos-cartoes .plano-indicado {
+    border-color: var(--pc-borda-destaque);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--pc-sombra) 16%, transparent);
+}
+#planos#planos.planos-cartoes .plano h3 {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--pc-divisor);
+    color: var(--pc-titulo);
+    font-size: clamp(26px, 2.4vw, 32px);
+}
+#planos#planos.planos-cartoes .plano h3::after { display: none; }
+#planos#planos.planos-cartoes .plano-selo {
+    top: -13px;
+    left: 22px;
+    right: auto;
+    width: auto;
+    padding: 4px 12px;
+    transform: none;
+    border-radius: 99px;
+    background: var(--pc-selo);
+    color: var(--pc-selo-tinta);
+    font-size: 11.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+#planos#planos.planos-cartoes .plano-valor { margin: 20px 0 22px; }
+#planos#planos.planos-cartoes .plano-anterior {
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--pc-apagado);
+    font-size: 14px;
+}
+#planos#planos.planos-cartoes .plano-desconto {
+    border-color: var(--pc-divisor);
+    background: var(--pc-chip);
+    color: var(--pc-titulo);
+}
+#planos#planos.planos-cartoes .plano-preco {
+    justify-content: flex-start;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+    color: var(--pc-texto);
+    font-size: 15px;
+}
+#planos#planos.planos-cartoes .plano-preco strong {
+    color: var(--pc-titulo);
+    font-size: clamp(38px, 3.8vw, 48px);
+}
+#planos#planos.planos-cartoes .plano-periodo {
+    margin-top: 10px;
+    color: var(--pc-titulo);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+}
+#planos#planos.planos-cartoes .plano-economia {
+    display: inline-block;
+    margin: 12px 0 0;
+    padding: 4px 11px;
+    border: 1px solid var(--pc-divisor);
+    border-radius: 99px;
+    background: var(--pc-chip);
+    color: var(--pc-titulo);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+#planos#planos.planos-cartoes .plano-economia:empty { display: none; }
+#planos#planos.planos-cartoes .plano .produto-teste {
+    min-height: 50px;
+    margin-top: 0;
+    border: 1px solid var(--pc-botao-borda);
+    border-radius: 99px;
+    background: var(--pc-cartao);
+    box-shadow: none;
+    color: var(--pc-botao-tinta);
+    font-size: 15.5px;
+    font-weight: 650;
+}
+#planos#planos.planos-cartoes .plano .produto-teste:hover { background: var(--pc-botao-hover); }
+#planos#planos.planos-cartoes .plano-indicado .produto-teste {
+    border-color: transparent;
+    background: var(--pc-destaque-botao);
+    color: var(--pc-destaque-botao-tinta);
+}
+#planos#planos.planos-cartoes .plano-indicado .produto-teste:hover { background: var(--pc-destaque-botao-hover); }
+#planos#planos.planos-cartoes .plano ul {
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--pc-divisor);
+    color: var(--pc-titulo);
+    font-size: 16px;
+    line-height: 1.4;
+}
+#planos#planos.planos-cartoes .plano li::before { border-color: var(--pc-check); }
+#planos#planos.planos-cartoes .plano .plano-recursos {
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top-style: dashed;
+    color: var(--pc-texto);
+    font-size: 14.5px;
+}
+@media (min-width: 701px) and (max-width: 900px) {
+    #planos#planos.planos-cartoes .planos-grade { width: 100%; gap: 12px; }
+    #planos#planos.planos-cartoes .plano { padding-inline: 17px; }
+}
+@media (max-width: 700px) {
+    #planos#planos.planos-cartoes .planos-grade { width: min(100%, 460px); grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    #planos#planos.planos-cartoes .plano { padding: 25px 21px 23px; }
+}

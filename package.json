@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@splinetool/viewer": "^1.12.69",
+    "omggif": "^1.0.10",
     "three": "^0.182.0"
   }
 }

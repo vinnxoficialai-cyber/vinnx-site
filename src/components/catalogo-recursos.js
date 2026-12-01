@@ -1,0 +1,237 @@
+const catalogo = document.querySelector('.recursos-catalogo');
+const barra = catalogo.querySelector('.recursos-abas');
+const abas = [...barra.querySelectorAll('a')];
+const paineis = abas.map(aba => document.getElementById(aba.hash.slice(1)));
+
+function selecionar(indice) {
+    abas.forEach((aba, i) => {
+        const atual = i === indice;
+        aba.setAttribute('aria-selected', String(atual));
+        aba.tabIndex = atual ? 0 : -1;
+        paineis[i].hidden = !atual;
+    });
+}
+
+barra.setAttribute('role', 'tablist');
+abas.forEach((aba, indice) => {
+    const painel = paineis[indice];
+    aba.setAttribute('role', 'tab');
+    aba.setAttribute('aria-controls', painel.id);
+    painel.setAttribute('role', 'tabpanel');
+    painel.setAttribute('aria-labelledby', aba.id);
+    painel.tabIndex = 0;
+    aba.addEventListener('click', evento => {
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+        evento.preventDefault();
+        selecionar(indice);
+    });
+    aba.addEventListener('keydown', evento => {
+        const destinos = {
+            ArrowRight: (indice + 1) % abas.length,
+            ArrowLeft: (indice - 1 + abas.length) % abas.length,
+            Home: 0, End: abas.length - 1, ' ': indice,
+        };
+        const proxima = destinos[evento.key];
+        if (proxima === undefined) return;
+        evento.preventDefault();
+        selecionar(proxima);
+        abas[proxima].focus();
+    });
+});
+
+function categoriaDaUrl() {
+    return abas.findIndex(aba => aba.hash === location.hash);
+}
+selecionar(Math.max(0, categoriaDaUrl()));
+catalogo.setAttribute('data-pronto', '');
+window.addEventListener('hashchange', () => {
+    const indice = categoriaDaUrl();
+    if (indice >= 0) selecionar(indice);
+});
+
+// Cada tela aberta ocupa uma entrada na mesma URL, inclusive quando o visitante
+// usa o gesto Voltar do celular. O popover nativo cuida de Fechar, Escape e foco.
+const janelas = [...document.querySelectorAll('.capturas-recursos > [popover]')];
+let sincronizando = false;
+let fechamentoPendente;
+let origemAberta;
+let ultimoBotao;
+
+// 30/11/2026: também os cards da seção Benefícios (beneficios-produto.js), que abrem janelas no mesmo histórico.
+document.addEventListener('click', evento => {
+    ultimoBotao = evento.target.closest('button[data-captura], button.beneficio-card');
+}, true);
+
+function retornarAoCard(origem) {
+    const botao = document.getElementById(origem.botao);
+    if (!botao?.getClientRects().length) return;
+    const restaurar = () => {
+        botao.focus({ preventScroll: true });
+        window.scrollTo({ left: origem.x, top: origem.y, behavior: 'instant' });
+    };
+    restaurar();
+    // A restauração nativa do histórico pode acontecer logo depois de popstate.
+    requestAnimationFrame(() => {
+        if (!origemAberta && !fechamentoPendente &&
+            (document.activeElement === botao || document.activeElement === document.body)) restaurar();
+    });
+}
+
+for (const janela of janelas) {
+    janela.addEventListener('beforetoggle', evento => {
+        if (sincronizando) return;
+        if (evento.newState === 'open') {
+            const botao = evento.source || ultimoBotao || document.activeElement;
+            origemAberta = { janela: janela.id, botao: botao.id, x: scrollX, y: scrollY };
+            if (!fechamentoPendente) {
+                history.pushState({ ...history.state, capturaRecurso: origemAberta }, '');
+            }
+        } else {
+            origemAberta = null;
+            if (history.state?.capturaRecurso?.janela !== janela.id || fechamentoPendente) return;
+            fechamentoPendente = history.state.capturaRecurso;
+            history.back();
+        }
+    });
+}
+
+window.addEventListener('popstate', () => {
+    if (fechamentoPendente) {
+        const origem = fechamentoPendente;
+        fechamentoPendente = null;
+        // Outra tela pode ter sido aberta enquanto o navegador concluía a volta.
+        if (origemAberta) history.pushState({ ...history.state, capturaRecurso: origemAberta }, '');
+        else retornarAoCard(origem);
+        return;
+    }
+
+    const anterior = origemAberta;
+    const captura = history.state?.capturaRecurso;
+    sincronizando = true;
+    try {
+        for (const janela of janelas) {
+            if (janela.id !== captura?.janela && janela.matches(':popover-open')) janela.hidePopover();
+        }
+        if (captura) {
+            const botao = document.getElementById(captura.botao);
+            const janela = document.getElementById(captura.janela);
+            if (botao?.popoverTargetElement === janela && janela && !janela.matches(':popover-open')) {
+                const painel = paineis.indexOf(botao.closest('.recursos-painel'));
+                if (painel >= 0) selecionar(painel);
+                botao.focus({ preventScroll: true });
+                janela.showPopover({ source: botao });
+            }
+        }
+        origemAberta = captura;
+        if (!captura && anterior) retornarAoCard(anterior);
+    } finally {
+        sincronizando = false;
+    }
+});
+
+
+// 30/11/2026 (dono, com 3 fotos: "deixar os cards iguais ao estilo da segunda foto ... Ao clicar em um card, quero que abra
+// igual à terceira foto, mantendo a funcionalidade que já temos"): a vitrine do Book. O item com o mouse ou o foco mostra a
+// sua tela ao lado (a imagem da tela ampliada, a prévia da cena do painel ou, sem tela, a ilustração); o clique no item, ou
+// na tela ao lado, abre o mesmo destino de antes.
+if (catalogo.classList.contains('recursos-catalogo-vitrine')) {
+    const ilustracoes = '/produtos/ilustracoes-servicos-barber.svg#';
+    const svg = 'http://www.w3.org/2000/svg';
+
+    function mostrarNaVitrine(item) {
+        const painel = item.closest('.recursos-painel');
+        for (const outro of painel.querySelectorAll('.recurso-item[data-escolhido]')) outro.removeAttribute('data-escolhido');
+        item.setAttribute('data-escolhido', '');
+        const previa = painel.querySelector('.recursos-previa');
+        const tela = previa.querySelector('.recursos-previa-tela');
+        let imagem = item.dataset.previa || '';
+        let legenda = item.dataset.legenda || item.querySelector('strong').textContent;
+        if (item.dataset.captura) {
+            const janela = document.getElementById(item.dataset.captura);
+            imagem = janela?.querySelector('img')?.getAttribute('src') || '';
+            legenda = janela?.querySelector('h4')?.textContent || legenda;
+        }
+        previa.dataset.alvo = item.id;
+        previa.toggleAttribute('data-com-tela', Boolean(item.dataset.captura || item.dataset.cenaAdmin));
+        if (imagem) {
+            const img = new Image();
+            // A tela bem mais larga que a vitrine aparece inteira (sem corte nas laterais); as outras, pelo topo.
+            img.addEventListener('load', () => img.classList.toggle('recursos-previa-larga', img.naturalWidth / img.naturalHeight > 1.75));
+            img.src = imagem;
+            img.alt = '';
+            img.decoding = 'async';
+            tela.replaceChildren(img);
+        } else {
+            // 30/11/2026: o item sem tela no Book (emissão externa, a desenvolver) mostra a ilustração e a situação dele.
+            const partes = [];
+            if (item.dataset.ilustracao) {
+                const desenho = document.createElementNS(svg, 'svg');
+                desenho.setAttribute('viewBox', '0 0 64 64');
+                const uso = document.createElementNS(svg, 'use');
+                uso.setAttribute('href', ilustracoes + item.dataset.ilustracao);
+                desenho.append(uso);
+                partes.push(desenho);
+            }
+            const situacao = item.querySelector('.recurso-situacao')?.textContent;
+            if (situacao) {
+                const aviso = document.createElement('span');
+                aviso.className = 'recursos-previa-situacao';
+                aviso.textContent = situacao;
+                partes.push(aviso);
+            }
+            tela.replaceChildren(...partes);
+        }
+        previa.querySelector('.recursos-previa-legenda').textContent = legenda;
+    }
+
+    for (const painel of paineis) {
+        const itens = [...painel.querySelectorAll('.recurso-item')];
+        if (!itens.length) continue;
+        mostrarNaVitrine(itens[0]);
+        for (const item of itens) {
+            item.addEventListener('pointerenter', evento => { if (evento.pointerType === 'mouse') mostrarNaVitrine(item); });
+            item.addEventListener('focus', () => mostrarNaVitrine(item));
+            item.addEventListener('click', () => mostrarNaVitrine(item));
+        }
+        const previa = painel.querySelector('.recursos-previa');
+        previa.addEventListener('click', () => {
+            if (previa.hasAttribute('data-com-tela')) document.getElementById(previa.dataset.alvo)?.click();
+        });
+    }
+}
+
+// 30/11/2026 (dono, com um vídeo da vitrine acima: "deixa o card com o mesmo visual que está, mais coloca essa função do
+// video para ver todas as informações"): na seção Benefícios, o card com o mouse ou o foco mostra o benefício inteiro no
+// painel ao lado, copiado da janela dele (texto, lista e telas). O clique no card ou no painel abre a janela.
+const vitrineBeneficios = document.querySelector('.beneficios-vitrine');
+if (vitrineBeneficios) {
+    const previa = vitrineBeneficios.querySelector('.beneficios-previa');
+    const texto = previa.querySelector('.beneficios-previa-texto');
+    const telas = previa.querySelector('.beneficios-previa-telas');
+    const cards = [...vitrineBeneficios.querySelectorAll('.beneficio-card')];
+    let atual = null;
+    function mostrarBeneficio(card) {
+        if (card === atual) return;
+        atual = card;
+        for (const outro of cards) outro.toggleAttribute('data-escolhido', outro === card);
+        const janela = document.getElementById(card.getAttribute('popovertarget'));
+        if (!janela) return;
+        const conteudo = janela.querySelector('.beneficio-texto').cloneNode(true);
+        conteudo.querySelector('h4')?.removeAttribute('id');
+        texto.replaceChildren(...conteudo.childNodes);
+        telas.replaceChildren(...[...janela.querySelectorAll('.beneficio-telas img')].map(img => {
+            const copia = img.cloneNode();
+            copia.alt = '';
+            copia.loading = 'eager';
+            return copia;
+        }));
+        telas.className = 'beneficios-previa-telas beneficios-previa-telas-' + telas.children.length;
+        previa.dataset.alvo = card.id;
+    }
+    for (const card of cards) {
+        card.addEventListener('pointerenter', evento => { if (evento.pointerType === 'mouse') mostrarBeneficio(card); });
+        card.addEventListener('focus', () => mostrarBeneficio(card));
+    }
+    previa.addEventListener('click', () => document.getElementById(previa.dataset.alvo)?.click());
+    if (cards.length) mostrarBeneficio(cards[0]);
+}

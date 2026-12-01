@@ -115,3 +115,6 @@ dist
 .yarn/install-state.gz
 .pnp.*
 .vercel
+
+# Variáveis locais do Vite (não vão para o git)
+.env*.local

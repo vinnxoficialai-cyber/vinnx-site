@@ -13,6 +13,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.vinnxai.com/barber</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.vinnxai.com/book</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.vinnxai.com/privacidade</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>yearly</changefreq>

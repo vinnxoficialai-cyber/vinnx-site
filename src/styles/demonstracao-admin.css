@@ -1,0 +1,88 @@
+.demo-admin {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-areas: "palco intro";
+    align-content: center;
+    column-gap: clamp(24px, 4vw, 52px);
+}
+.demo-admin-intro {
+    grid-area: intro;
+    align-self: center;
+    padding: clamp(20px, 2.5vw, 32px);
+    border-radius: 12px;
+    color: var(--demo-texto);
+}
+.produto-book .demo-admin-intro {
+    background: var(--book-verde-escuro);
+    --demo-traco: var(--book-borda);
+}
+.produto-barber .produto-demo.demo-admin {
+    --demo-fundo: var(--barber-superficie-alta);
+}
+.produto-barber .demo-admin-intro {
+    background: var(--barber-superficie);
+    --demo-traco: var(--barber-destaque);
+}
+.demo-admin-intro :is(.demo-admin-contexto, h3) {
+    color: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.demo-admin .demo-admin-intro h2 {
+    margin: 8px 0 12px;
+    color: inherit;
+    font-size: clamp(28px, 2.5vw, 36px);
+    line-height: 1.12;
+}
+.demo-admin .demo-admin-intro .demo-intro { color: inherit; }
+.demo-admin-intro h3 { margin: 22px 0 8px; }
+.demo-admin-intro ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.demo-admin-intro li {
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.45;
+}
+.demo-admin-intro li::before {
+    content: "";
+    margin-top: .7em;
+    border-top: 1px solid var(--demo-traco);
+}
+.demo-admin-intro .ver-produto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 14px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+.demo-admin-intro .ver-produto:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-admin-palco { grid-area: palco; align-self: center; position: relative; }
+.demo-admin-palco video { display: block; width: 100%; height: auto; }
+.produto-barber .demo-admin-palco video:not([controls]) {
+    mask: url("/produtos/recorte-demonstracao-barber.svg") center / 100% 100% no-repeat;
+}
+.produto-book .demo-admin-palco video:not([controls]) {
+    /* O canal alfa do pôster revela o próprio fundo da página ao redor dos aparelhos. */
+    mask: url("/produtos/demonstracao-admin-book.webp") center / 100% 100% no-repeat;
+}
+
+@media (max-width: 800px) {
+    .demo-admin {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "palco";
+        row-gap: 18px;
+    }
+    .demo-admin-palco { width: 100%; max-width: 610px; justify-self: center; }
+}

@@ -64,6 +64,7 @@
     <link rel="stylesheet" href="/src/styles/sections.css">
     <link rel="stylesheet" href="/src/styles/calculator.css">
     <link rel="stylesheet" href="/src/styles/responsive.css">
+    <link rel="stylesheet" href="/src/styles/produtos.css">
 </head>
 
 <body>
@@ -111,30 +112,30 @@
         <!-- CARDS SECTION -->
         <section style="width: 100%; padding: 0 16px 64px; display: flex; justify-content: center; overflow: visible;"
             id="cardsSection">
-            <div class="fan-container" id="fanContainer">
+            <div class="fan-container" id="fanContainer" role="region" aria-label="Demonstrações da VINNX" tabindex="0">
 
                 <!-- LEFT CARD - Painel de Receita -->
                 <div class="bento-card card-left" id="cardLeft">
                     <div class="bento-card-inner">
                         <!-- Header -->
                         <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            class="revenue-header">
                             <div
-                                style="font-size: 0.65rem; color: var(--color-gray-500); text-transform: uppercase; letter-spacing: 0.08em;">
+                                style="font-size: var(--card-label-size); color: var(--color-gray-400); text-transform: uppercase; letter-spacing: 0.08em;">
                                 Painel de Receita</div>
                             <div
-                                style="font-size: 0.6rem; color: var(--color-gray-400); background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 9999px;">
+                                style="font-size: var(--card-label-size); color: var(--color-gray-400); background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 9999px;">
                                 Demonstração</div>
                         </div>
 
                         <!-- Revenue Number -->
                         <div style="margin-bottom: 0.75rem;" class="revenue-block">
-                            <div style="font-size: 0.65rem; color: var(--color-gray-400);">Faturamento Mensal</div>
+                            <div style="font-size: var(--card-label-size); color: var(--color-gray-400);">Faturamento Mensal</div>
                             <div data-countup="revenue"
-                                style="font-size: 1.5rem; font-weight: 600; color: white; letter-spacing: -0.02em;">R$
+                                style="font-size: clamp(26px, 2.5vw, 32px); font-weight: 600; color: white; letter-spacing: -0.02em;">R$
                                 0</div>
                             <div class="growth-badge"
-                                style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; color: #4ade80; font-weight: 600; margin-top: 4px;">
+                                style="display: inline-flex; align-items: center; gap: 4px; font-size: var(--card-label-size); color: #4ade80; font-weight: 600; margin-top: 4px;">
                                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="3">
                                     <path d="M7 17l5-5 5 5M7 7l5-5 5 5" />
@@ -145,7 +146,7 @@
 
                         <!-- Mini Chart Bars -->
                         <div
-                            style="display: flex; align-items: flex-end; gap: 3px; height: 48px; margin-bottom: 0.75rem;">
+                            style="display: flex; align-items: flex-end; gap: 3px; height: 66px; margin-bottom: 0.75rem;">
                             <div class="chart-bar"
                                 style="flex:1; background: rgba(34,197,94,0.15); border-radius: 3px 3px 0 0; height: 35%;">
                             </div>
@@ -181,22 +182,22 @@
                         <!-- KPI Row -->
                         <div style="display: flex; gap: 8px; margin-top: auto;">
                             <div class="kpi-item"
-                                style="flex: 1; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px; text-align: center;">
-                                <div data-countup="vendas" style="font-size: 0.95rem; font-weight: 600; color: white;">0
+                                style="flex: 1; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 4px; text-align: center;">
+                                <div data-countup="vendas" style="font-size: 18px; font-weight: 600; color: white;">0
                                 </div>
-                                <div style="font-size: 0.55rem; color: var(--color-gray-500);">Vendas</div>
+                                <div style="font-size: var(--card-caption-size); color: var(--color-gray-400);">Vendas</div>
                             </div>
                             <div class="kpi-item"
-                                style="flex: 1; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px; text-align: center;">
+                                style="flex: 1; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 4px; text-align: center;">
                                 <div data-countup="aprovacao"
-                                    style="font-size: 0.95rem; font-weight: 600; color: #4ade80;">0%</div>
-                                <div style="font-size: 0.55rem; color: var(--color-gray-500);">Aprovação</div>
+                                    style="font-size: 18px; font-weight: 600; color: #4ade80;">0%</div>
+                                <div style="font-size: var(--card-caption-size); color: var(--color-gray-400);">Aprovação</div>
                             </div>
                             <div class="kpi-item"
-                                style="flex: 1; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px; text-align: center;">
-                                <div data-countup="ticket" style="font-size: 0.95rem; font-weight: 600; color: white;">
+                                style="flex: 1; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 4px; text-align: center;">
+                                <div data-countup="ticket" style="font-size: 18px; font-weight: 600; color: white;">
                                     R$ 0</div>
-                                <div style="font-size: 0.55rem; color: var(--color-gray-500);">Ticket Médio</div>
+                                <div style="font-size: var(--card-caption-size); color: var(--color-gray-400);">Ticket Médio</div>
                             </div>
                         </div>
                     </div>
@@ -235,15 +236,15 @@
                                         <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                                     </svg>
                                 </div>
-                                <span style="font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.8);">App do
+                                <span style="font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.8);">App do
                                     Cliente</span>
                                 <span class="online-dot"
-                                    style="font-size: 0.55rem; color: var(--color-primary); margin-left: auto;">&#9679;
+                                    style="font-size: var(--card-caption-size); color: var(--color-primary); margin-left: auto;">&#9679;
                                     Online</span>
                             </div>
 
                             <h3
-                                style="font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.6); line-height: 1.5; margin-bottom: 0.75rem;">
+                                style="font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.6); line-height: 1.5; margin-bottom: 0.75rem;">
                                 Aplicativo desenvolvido<br>
                                 <span style="color: rgba(255,255,255,0.85); font-weight: 600;">com IA integrada pela
                                     VINNX</span>
@@ -261,11 +262,11 @@
                                             <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                                             <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                                         </svg>
-                                        <span style="font-size: 0.6rem; color: var(--color-gray-400);">Usuários
+                                        <span style="font-size: var(--card-label-size); color: var(--color-gray-400);">Usuários
                                             Ativos</span>
                                     </div>
                                     <span data-countup="usuarios"
-                                        style="font-size: 0.7rem; font-weight: 600; color: white;">0</span>
+                                        style="font-size: 15px; font-weight: 600; color: white;">0</span>
                                 </div>
                                 <div class="metric-row"
                                     style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.04); border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
@@ -274,11 +275,11 @@
                                             stroke-width="2">
                                             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                                         </svg>
-                                        <span style="font-size: 0.6rem; color: var(--color-gray-400);">Receita /
+                                        <span style="font-size: var(--card-label-size); color: var(--color-gray-400);">Receita /
                                             Mês</span>
                                     </div>
                                     <span data-countup="receita"
-                                        style="font-size: 0.7rem; font-weight: 600; color: #4ade80;">R$ 0</span>
+                                        style="font-size: 15px; font-weight: 600; color: #4ade80;">R$ 0</span>
                                 </div>
                                 <div class="metric-row"
                                     style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.04); border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
@@ -288,10 +289,10 @@
                                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                                             <polyline points="22 4 12 14.01 9 11.01" />
                                         </svg>
-                                        <span style="font-size: 0.6rem; color: var(--color-gray-400);">Conversão</span>
+                                        <span style="font-size: var(--card-label-size); color: var(--color-gray-400);">Conversão</span>
                                     </div>
                                     <span data-countup="conversao"
-                                        style="font-size: 0.7rem; font-weight: 600; color: white;">0%</span>
+                                        style="font-size: 15px; font-weight: 600; color: white;">0%</span>
                                 </div>
                             </div>
                         </div>
@@ -301,6 +302,40 @@
                     </div>
                 </div>
 
+            </div>
+        </section>
+
+        <section class="catalogo-vinnx" id="produtos" aria-labelledby="titulo-produtos">
+            <h2 id="titulo-produtos" data-i18n-bloco>Produtos <span class="title-accent">VINNX</span></h2>
+            <div class="catalogo-grade">
+                <a class="produto-card produto-barber" href="{{paginaBarber}}" aria-labelledby="conhecer-barber">
+                    <div class="catalogo-topo">
+                        <span class="service-icon catalogo-marca"><img src="/produtos/vinnxbarber-wordmark-email.png" alt="VINNX Barber"></span>
+                        <span class="catalogo-teste">7 dias grátis</span>
+                    </div>
+                    <h3 class="produto-publico">Para barbearias</h3>
+                    <p>Veja os horários de cada barbeiro e encontre a próxima vaga para um corte ou uma barba.</p>
+                    <ul class="service-features catalogo-recursos" aria-label="Recursos do Barber">
+                        <li>Agenda por barbeiro</li>
+                        <li>Comandas e caixa</li>
+                        <li>Comissões por barbeiro</li>
+                    </ul>
+                    <span class="produto-card-link" id="conhecer-barber">Conhecer o Barber <span aria-hidden="true">↗</span></span>
+                </a>
+                <a class="produto-card produto-book" href="{{paginaBook}}" aria-labelledby="conhecer-book">
+                    <div class="catalogo-topo">
+                        <span class="service-icon catalogo-marca"><img src="/produtos/marca-book.svg" alt="VINNX Book"></span>
+                        <span class="catalogo-teste">7 dias grátis</span>
+                    </div>
+                    <h3 class="produto-publico">Para clínicas de estética</h3>
+                    <p>Organize os horários da equipe e deixe seus clientes escolherem um atendimento pela internet.</p>
+                    <ul class="service-features catalogo-recursos" aria-label="Recursos do Book">
+                        <li>Agendamento online</li>
+                        <li>Reserva de salas</li>
+                        <li>Histórico de atendimentos</li>
+                    </ul>
+                    <span class="produto-card-link" id="conhecer-book">Conhecer o Book <span aria-hidden="true">↗</span></span>
+                </a>
             </div>
         </section>
 

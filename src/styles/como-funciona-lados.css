@@ -1,0 +1,183 @@
+/* 30/11/2026 (dono, com a foto da seção "Como funciona" de outra página: "pode fazer o mesmo no book"): o "Como funciona"
+   do Book em dois lados. À esquerda, o card escuro da clínica; à direita, o card branco do cliente. Depois, no Barber
+   ("pode fazer o mesmo no barber e publicar"). As cores de cada produto vêm das variáveis --lc-*. */
+.produto-book .produto-lados {
+    --lc-titulo: var(--book-verde-escuro);
+    --lc-texto: var(--book-salvia);
+    --lc-etiqueta: var(--book-salvia-clara);
+    --lc-borda: var(--book-borda);
+    --lc-cartao: var(--book-branco);
+    --lc-escuro: var(--book-verde-escuro);
+    --lc-escuro-titulo: var(--book-branco);
+    --lc-escuro-texto: var(--book-fundo);
+    --lc-escuro-acento: var(--book-borda);
+    --lc-icone: var(--book-verde-escuro);
+    --lc-icone-tinta: var(--book-branco);
+    --lc-escuro-icone: var(--book-borda);
+    --lc-escuro-icone-tinta: var(--book-verde-escuro);
+    --lc-sombra: var(--book-verde-escuro);
+}
+.produto-barber .produto-lados {
+    --lc-titulo: var(--barber-superficie-alta);
+    --lc-texto: var(--barber-borda);
+    --lc-etiqueta: var(--barber-borda-forte);
+    --lc-borda: color-mix(in srgb, var(--barber-borda) 16%, var(--barber-branco));
+    --lc-cartao: var(--barber-branco);
+    --lc-escuro: var(--barber-gradiente-superficie);
+    --lc-escuro-titulo: var(--barber-titulo);
+    --lc-escuro-texto: var(--barber-texto);
+    --lc-escuro-acento: var(--barber-destaque);
+    --lc-icone: var(--barber-superficie-alta);
+    --lc-icone-tinta: var(--barber-destaque);
+    --lc-escuro-icone: var(--barber-gradiente-acao);
+    --lc-escuro-icone-tinta: var(--barber-fundo);
+    --lc-sombra: var(--barber-superficie-alta);
+}
+.produto-lados {
+    max-width: 1100px;
+    margin: clamp(44px, 6vw, 76px) auto 0;
+    scroll-margin-top: 90px;
+    text-align: center;
+}
+.lados-cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 18px clamp(24px, 5vw, 72px);
+    margin-bottom: clamp(26px, 3.5vw, 44px);
+    text-align: start;
+}
+.lados-etiqueta {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 4px 12px;
+    border: 1px solid var(--lc-etiqueta);
+    border-radius: 99px;
+    color: var(--lc-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+.produto-lados h2 {
+    margin: 0;
+    color: var(--lc-titulo);
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+.lados-cabecalho > p {
+    margin: 0 0 4px;
+    color: var(--lc-texto);
+    font-size: 16px;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+.lados-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+    text-align: start;
+}
+.lado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(26px, 3vw, 38px);
+    border: 1px solid var(--lc-borda);
+    border-radius: 20px;
+    background: var(--lc-cartao);
+    color: var(--lc-titulo);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--lc-sombra) 7%, transparent);
+}
+.lado-clinica {
+    border-color: transparent;
+    background: var(--lc-escuro);
+    color: var(--lc-escuro-titulo);
+    box-shadow: 0 18px 38px color-mix(in srgb, var(--lc-sombra) 22%, transparent);
+}
+.lado-icone {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    background: var(--lc-icone);
+    color: var(--lc-icone-tinta);
+}
+.lado-clinica .lado-icone { background: var(--lc-escuro-icone); color: var(--lc-escuro-icone-tinta); }
+.lado-icone svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.lado .lado-rotulo {
+    margin: 0 0 8px;
+    color: var(--lc-texto);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.lado-clinica .lado-rotulo { color: var(--lc-escuro-acento); }
+.lado h3 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 2.2vw, 27px);
+    line-height: 1.25;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+}
+.lado > p:not(.lado-rotulo) {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--lc-texto);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.lado-clinica > p:not(.lado-rotulo) { color: var(--lc-escuro-texto); }
+.lado ul {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+.lado-clinica ul { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 28px; }
+.lado li { display: flex; align-items: baseline; gap: 10px; }
+.lado li::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 5px;
+    border-left: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: translateY(-3px) rotate(-45deg);
+    color: var(--lc-texto);
+}
+.lado-clinica li::before { color: var(--lc-escuro-acento); }
+.produto-book .produto-lados > .produto-teste {
+    border: 1px solid var(--book-borda);
+    background: var(--book-verde-escuro);
+    color: var(--book-branco);
+}
+.produto-book .produto-lados > .produto-teste:hover {
+    background: var(--book-fundo);
+    color: var(--book-verde-escuro);
+}
+.produto-barber .produto-lados > .produto-teste { background: var(--barber-gradiente-acao); color: var(--barber-fundo); }
+.produto-barber .produto-lados > .produto-teste:hover { background: var(--barber-destaque); }
+.produto-lados a:focus-visible { outline-color: var(--lc-titulo); }
+@media (max-width: 860px) {
+    .lados-cabecalho, .lados-grade { grid-template-columns: minmax(0, 1fr); }
+    .lados-cabecalho { align-items: start; }
+}
+@media (max-width: 520px) {
+    .lado-clinica ul { grid-template-columns: minmax(0, 1fr); }
+}

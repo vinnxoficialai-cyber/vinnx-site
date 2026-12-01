@@ -1,0 +1,92 @@
+:root { color-scheme: light; }
+/* O admin monta seu tema após o React iniciar. Os tokens a seguir personalizam
+   os controles e o estado confirmado da clínica fictícia em todos os visores. */
+html:root[data-admin-theme="clinical"]:not(.dark) {
+  --book-contorno: #78896F;
+  --admin-light-control-border: var(--book-contorno);
+  --admin-light-field-border: var(--book-contorno);
+  --clinical-primary-ink: var(--admin-light-text);
+  --admin-light-appointment: var(--admin-light-primary);
+  --admin-light-appointment-text: var(--admin-light-surface);
+  --clinical-card-shadow: 0 2px 4px rgb(70 89 64 / .06), 0 6px 16px rgb(70 89 64 / .05);
+}
+html:root[data-admin-theme="clinical"]:not(.dark) :is(.admin-native-app, #admin-overlay-root) {
+  --clinical-switch-on: var(--admin-light-primary);
+  --clinical-switch-off: var(--admin-light-elevated);
+  --clinical-switch-outline: var(--book-contorno);
+}
+html:root[data-admin-theme="clinical"]:not(.dark) .admin-modal-panel {
+  background: var(--admin-light-surface) !important;
+}
+.book-demo-area .agenda-mobile-day-button[aria-current="date"] {
+  background: var(--admin-light-primary) !important;
+  color: var(--admin-light-surface) !important;
+}
+.book-demo-area .agenda-mobile-day-button[aria-current="date"] > span {
+  color: var(--admin-light-surface) !important;
+}
+.book-demo-area input[placeholder] {
+  outline: 1px solid var(--book-contorno);
+  outline-offset: -1px;
+}
+.book-demo-area input[placeholder]:focus-visible,
+.book-demo-menu a:focus-visible,
+.book-demo-modo:focus-visible {
+  outline: 2px solid var(--admin-light-text);
+  outline-offset: 2px;
+}
+.book-demo-area .agenda-page-shell .text-emerald-500 {
+  color: var(--admin-light-text) !important;
+}
+.book-demo-area .agenda-page-shell .bg-emerald-500 {
+  background-color: var(--admin-light-primary);
+}
+.book-demo-area .dash-card svg:is(.text-blue-500, .text-emerald-500, .text-amber-500),
+.book-demo-area article :is(.text-blue-500, .text-emerald-500, .text-emerald-400) {
+  color: var(--admin-light-text) !important;
+}
+.book-demo-area article [class~="bg-emerald-500/10"] {
+  background-color: var(--admin-light-elevated);
+  border-color: var(--book-contorno);
+}
+.book-demo-area article .bg-emerald-400 { background-color: var(--admin-light-primary); }
+html:root[data-admin-theme="clinical"] .admin-native-app .agenda-appointment-card-shadow[data-agenda-status="confirmed"] {
+  background-image: none;
+  filter: none !important;
+}
+html:root[data-admin-theme="clinical"] .book-demo-area [data-agenda-card-mode="solid"][data-agenda-status="confirmed"]
+  :is([class~="text-white/70"], [class~="text-white/80"]) {
+  color: var(--admin-light-surface);
+}
+body { margin: 0; padding: 0 !important; color: var(--admin-light-text); }
+.book-demo-menu {
+  padding: 12px clamp(12px,2.5vw,26px); display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; background: var(--admin-light-surface); border-bottom: 1px solid var(--admin-light-outline-border);
+  color: var(--admin-light-text); font-size: 14px;
+}
+.book-demo-menu strong { font-size: 15px; line-height: 1.4; }
+.book-demo-menu strong span { color: var(--admin-light-muted-text); font-size: 13px; font-weight: 500; }
+.book-demo-menu nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.book-demo-menu a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid transparent; border-radius: 8px;
+  color: var(--admin-light-text); font-weight: 600; text-decoration: none;
+}
+.book-demo-menu a[aria-current="page"] { color: var(--admin-light-primary-text); background: rgb(var(--primary)); }
+.book-demo-menu a:hover, .book-demo-menu a:focus-visible { border-color: var(--clinical-primary-ink); }
+.book-demo-area { padding: clamp(12px,2vw,22px); min-width: 0; }
+html[data-admin-theme="clinical"] .book-demo-area.admin-native-app {
+  position: relative !important; inset: auto !important; width: auto !important; height: auto !important; overflow: visible !important;
+}
+.book-demo-modo { display: none; }
+.book-demo-detalhe div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--admin-light-outline-border); }
+.book-demo-detalhe div:last-child { border: 0; }
+.book-demo-detalhe dt { color: var(--admin-light-muted-text); }
+.book-demo-detalhe dd { text-align: right; font-weight: 600; color: var(--admin-light-text); }
+@media (max-width:767px) {
+  .book-demo-modo { display: block; min-height: 40px; margin: 0 0 12px auto; padding: 5px 12px; border: 1px solid var(--admin-light-outline-border); border-radius: 8px; font-weight: 600; color: var(--clinical-primary-ink); background: var(--admin-light-surface); }
+}
+@media (max-width:560px) {
+  .book-demo-menu { gap: 6px; }
+  .book-demo-menu nav { width: 100%; }
+  .book-demo-menu a { min-height: 42px; font-size: 13px; padding-inline: 8px; }
+}

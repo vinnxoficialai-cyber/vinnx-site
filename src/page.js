@@ -5,6 +5,7 @@
  */
 
 import { initNavbar } from './components/navbar.js';
+import './components/links-planos.js';
 
 function bootstrap() {
     // Na home quem revela a navbar e a timeline do hero. Aqui nao ha hero,

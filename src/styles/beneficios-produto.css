@@ -1,0 +1,340 @@
+/* 30/11/2026 (dono: "Quero adicionar uma nova seção de Benefícios/Funcionalidades no site ... com o visual atual"): os 11
+   benefícios do Book e do Barber. Os cards usam o visual da seção Benefícios de antes (produtos.css); o clique abre a
+   janela na moldura do painel (catalogo-recursos.css, cores --cp-* de cada produto) com o texto e as telas reais. */
+.produto-beneficios-11 { max-width: 1100px; }
+/* A regra dos parágrafos da seção (produtos.css) clareia o texto dos cards; a chamada fica na cor do título. */
+.produto-pagina .produto-beneficios-11 > .beneficios-chamada {
+    max-width: 62ch;
+    margin: calc(-1 * clamp(12px, 2vw, 22px)) 0 clamp(22px, 3vw, 32px);
+    color: var(--recursos-titulo, var(--produto-tinta));
+    font-size: 16px;
+    line-height: 1.6;
+}
+.produto-beneficios-11 .beneficios-grade { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.produto-pagina .produto-beneficios-11 .beneficios-grade > li {
+    position: relative;
+    padding: 0;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.beneficio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: clamp(22px, 2.5vw, 28px) 24px;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.beneficio-card h3 { margin: 4px 0 0; }
+.beneficio-card p { margin: 0; }
+.beneficio-numero {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .04em;
+    opacity: .55;
+}
+.beneficio-conhecer {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 15px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.beneficio-card:focus-visible { outline: 3px solid var(--produto-destaque, currentColor); outline-offset: 3px; }
+@media (hover: hover) {
+    .produto-pagina .produto-beneficios-11 .beneficios-grade > li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--produto-tinta) 60%, transparent);
+    }
+}
+
+/* A janela do benefício: o texto à esquerda e as telas à direita. */
+.beneficio-corpo {
+    display: grid;
+    grid-template-columns: minmax(260px, .85fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    padding: clamp(20px, 3vw, 44px);
+}
+.beneficio-texto { color: var(--cp-texto); }
+.beneficio-texto > svg {
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--cp-texto) 14%, transparent);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.beneficio-texto h4 {
+    margin: 16px 0 10px;
+    color: var(--cp-texto);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+}
+.beneficio-texto .recurso-situacao {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 2px 10px;
+    border: 1px solid color-mix(in srgb, var(--cp-texto) 45%, transparent);
+    border-radius: 99px;
+    color: var(--cp-texto);
+    font-size: 12.5px;
+}
+.beneficio-texto p { margin: 0; color: color-mix(in srgb, var(--cp-texto) 86%, transparent); font-size: 16px; line-height: 1.6; }
+.beneficio-texto ul { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.beneficio-texto li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.45; }
+.beneficio-texto li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .42em;
+    width: 11px;
+    height: 6px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    opacity: .9;
+}
+.beneficio-telas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 1.6vw, 20px);
+    min-width: 0;
+}
+.beneficio-telas img {
+    display: block;
+    min-width: 0;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 22px 50px color-mix(in srgb, var(--cp-sombra) 40%, transparent);
+}
+.beneficio-tela-tela {
+    flex: 1 1 0;
+    max-width: 100%;
+    max-height: calc(100dvh - 250px);
+    border-radius: 10px;
+}
+.beneficio-tela-celular {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: min(300px, 100%);
+    max-height: calc(100dvh - 250px);
+    border: 6px solid #111;
+    border-radius: 26px;
+}
+.beneficio-telas-3 .beneficio-tela-celular { max-width: 200px; }
+.beneficio-telas-3 .beneficio-tela-tela { flex-grow: 2; }
+@media (max-width: 860px) {
+    .beneficio-corpo { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .beneficio-telas { flex-wrap: wrap; }
+    .beneficio-tela-tela { flex-basis: 100%; width: 100%; max-height: none; }
+    .beneficio-tela-celular, .beneficio-telas-3 .beneficio-tela-celular { max-width: min(240px, 70%); max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .produto-pagina .produto-beneficios-11 .beneficios-grade > li { transition: none; }
+}
+
+/* 30/11/2026 (dono, sobre os cards: "ficou muito grande, consegue deixar mais bonito e menor todas as informações
+   aparecendo no card"): cards compactos e claros, em 4 colunas, com o ícone ao lado do título e o resumo embaixo. */
+.produto-book .produto-beneficios-11 {
+    --bf-fundo: var(--book-fundo);
+    --bf-borda: var(--book-borda);
+    --bf-titulo: var(--book-verde-escuro);
+    --bf-texto: var(--book-salvia);
+    --bf-icone: var(--book-verde-escuro);
+    --bf-icone-tinta: var(--book-branco);
+}
+.produto-barber .produto-beneficios-11 {
+    --bf-fundo: color-mix(in srgb, var(--barber-borda) 6%, var(--barber-branco));
+    --bf-borda: color-mix(in srgb, var(--barber-borda) 18%, var(--barber-branco));
+    --bf-titulo: var(--barber-superficie-alta);
+    --bf-texto: var(--barber-borda);
+    --bf-icone: var(--barber-superficie-alta);
+    --bf-icone-tinta: var(--barber-destaque);
+}
+.produto-pagina .produto-beneficios-11 .beneficios-grade {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+    gap: 12px;
+}
+.produto-pagina .produto-beneficios-11 .beneficios-grade > li {
+    border: 1px solid var(--bf-borda);
+    border-radius: 16px;
+    background: var(--bf-fundo);
+    box-shadow: none;
+    color: var(--bf-titulo);
+}
+.produto-pagina .produto-beneficios-11 .beneficio-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-areas: "icone titulo" "icone resumo" "icone ver";
+    align-content: start;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 16px 16px 14px;
+}
+.produto-pagina .produto-beneficios-11 .beneficio-card > svg {
+    grid-area: icone;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 9px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--bf-icone);
+    color: var(--bf-icone-tinta);
+}
+.produto-pagina .produto-beneficios-11 .beneficio-card h3 {
+    grid-area: titulo;
+    margin: 1px 0 0;
+    color: var(--bf-titulo);
+    font-size: 15.5px;
+    line-height: 1.3;
+}
+.produto-pagina .produto-beneficios-11 .beneficio-card p {
+    grid-area: resumo;
+    color: var(--bf-texto);
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+.produto-pagina .produto-beneficios-11 .beneficio-numero { display: none; }
+.produto-pagina .produto-beneficios-11 .beneficio-conhecer {
+    grid-area: ver;
+    margin-top: 4px;
+    padding: 0;
+    color: var(--bf-titulo);
+    font-size: 13px;
+    text-decoration: none;
+}
+@media (hover: hover) {
+    .produto-pagina .produto-beneficios-11 .beneficios-grade > li:hover {
+        transform: translateY(-2px);
+        border-color: var(--bf-icone);
+        box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--bf-titulo) 55%, transparent);
+    }
+    .produto-pagina .produto-beneficios-11 .beneficios-grade > li:hover .beneficio-conhecer { text-decoration: underline; text-underline-offset: .2em; }
+}
+
+/* 30/11/2026 (dono: "coloca essa função do video para ver todas as informações"): os cards em 2 colunas à esquerda e, ao
+   lado, o painel com o benefício inteiro do card com o mouse ou o foco. No celular, só a lista (o toque abre a janela). */
+.beneficios-vitrine {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(16px, 2.4vw, 28px);
+    align-items: start;
+}
+.produto-pagina .produto-beneficios-11 .beneficios-vitrine .beneficios-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.produto-pagina .produto-beneficios-11 .beneficios-grade > li:has(> [data-escolhido]) {
+    border-color: var(--bf-icone);
+    background: var(--produto-fundo, #fff);
+    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--bf-titulo) 55%, transparent);
+}
+.beneficios-previa {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: 16px;
+    padding: clamp(18px, 2vw, 26px);
+    border: 1px solid var(--bf-borda);
+    border-radius: 18px;
+    background: var(--bf-fundo);
+    color: var(--bf-titulo);
+    cursor: pointer;
+}
+.beneficios-previa-texto > svg {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 11px;
+    background: var(--bf-icone);
+    color: var(--bf-icone-tinta);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.produto-pagina .beneficios-previa-texto h4 { margin: 12px 0 6px; color: var(--bf-titulo); font-size: 20px; font-weight: 680; line-height: 1.25; letter-spacing: -.02em; }
+.produto-pagina .beneficios-previa-texto .recurso-situacao {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 2px 9px;
+    border: 1px solid var(--bf-borda);
+    border-radius: 99px;
+    background: var(--produto-fundo, #fff);
+    color: var(--bf-titulo);
+    font-size: 12px;
+}
+.produto-pagina .beneficios-previa-texto p { margin: 0; color: var(--bf-texto); font-size: 14.5px; line-height: 1.55; }
+.beneficios-previa-texto ul { display: grid; gap: 7px; margin: 14px 0 0; padding: 0; list-style: none; }
+.produto-pagina .beneficios-previa-texto li { position: relative; padding-left: 22px; color: var(--bf-titulo); font-size: 13.5px; line-height: 1.45; }
+.beneficios-previa-texto li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: .42em;
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid var(--bf-icone);
+    border-bottom: 2px solid var(--bf-icone);
+    transform: rotate(-45deg);
+}
+.beneficios-previa-telas { display: flex; justify-content: center; align-items: flex-end; gap: 10px; min-width: 0; }
+.beneficios-previa-telas img {
+    display: block;
+    min-width: 0;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--bf-titulo) 60%, transparent);
+}
+.beneficios-previa-telas .beneficio-tela-tela { flex: 1 1 0; max-width: 100%; max-height: 240px; border-radius: 8px; }
+.beneficios-previa-telas .beneficio-tela-celular { flex: 0 1 auto; width: auto; max-width: 150px; max-height: 300px; border: 4px solid #111; border-radius: 18px; }
+.beneficios-previa-telas-3 .beneficio-tela-celular { max-width: 104px; }
+.beneficios-previa-ver { justify-self: end; color: var(--bf-titulo); font-size: 13px; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 899px) {
+    .beneficios-vitrine { grid-template-columns: minmax(0, 1fr); }
+    .beneficios-previa { display: none; }
+    .produto-pagina .produto-beneficios-11 .beneficios-vitrine .beneficios-grade { grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); }
+    .produto-pagina .produto-beneficios-11 .beneficios-grade > li:has(> [data-escolhido]) { border-color: var(--bf-borda); background: var(--bf-fundo); box-shadow: none; }
+}
+/* O painel fica dentro da seção: tira dele o estilo dos cards da seção (produtos.css) na lista e no ícone. */
+.produto-pagina .produto-beneficios-11 .beneficios-previa-texto ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; margin: 14px 0 0; padding: 0; }
+.produto-pagina .produto-beneficios-11 .beneficios-previa-texto li {
+    display: block;
+    padding: 0 0 0 22px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--bf-titulo);
+}
+.produto-pagina .produto-beneficios-11 .beneficios-previa-texto > svg {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 9px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--bf-icone);
+    color: var(--bf-icone-tinta);
+}

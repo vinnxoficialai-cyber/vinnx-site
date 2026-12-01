@@ -7,7 +7,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 56rem;
+    max-width: 850px;
     margin: 0 auto;
     padding: 0 var(--space-4);
     margin-bottom: 0;
@@ -17,7 +17,7 @@
 
 .hero-cta {
     padding: 14px 36px !important;
-    font-size: var(--font-size-base) !important;
+    font-size: 16px !important;
 }
 
 /* Badge */
@@ -40,7 +40,7 @@
 }
 
 .hero-badge-text {
-    font-size: var(--font-size-xs);
+    font-size: clamp(10px, 1vw, 12px);
     font-weight: 500;
     color: #4ade80;
     text-transform: uppercase;
@@ -49,10 +49,10 @@
 
 /* Title */
 .hero-title {
-    font-size: var(--font-size-4xl);
+    font-size: clamp(34px, 4.5vw, 56px);
     font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1.15;
+    line-height: 1.08;
     margin-bottom: var(--space-6);
     padding: 0 var(--space-4);
 }
@@ -87,7 +87,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.7rem;
+    font-size: var(--card-caption-size);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -110,8 +110,8 @@
 /* 3D Model wrapper */
 .card-3d-model-wrap {
     position: relative;
-    width: 105px;
-    height: 105px;
+    width: 150px;
+    height: 150px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -134,8 +134,8 @@
 
 /* Fallback PNG if Three.js fails */
 .card-3d-logo-fallback {
-    width: 64px;
-    height: 64px;
+    width: 96px;
+    height: 96px;
     object-fit: contain;
     filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.4));
 }
@@ -194,18 +194,19 @@
 }
 
 .card-3d-footer span {
-    font-size: 0.7rem;
+    font-size: var(--card-caption-size);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    color: var(--color-gray-500);
+    color: var(--color-gray-400);
 }
 
 /* Subtitle */
 .hero-subtitle {
-    font-size: var(--font-size-base);
+    font-size: clamp(16px, 1.5vw, 19px);
     color: var(--color-gray-400);
-    max-width: var(--max-width-text);
+    max-width: 60ch;
+    text-wrap: balance;
     line-height: 1.6;
     margin-bottom: var(--space-10);
     padding: 0 var(--space-4);
@@ -219,7 +220,13 @@
     justify-content: center;
     align-items: flex-end;
     position: relative;
-    height: 340px;
+    --card-caption-size: 14px;
+    --card-label-size: 15px;
+    --card-width: clamp(285px, 25vw, 336px);
+    --card-height: clamp(340px, 29vw, 384px);
+    --fan-offset: min(calc(var(--card-width) + 20px), 31vw);
+    --fan-spread: clamp(0px, calc(45vw - var(--fan-offset) - var(--card-width) / 2), 58px);
+    height: calc(var(--card-height) + 64px);
     width: 100%;
     max-width: 100%;
     perspective: 1200px;
@@ -232,8 +239,8 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
-    width: 240px;
-    height: 285px;
+    width: var(--card-width);
+    height: var(--card-height);
     position: absolute;
     overflow: hidden;
     will-change: transform, opacity, filter;
@@ -250,6 +257,15 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+}
+
+.revenue-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 6px;
+    margin-bottom: 1rem;
 }
 
 /* Initial state (off-screen) */
@@ -270,7 +286,7 @@
 .card-left.card-in {
     opacity: 1;
     z-index: 10;
-    transform: translateX(-180px) translateY(15px) rotate(-8deg);
+    transform: translateX(calc(0px - var(--fan-offset))) translateY(15px) rotate(-8deg);
     background: linear-gradient(165deg, rgba(20, 20, 20, 0.9) 0%, rgba(5, 5, 5, 0.95) 100%);
     filter: blur(0);
 }
@@ -288,7 +304,7 @@
 .card-right.card-in {
     opacity: 1;
     z-index: 10;
-    transform: translateX(180px) translateY(15px) rotate(8deg);
+    transform: translateX(var(--fan-offset)) translateY(15px) rotate(8deg);
     background: linear-gradient(165deg, rgba(20, 20, 20, 0.9) 0%, rgba(5, 5, 5, 0.95) 100%);
     filter: blur(0);
 }
@@ -296,11 +312,11 @@
 /* Hover (desktop only) */
 @media (min-width: 1024px) {
     .fan-container:not(.scroll-spread):hover .card-left.card-in {
-        transform: translateX(-195px) translateY(8px) rotate(-12deg);
+        transform: translateX(calc(0px - var(--fan-offset) - min(12px, var(--fan-spread)))) translateY(8px) rotate(-8deg);
     }
 
     .fan-container:not(.scroll-spread):hover .card-right.card-in {
-        transform: translateX(195px) translateY(8px) rotate(12deg);
+        transform: translateX(calc(var(--fan-offset) + min(12px, var(--fan-spread)))) translateY(8px) rotate(8deg);
     }
 
     .fan-container:not(.scroll-spread):hover .card-center.card-in {
@@ -315,11 +331,11 @@
 }
 
 .fan-container.scroll-spread .card-left.card-in {
-    transform: translateX(calc(-180px - var(--spread, 0px))) translateY(15px) rotate(calc(-8deg - var(--spread-rot, 0deg)));
+    transform: translateX(calc(0px - var(--fan-offset) - min(var(--spread, 0px), var(--fan-spread)))) translateY(15px) rotate(calc(-8deg - min(2deg, var(--spread-rot, 0deg))));
 }
 
 .fan-container.scroll-spread .card-right.card-in {
-    transform: translateX(calc(180px + var(--spread, 0px))) translateY(15px) rotate(calc(8deg + var(--spread-rot, 0deg)));
+    transform: translateX(calc(var(--fan-offset) + min(var(--spread, 0px), var(--fan-spread)))) translateY(15px) rotate(calc(8deg + min(2deg, var(--spread-rot, 0deg))));
 }
 
 .fan-container.scroll-spread .card-center.card-in {
@@ -338,6 +354,40 @@
         filter: blur(6px);
         transform: translateY(150px) scale(0.88) !important;
     }
+}
+
+@media (max-width: 940px) {
+    .fan-container {
+        --card-caption-size: 15px;
+        --card-label-size: 16px;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 14px;
+        height: auto;
+        margin-top: 28px;
+        padding: 4px 0 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-color: var(--color-border) transparent;
+        perspective: none;
+    }
+
+    .fan-container .bento-card {
+        position: relative;
+        flex: 0 0 min(335px, 90%);
+        scroll-snap-align: start;
+    }
+
+    .fan-container .bento-card.card-in,
+    .fan-container.scroll-spread .bento-card.card-in {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title { padding: 0; }
+    .bento-card-inner { padding: 16px; }
 }
 
 /* Bar chart inside cards */

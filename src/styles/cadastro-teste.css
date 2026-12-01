@@ -1,0 +1,370 @@
+.pagina-book .cadastro-topo,
+.cadastro-teste.produto-book {
+    --cad-marca: var(--book-salvia);
+    --cad-superficie: var(--book-salvia);
+    --cad-selecionado: var(--book-verde-escuro);
+    --cad-claro: var(--book-branco);
+    --cad-borda: var(--book-borda);
+    --cad-acao: var(--book-verde-escuro);
+    --cad-acao-texto: var(--book-branco);
+}
+
+.pagina-barber .cadastro-topo,
+.cadastro-teste.produto-barber {
+    --cad-marca: var(--barber-borda);
+    --cad-superficie: var(--barber-superficie-alta);
+    --cad-selecionado: var(--barber-gradiente-superficie);
+    --cad-claro: var(--barber-titulo);
+    --cad-borda: color-mix(in srgb, var(--barber-borda-forte) 38%, var(--barber-branco));
+    --cad-acao: var(--barber-gradiente-acao);
+    --cad-acao-texto: var(--barber-fundo);
+}
+
+.cadastro-teste.produto-pagina {
+    padding: 0 0 clamp(46px, 7vw, 90px);
+    min-height: 100vh;
+    color-scheme: light;
+}
+
+/* A faixa do topo com a MESMA medida do menu das páginas de produto (30/11/2026; dono: "essa facha ... esta dando
+   diferença de tamanho quando vou cadastra a conta, padronize o tamanho dela"): a altura (84 px; 68 px até 1023 px),
+   o recuo dos lados e a largura da marca são os de .navbar e .navbar-marca-produto (components.css, produtos.css). */
+.cadastro-topo {
+    --largura-marca: clamp(148px, 13.5vw, 190px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 84px;
+    padding: 12px max(clamp(24px, 3vw, 52px), calc((100% - var(--max-width, 1280px)) / 2));
+    background: var(--cad-marca);
+    color: var(--cad-claro);
+}
+@media (max-width: 1023px) {
+    .cadastro-topo {
+        --largura-marca: clamp(104px, 31vw, 139px);
+        min-height: 68px;
+        padding: 8px clamp(12px, 3vw, 28px);
+    }
+}
+
+.cadastro-topo a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cadastro-topo a:hover { text-decoration: underline; }
+/* Só a marca fica branca: a bandeira do botão de idioma, também no topo, não (30/11/2026). */
+.cadastro-topo > a img { width: var(--largura-marca); height: auto; filter: brightness(0) invert(1); }
+/* Compensa a margem transparente do SVG do Book, como no menu. */
+.pagina-book .cadastro-topo > a img { width: calc(var(--largura-marca) * 1.04); }
+
+.cadastro-intro,
+.cadastro-form {
+    width: min(100% - 40px, 1000px);
+    margin-inline: auto;
+}
+
+.cadastro-intro {
+    margin-block: clamp(32px, 5vw, 65px) clamp(26px, 3.5vw, 44px);
+    text-align: center;
+}
+
+.cadastro-intro h1 {
+    max-width: 24ch;
+    margin-inline: auto;
+    color: var(--produto-tinta);
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -.055em;
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+.cadastro-intro p {
+    max-width: 62ch;
+    margin: 12px auto 0;
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.cadastro-teste[data-modalidade="assinatura"] .cadastro-intro h1 { max-width: 34ch; }
+.cadastro-planos > .cadastro-periodos { margin-top: 0; }
+
+.cadastro-form { display: grid; gap: clamp(24px, 3vw, 36px); }
+.cadastro-teste [hidden] { display: none !important; }
+.cadastro-form .oferta-status:empty { display: none; }
+.cadastro-form .oferta-repetir { justify-self: start; text-decoration: underline; }
+.cadastro-plano :is(h3, li), .cadastro-resumo { overflow-wrap: anywhere; }
+.cadastro-form fieldset { min-width: 0; padding: 0; border: 0; }
+.cadastro-form legend {
+    color: var(--produto-tinta);
+    font-size: clamp(20px, 2.3vw, 27px);
+    letter-spacing: -.04em;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cadastro-periodos {
+    display: flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    margin: 15px 0 18px;
+    padding: 3px;
+    border: 1px solid var(--cad-borda);
+    border-radius: 99px;
+}
+
+.cadastro-periodos label,
+.cadastro-plano { position: relative; cursor: pointer; }
+.cadastro-modalidade .cadastro-periodos { margin: 0 auto; }
+.cadastro-modalidade .cadastro-periodos label > span { min-height: 44px; }
+
+.cadastro-modalidade legend,
+.cadastro-periodos input,
+.cadastro-plano > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.cadastro-periodos label > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.cadastro-periodos input:checked + span {
+    background: var(--produto-tinta);
+    color: var(--cad-claro);
+}
+
+.cadastro-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cadastro-plano-conteudo {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(18px, 2.4vw, 28px);
+    border: 1px solid var(--cad-superficie);
+    border-radius: 16px;
+    background: var(--cad-superficie);
+    color: var(--cad-claro);
+}
+
+.cadastro-plano-conteudo::before {
+    content: "";
+    position: absolute;
+    top: clamp(19px, 2.4vw, 29px);
+    right: clamp(18px, 2.4vw, 28px);
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.cadastro-plano > input:checked + .cadastro-plano-conteudo {
+    background: var(--cad-selecionado);
+    outline: 2px solid var(--cad-marca);
+    outline-offset: 2px;
+}
+
+.cadastro-plano > input:checked + .cadastro-plano-conteudo::before {
+    background: radial-gradient(circle closest-side, currentColor 58%, transparent 65%);
+}
+
+.cadastro-topo a:focus-visible,
+.cadastro-periodos input:focus-visible + span,
+.cadastro-plano > input:focus-visible + .cadastro-plano-conteudo,
+.cadastro-campos input:focus-visible,
+button.cadastro-enviar:focus-visible,
+.cadastro-enviar button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.cadastro-plano > input:focus-visible + .cadastro-plano-conteudo {
+    outline-color: var(--produto-tinta);
+    outline-offset: 5px;
+}
+
+.cadastro-periodos input:focus-visible + span,
+button.cadastro-enviar:focus-visible,
+.cadastro-enviar button:focus-visible { outline-color: var(--produto-tinta); }
+
+.cadastro-plano h3 {
+    padding-right: 30px;
+    font-size: clamp(23px, 2.7vw, 32px);
+    letter-spacing: -.045em;
+    line-height: 1.15;
+    color: inherit;
+}
+
+.cadastro-plano ul {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0 18px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cadastro-plano li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+}
+.cadastro-plano li::before { content: "✓"; font-size: .85em; }
+
+.cadastro-preco {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.cadastro-preco strong {
+    font-size: clamp(26px, 3vw, 35px);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    white-space: nowrap;
+}
+
+.cadastro-total {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.cadastro-total[hidden] { display: none; }
+
+.cadastro-dados,
+.cadastro-resumo,
+.cadastro-enviar,
+.cadastro-ja-cliente,
+.cadastro-status { width: min(100%, 740px); margin-inline: auto; }
+
+.cadastro-ja-cliente { margin-top: -8px; text-align: center; font-size: 15px; line-height: 1.5; }
+.cadastro-ja-cliente a {
+    color: var(--produto-tinta);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cadastro-ja-cliente a:focus-visible { outline: 2px solid var(--produto-tinta); outline-offset: 3px; border-radius: 4px; }
+
+.cadastro-aviso { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+
+.cadastro-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.cadastro-campos label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.cadastro-campos input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 9px 12px;
+    border: 1px solid color-mix(in srgb, var(--cad-marca) 55%, var(--produto-fundo));
+    border-radius: 8px;
+    background: var(--produto-fundo);
+    color: var(--produto-tinta);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.cadastro-campos input:focus-visible { outline-width: 2px; outline-offset: 1px; }
+
+.cadastro-resumo { margin-bottom: -12px; font-size: 15px; line-height: 1.5; }
+.cadastro-status {
+    display: grid;
+    gap: 7px;
+    padding: 20px 22px;
+    border: 1px solid var(--cad-borda);
+    border-left: 4px solid var(--cad-marca);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--cad-marca) 6%, var(--produto-fundo));
+    color: var(--produto-tinta);
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.cadastro-status:focus-visible { outline: 2px solid var(--cad-marca); outline-offset: 2px; }
+.cadastro-status > strong { font-size: 18px; line-height: 1.3; letter-spacing: -.025em; }
+.cadastro-status:empty, .cadastro-status[hidden] { display: none; }
+
+button.cadastro-enviar,
+.cadastro-enviar button {
+    display: block;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--cad-acao);
+    color: var(--cad-acao-texto);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.cadastro-enviar button { width: 100%; }
+button.cadastro-enviar:disabled, .cadastro-enviar button:disabled { opacity: .7; cursor: wait; }
+
+@media (max-width: 660px) {
+    .cadastro-intro, .cadastro-form { width: calc(100% - 32px); }
+    .cadastro-grade, .cadastro-campos { grid-template-columns: 1fr; }
+    .cadastro-grade { gap: 10px; }
+    .cadastro-plano-conteudo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 12px;
+        align-content: start;
+        padding: 16px;
+    }
+    .cadastro-plano-conteudo::before { top: 20px; left: 16px; right: auto; width: 16px; height: 16px; }
+    .cadastro-plano h3 { padding: 0 0 0 23px; }
+    .cadastro-plano ul { grid-column: 1 / -1; grid-row: 3; gap: 4px; margin: 10px 0 0; }
+    .cadastro-preco { grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; align-self: center; text-align: right; }
+    .cadastro-preco strong { font-size: 22px; }
+    .cadastro-total { grid-column: 1 / -1; text-align: right; margin-top: 2px; }
+    .cadastro-campos { gap: 14px; }
+}
+
+@media (max-width: 370px) {
+    .cadastro-plano-conteudo { grid-template-columns: 1fr; }
+    .cadastro-preco, .cadastro-total, .cadastro-plano ul { grid-column: 1; grid-row: auto; text-align: left; }
+    .cadastro-preco { margin-top: 8px; }
+}
+
+/* O erro embaixo do campo (30/11/2026; dono: "deve aparecer erro e impedir o cadastro"; src/components/erros-dos-campos.js).
+   O vermelho se mistura com a cor do texto da página: fica mais claro no fundo escuro e mais escuro no claro. */
+.campo-erro {
+    display: block;
+    color: color-mix(in srgb, #e5484d 78%, var(--produto-tinta, currentColor));
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.cadastro-campos input[aria-invalid="true"] { border-color: #e5484d; }
+.cadastro-campos label { align-content: start; }

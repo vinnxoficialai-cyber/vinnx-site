@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="pagina-book">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#60745A">
+    <script src="/entrada-divulgacao.js"></script>
+    <title>VINNX Book | A agenda da sua clínica em um só lugar. | VINNX AI</title>
+    <meta name="description" content="Reúna os horários dos profissionais em uma agenda. Seus clientes escolhem o serviço e reservam um horário pelo site da clínica.">
+    <link rel="canonical" href="https://book.vinnxai.fun/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="VINNX Book | A agenda da sua clínica em um só lugar.">
+    <meta property="og:description" content="Reúna os horários dos profissionais em uma agenda. Seus clientes escolhem o serviço e reservam um horário pelo site da clínica.">
+    <meta property="og:url" content="https://book.vinnxai.fun/">
+    <meta property="og:image" content="https://www.vinnxai.com/produtos/agenda-book-desktop.png">
+    <link rel="icon" type="image/png" href="/logo-verde.png">
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+    <link rel="stylesheet" href="/src/styles/responsive.css">
+    <link rel="stylesheet" href="/src/styles/pages.css">
+    <link rel="stylesheet" href="/src/styles/produtos.css">
+    <link rel="stylesheet" href="/src/styles/planos-produto.css">
+    <link rel="stylesheet" href="/src/styles/como-funciona-lados.css">
+    <link rel="stylesheet" href="/src/styles/demonstracao-admin.css">
+    <link rel="stylesheet" href="/src/styles/catalogo-recursos.css">
+    <link rel="stylesheet" href="/src/styles/beneficios-produto.css">
+    <link rel="stylesheet" href="/src/styles/banner-acesso.css">
+</head>
+<body class="page-static">
+    <!--#include navbar-->
+    <main id="conteudo" class="produto-pagina produto-book">
+        <div class="produto-introducao abertura-com-video">
+            <video id="video-abertura" muted loop playsinline preload="none"
+                poster="/produtos/book-clinicas-em-sequencia.webp" src="/produtos/book-clinicas-em-sequencia.mp4" aria-hidden="true">
+                <track id="clinicas-em-cena" kind="metadata" src="/produtos/book-clinicas-em-sequencia.vtt">
+            </video>
+            <div class="marca-clinica-em-cena">
+                <a data-clinica="shanti" href="https://shantimaisonspa.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site da Shanti Maison Head Spa em uma nova aba">
+                    <img src="/produtos/marca-shanti-maison.webp" alt="Shanti Maison Head Spa" width="224" height="224">
+                </a>
+                <a data-clinica="jamy" href="https://jamybeauty.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site da Jamy Beauty em uma nova aba" hidden>
+                    <img src="/produtos/marca-jamy-beauty.webp" alt="Jamy Beauty" width="320" height="168">
+                </a>
+            </div>
+            <header class="produto-abertura">
+                <h1>Sua clínica em dia, <span>da agenda ao retorno</span></h1>
+                <p>Teste grátis<span data-oferta-prazo></span>. Seus clientes marcam pelo site da clínica e sua equipe consulta a ficha antes de cada atendimento.</p>
+                <ul class="produto-vantagens" role="list">
+                    <li>Agendamento online</li>
+                    <li>Reserva de salas</li>
+                    <li>Histórico de atendimentos</li>
+                </ul>
+                <a class="produto-teste" href="{{urlComecar}}" target="_blank" rel="noopener noreferrer">Quero testar na minha clínica <span aria-hidden="true">→</span></a>
+            </header>
+        </div>
+        <div class="produto-interior">
+            <!-- 30/11/2026 (dono: "Quero adicionar uma nova seção de Benefícios/Funcionalidades"): os 11 benefícios no lugar dos 3
+                 de antes; texto e telas em src/data/beneficios-book.js. -->
+            <!--#include beneficios-produto-->
+            <!--#include banner-acesso-->
+            <section class="produto-funcionalidades" id="funcionalidades" aria-labelledby="titulo-funcionalidades">
+                <h2 id="titulo-funcionalidades" data-i18n-bloco>Funcionalidades do <span>Book</span></h2>
+                <!--#include catalogo-recursos-->
+                <div class="capturas-recursos">
+                    <div id="book-agendamento-online-ampliado" class="captura-painel" popover role="dialog" aria-labelledby="book-agendamento-online-titulo">
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Book</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Book</span>
+                                    <button type="button" popovertarget="book-agendamento-online-ampliado" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="captura-visor" tabindex="0" role="region" aria-label="Agendamento online">
+                                    <img src="/produtos/book-agendamento-online.webp" width="952" height="952" loading="lazy" alt="Reserva de limpeza de pele no site da clínica com o horário das 10h30 selecionado.">
+                                </div>
+                                <figcaption><h4 id="book-agendamento-online-titulo">Agendamento online</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div id="book-historico-ampliado" class="captura-painel" popover role="dialog" aria-labelledby="book-historico-titulo">
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Book</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Book</span>
+                                    <button type="button" popovertarget="book-historico-ampliado" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="captura-visor" tabindex="0" role="region" aria-label="Histórico de atendimentos">
+                                    <img src="/produtos/book-historico.webp" width="1022" height="828" loading="lazy" alt="Histórico de dois atendimentos concluídos com data, procedimento e profissional.">
+                                </div>
+                                <figcaption><h4 id="book-historico-titulo">Histórico de atendimentos</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div id="book-orcamentos-ampliado" class="captura-painel" popover role="dialog" aria-labelledby="book-orcamentos-titulo">
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Book</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Book</span>
+                                    <button type="button" popovertarget="book-orcamentos-ampliado" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="captura-visor" tabindex="0" role="region" aria-label="Orçamentos por cliente">
+                                    <img src="/produtos/book-orcamentos.webp" width="1060" height="818" loading="lazy" alt="Três orçamentos de exemplo com procedimentos, valores, sinal e validade.">
+                                </div>
+                                <figcaption><h4 id="book-orcamentos-titulo">Orçamentos por cliente</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 30/11/2026 (dono, com a foto de outra página: "pode fazer o mesmo no book"): o "Como funciona" em dois lados,
+                 o da clínica e o do cliente, no lugar dos 3 passos. Só o que o Book entrega e a página já mostra. -->
+            <section class="produto-lados" id="como-funciona" aria-labelledby="roteiro-titulo">
+                <header class="lados-cabecalho">
+                    <div>
+                        <p class="lados-etiqueta">Como funciona</p>
+                        <h2 id="roteiro-titulo">Gestão do seu lado, praticidade para seus clientes</h2>
+                    </div>
+                    <p>A equipe usa o Book pelo navegador, no computador ou no celular. O cliente agenda pelo site da clínica, sem instalar nada.</p>
+                </header>
+                <div class="lados-grade">
+                    <article class="lado lado-clinica">
+                        <span class="lado-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+                        <p class="lado-rotulo">Do lado da clínica</p>
+                        <h3>Agenda, salas e atendimentos em um só painel</h3>
+                        <p>Cadastre os procedimentos e indique quem realiza cada um. Antes da sessão, a equipe consulta a ficha de anamnese; depois, registra como foi o atendimento. Cada profissional entra com o próprio acesso.</p>
+                        <ul role="list">
+                            <li>Agenda de cada profissional</li>
+                            <li>Reserva de salas, macas e equipamentos</li>
+                            <li>Comanda e comissões</li>
+                            <li>Histórico do cliente no retorno</li>
+                        </ul>
+                    </article>
+                    <article class="lado lado-cliente">
+                        <span class="lado-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+                        <p class="lado-rotulo">Do lado do seu cliente</p>
+                        <h3>Seu cliente marca na hora que quiser</h3>
+                        <p>Pelo site da clínica, o cliente escolhe o procedimento e um horário livre, mesmo quando a recepção está ocupada. Basta abrir o link.</p>
+                        <ul role="list">
+                            <li>Horários livres na hora</li>
+                            <li>Orçamento com o sinal e o valor do dia</li>
+                            <li>Sem instalar aplicativo</li>
+                        </ul>
+                    </article>
+                </div>
+                <!--#include teste-book-->
+            </section>
+            <section class="produto-demo demo-admin" id="demonstracao" aria-labelledby="titulo-demonstracao">
+                <header class="demo-admin-intro">
+                    <p class="demo-admin-contexto">Demonstração com dados fictícios</p>
+                    <h2 id="titulo-demonstracao">Admin do Book</h2>
+                    <p class="demo-intro">Gerencie os procedimentos e a agenda da clínica em um só lugar.</p>
+                    <h3>Na rotina da recepção</h3>
+                    <ul role="list">
+                        <li>Consultar preços e duração das sessões</li>
+                        <li>Ver a agenda de cada profissional</li>
+                        <li>Encontrar o próximo horário livre</li>
+                    </ul>
+                    <a class="ver-produto" href="#ver-produto">Ver produto <span aria-hidden="true">↗</span></a>
+                </header>
+                <div class="demo-admin-palco">
+                    <video id="demo-admin-video" width="1126" height="844" muted playsinline loop preload="none"
+                           src="/produtos/demonstracao-admin-book.mp4" poster="/produtos/demonstracao-admin-book.webp"
+                           aria-label="Demonstração do admin do Book. Os procedimentos e a agenda da clínica rolam nas telas do computador e do celular."></video>
+                </div>
+            </section>
+            <!--#include planos-produto-->
+            <section class="produto-faq" id="perguntas-frequentes" aria-labelledby="titulo-faq">
+                <h2 id="titulo-faq" data-i18n-bloco>Perguntas <span>Frequentes</span></h2>
+                <div class="perguntas-do-produto">
+                    <details name="perguntas-book">
+                        <summary>O Book serve para quem atende em uma só clínica? E para quem tem várias unidades?</summary>
+                        <p>Os limites da clínica variam conforme o plano. <span data-oferta-faq></span> <a href="#planos">Compare os planos do Book.</a></p>
+                    </details>
+                    <details name="perguntas-book">
+                        <summary>Preciso de computador para configurar a agenda da clínica?</summary>
+                        <p>Você pode começar pelo celular. Cadastre os procedimentos, informe os preços e a duração das sessões e escolha os profissionais que realizam cada atendimento. Depois, compartilhe o link da agenda com seus clientes.</p>
+                    </details>
+                    <details name="perguntas-book">
+                        <summary>Como explico ao cliente o sinal de uma sessão?</summary>
+                        <p>No orçamento, mostre o preço do procedimento, o sinal e o valor que fica para o dia do atendimento. Por exemplo, se uma limpeza de pele custa R$ 140 e a clínica recebe R$ 40 de sinal, o cliente paga os R$ 100 restantes no dia da sessão.</p>
+                    </details>
+                    <details name="perguntas-book">
+                        <summary>Como cancelo a assinatura da clínica?</summary>
+                        <p>Para solicitar o cancelamento, <a href="mailto:vinnxoficialai@gmail.com?subject=Cancelamento%20da%20assinatura%20do%20Book">fale com o suporte do Book</a>. Informe o nome da clínica e peça a confirmação da data em que termina o acesso ao painel.</p>
+                    </details>
+                    <details name="perguntas-book">
+                        <summary>Quando o cliente paga por Pix, o dinheiro entra na conta da clínica?</summary>
+                        <p>Se o cliente usa a chave Pix da clínica, o valor vai para a conta vinculada a essa chave. Confira o crédito no banco e registre o recebimento no Book para acompanhar quanto já foi pago.</p>
+                    </details>
+                    <details name="perguntas-book">
+                        <summary>Posso emitir nota fiscal dos procedimentos pelo Book?</summary>
+                        <p>A emissão da nota fiscal de serviço (NFS-e) é feita fora do Book, no emissor usado pela clínica. Na comanda do atendimento, você pode consultar quais procedimentos foram realizados e os respectivos valores.</p>
+                    </details>
+                    <details name="perguntas-book">
+                        <summary>Como instalo o Book no celular? Meus clientes também precisam instalar?</summary>
+                        <p id="aplicativo-book">O aplicativo do VINNX Book chegará em breve à App Store e ao Google Play. Enquanto isso, sua equipe já pode instalar o Book pelo navegador do celular. No iPhone, abra o Book no Safari, toque em <strong>Compartilhar</strong> e escolha <strong>Adicionar à Tela de Início</strong>. No Android, use <strong>Instalar aplicativo</strong> quando a opção aparecer. Para agendar, basta o cliente abrir o link da clínica.</p>
+                    </details>
+                </div>
+                <!--#include teste-book-->
+            </section>
+        </div>
+    </main>
+    <!--#include apresentacao-admin-->
+    <!--#include footer-->
+    <script type="module" src="/src/page.js"></script>
+    <script type="module" src="/src/components/video-abertura.js"></script>
+    <script type="module" src="/src/components/demonstracao-admin.js"></script>
+    <script type="module" src="/src/components/catalogo-recursos.js"></script>
+</body>
+</html>

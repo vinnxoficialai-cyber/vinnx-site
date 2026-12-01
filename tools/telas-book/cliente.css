@@ -1,0 +1,2 @@
+/* O botão do laboratório de desenvolvimento (Mock Lab) não faz parte do app do cliente. */
+.booking-mock-lab-fab, .booking-mock-lab-panel { display: none !important; }

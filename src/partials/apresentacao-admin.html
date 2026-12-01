@@ -1,0 +1,28 @@
+    <main class="vista-admin" id="ver-produto" aria-labelledby="titulo-admin" data-painel="{{urlDemoAdmin}}" hidden>
+        <div class="vista-admin-interior">
+            <header class="vista-admin-cabecalho">
+                <h1 id="titulo-admin" tabindex="-1">Admin do VINNX {{nomeAdmin}}</h1>
+            </header>
+            <figure class="vista-admin-janela" aria-label="Apresentação interativa do VINNX {{nomeAdmin}}">
+                <div class="vista-admin-barra">
+                    <i aria-hidden="true"></i><span>Painel do {{nomeAdmin}}</span>
+                    <a class="vista-admin-voltar" href="#demonstracao"><span aria-hidden="true">←</span> Voltar</a>
+                </div>
+                <div class="vista-admin-palco">
+                    <div class="vista-admin-visor" data-visor="principal" data-largura="1440"></div>
+                    <div class="vista-admin-visor" data-visor="celular" data-largura="390"></div>
+                    <picture class="vista-admin-moldura" aria-hidden="true">
+                        <source media="(max-width: 700px)" srcset="{{midiaAdmin}}palco-admin-celular.webp">
+                        <img src="{{midiaAdmin}}palco-admin-desktop.webp" width="1920" height="1080" loading="lazy" alt="">
+                    </picture>
+                </div>
+                <figcaption class="vista-admin-legenda">
+                    <span data-nome-cena>{{servicosAdmin}}</span>
+                    <span class="vista-admin-indicador" aria-hidden="true"><i></i><i></i></span>
+                </figcaption>
+            </figure>
+            <template data-modelo-visor>
+                <iframe title="Área administrativa do VINNX {{nomeAdmin}}" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+            </template>
+        </div>
+    </main>

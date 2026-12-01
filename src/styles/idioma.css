@@ -1,0 +1,194 @@
+/* O seletor de idioma (src/i18n/seletor.js). 30/11/2026, dono: "nos idioma eu quero que você faz a mesma coisa que esta
+   no vídeo" -- o da área do cliente do VINNX Book: botão redondo em vidro, com o globo trocando com a bandeira do idioma
+   ativo, e o painel "Idioma" que sobe de baixo com as quatro opções. */
+
+/* ── o botão ── */
+.seletor-idioma {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 10%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: inherit;
+    cursor: pointer;
+    transition: transform .15s ease, background-color .2s ease;
+}
+.seletor-idioma:hover { background: rgb(255 255 255 / 18%); }
+.seletor-idioma:active { transform: scale(.95); }
+.seletor-idioma:focus-visible { outline: 2px solid var(--color-primary, currentColor); outline-offset: 3px; }
+
+/* O globo TROCA com a bandeira do idioma ativo, em laço lento (o mesmo ciclo do Book: 7 s, a bandeira ~2 s). */
+.idioma-troca {
+    position: relative;
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+}
+.idioma-troca-globo,
+.idioma-troca-bandeira {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.idioma-troca-globo svg { width: 22px; height: 22px; }
+.idioma-troca-globo { animation: idioma-globo 7s ease-in-out infinite; }
+.idioma-troca-bandeira { opacity: 0; animation: idioma-bandeira 7s ease-in-out infinite; }
+.idioma-bandeira-redonda {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 20%), 0 0 0 1px rgb(255 255 255 / 14%);
+}
+@keyframes idioma-globo {
+    0%, 46% { opacity: 1; transform: translateY(0) scale(1); }
+    54%, 82% { opacity: 0; transform: translateY(-45%) scale(.72); }
+    90%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes idioma-bandeira {
+    0%, 46% { opacity: 0; transform: translateY(45%) scale(.72); }
+    54%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+    90%, 100% { opacity: 0; transform: translateY(45%) scale(.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .idioma-troca-globo, .idioma-troca-bandeira { animation: none; }
+}
+
+/* Os lugares do botão. */
+.navbar-idioma { display: inline-flex; flex: none; }
+/* Abaixo de 1200 px o menu do computador não cabe com o botão (nas páginas de produto ele já passava da tela em 1024
+   px com o "Faça seu login"); ali o idioma fica no rodapé e, até 1023 px, no menu do celular. */
+@media (max-width: 1199px) { .navbar-idioma { display: none; } }
+.navbar-idioma-celular { display: flex; padding: 8px 10px; border-bottom: 1px solid var(--color-border); }
+.footer-idioma { display: inline-flex; }
+.cadastro-idioma { display: inline-flex; margin-inline-start: auto; }
+.seletor-idioma-flutuante {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-start: 16px;
+    z-index: 60;
+    color: #fff;
+}
+.seletor-idioma-flutuante .seletor-idioma { background: rgb(20 20 20 / 55%); }
+
+/* ── o painel ── */
+.idioma-painel {
+    --idioma-destaque: var(--color-primary, #2fbf71);
+    width: min(100%, 440px);
+    max-width: 100%;
+    max-height: min(88dvh, 560px);
+    margin: auto auto 0;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    background: #fff;
+    color: #17191c;
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 28%);
+    font-family: inherit;
+    overflow-y: auto;
+}
+.idioma-painel[open] { animation: idioma-sobe .28s cubic-bezier(.2, .8, .2, 1); }
+.idioma-painel::backdrop {
+    background: rgb(0 0 0 / 45%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+@keyframes idioma-sobe {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .idioma-painel[open] { animation: none; }
+}
+@media (min-width: 641px) {
+    .idioma-painel { margin-bottom: 24px; border-radius: 24px; }
+}
+.idioma-painel-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.idioma-painel-icone {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f0f1f2;
+    color: #5b6068;
+}
+.idioma-painel-icone svg { width: 20px; height: 20px; }
+.idioma-painel-topo > div { flex: 1; min-width: 0; }
+.idioma-painel-topo h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: normal; }
+.idioma-painel-topo p { margin: 2px 0 0; font-size: 13px; line-height: 1.35; color: #6b7078; }
+.idioma-painel-fechar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #e3e5e8;
+    border-radius: 50%;
+    background: #fff;
+    color: #3a3f46;
+    cursor: pointer;
+}
+.idioma-painel-fechar svg { width: 16px; height: 16px; }
+.idioma-opcoes { display: flex; flex-direction: column; gap: 8px; }
+.idioma-opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid #e3e5e8;
+    border-radius: 16px;
+    background: #f7f8f9;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.idioma-opcao:hover { background: #eef0f2; }
+.idioma-opcao-ativa { border-color: var(--idioma-destaque); background: #f1f3f1; }
+.idioma-opcao-nome { display: inline-flex; align-items: center; gap: 12px; }
+.idioma-bandeira {
+    width: 22px;
+    height: 16px;
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+}
+.idioma-opcao-marca { display: inline-flex; color: #1f9d55; visibility: hidden; }
+.idioma-opcao-marca svg { width: 16px; height: 16px; }
+.idioma-opcao-ativa .idioma-opcao-marca { visibility: visible; }
+.idioma-painel :focus-visible { outline: 2px solid var(--idioma-destaque); outline-offset: 2px; }
+
+/* As páginas legais traduzidas avisam que vale a versão em português (o aviso some em pt-BR). */
+.aviso-traducao {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border-inline-start: 3px solid var(--color-primary, currentColor);
+    background: rgba(127, 127, 127, .08);
+    font-size: 14px;
+}

@@ -1,0 +1,14 @@
+/* As cores do painel do Barber usadas no site (tools/admin-barber/painel.css). */
+:root {
+    color-scheme: dark;
+    --primary: 0 191 98;
+    --primary-50: 230 249 239;
+    --primary-500: 0 191 98;
+    --primary-600: 0 168 86;
+    --primary-700: 0 143 73;
+    --public-bg: #0a0a0a;
+}
+/* Os gráficos usam hsl(var(--primary)); dentro deles o mesmo verde em HSL. */
+.recharts-wrapper { --primary: 151 100% 37%; }
+/* A captura pega a página inteira, sem o corte na altura da janela. */
+html, body, #root { height: auto !important; overflow: visible !important; }

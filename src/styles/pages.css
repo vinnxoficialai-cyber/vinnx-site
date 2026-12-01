@@ -6,7 +6,7 @@
 /* Nas paginas de conteudo nao existe a timeline do hero que revela a navbar
    na home, entao a barra ja entra visivel - sem depender de JavaScript. */
 body.page-static .navbar {
-    transform: translateX(-50%) translateY(0);
+    transform: none;
     opacity: 1;
 }
 

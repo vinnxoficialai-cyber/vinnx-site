@@ -1,0 +1,583 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ameixa" x2=".95" y2=".45" gradientUnits="objectBoundingBox">
+      <stop stop-color="#61244f"/><stop offset=".48" stop-color="#a24c73"/><stop offset="1" stop-color="#d49399"/>
+    </linearGradient>
+    <linearGradient id="salvia" x2=".92" y2=".65">
+      <stop stop-color="#d7e4d7"/><stop offset=".52" stop-color="#94b6a9"/><stop offset="1" stop-color="#577a7d"/>
+    </linearGradient>
+    <linearGradient id="pessego" x1="0" y1="1" x2=".88" y2="0">
+      <stop stop-color="#f4dfad"/><stop offset=".55" stop-color="#eebe92"/><stop offset="1" stop-color="#d48870"/>
+    </linearGradient>
+    <linearGradient id="papel" x2="1" y2=".3">
+      <stop stop-color="#e4d8b8"/><stop offset=".46" stop-color="#fff4db"/><stop offset="1" stop-color="#e9d9bb"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="cortes" viewBox="0 0 64 64">
+    <!-- The teeth share one silhouette so the comb reads at card size. -->
+    <g transform="rotate(-20 29 20)">
+      <path fill="url(#ameixa)" d="M6 12h43a2 2 0 0 1 2 2v12h-3v-8h-3v8h-3v-8h-3v8h-3v-8h-3v8h-3v-8h-3v8h-3v-8h-3v8h-3v-8H6a3 3 0 0 1 0-6Z"/>
+    </g>
+    <path fill="#527377" d="m25 36 34-10c-4 6-14 9-29 13l-5 1Z"/>
+    <path fill="url(#salvia)" d="m25 37 26-25c-1 8-10 18-22 28Z"/>
+    <path d="m20 45 10-11m-8 18 2-10 9-6" fill="none" stroke="#20383e" stroke-width="3.4" stroke-linecap="round"/>
+    <g fill="none" stroke="#364852" stroke-width="4.3">
+      <ellipse cx="13.5" cy="46" rx="7.7" ry="5.6" transform="rotate(-23 13.5 46)"/>
+      <ellipse cx="23" cy="51.5" rx="5.3" ry="6" transform="rotate(20 23 51.5)"/>
+    </g>
+    <circle cx="29" cy="36.5" r="2.3" fill="#e7b280"/>
+  </symbol>
+
+  <symbol id="atendimento" viewBox="0 0 64 64">
+    <path fill="url(#salvia)" d="M4 48c1-13 3-23 12-25l8 1c8 3 12 12 14 24Z"/>
+    <path fill="#34565a" d="m14 25 3-2 2 8 7-1-2-7 3 1 5 25H11Z"/>
+    <path fill="url(#pessego)" d="m15 17 2 10 6 2 2-6 4-1-1-4 2-1-3-5-9-1Z"/>
+    <path fill="#192e35" d="M13 17c-1-8 4-12 11-11 4 0 6 2 8 4-1 3-4 5-8 5l-4-1-2 8-3-1Z"/>
+    <path fill="#302d39" d="M34 52h20l-1 5H36Z"/>
+    <path fill="url(#pessego)" d="M37 32c-8 5-13 11-15 20h38c-2-9-6-16-13-19Z"/>
+    <path fill="#d39278" d="m38 34 7 9-1-9Z"/>
+    <path fill="#e4b78e" d="m36 23 1 5-2 3 3 2 2 4 6-1 3-6-2-8Z"/>
+    <path fill="#392f3a" d="M35 24c-2-6 4-10 10-9 7 1 9 8 6 14l-4 4-2-8c-3 1-6 0-7-2Z"/>
+  </symbol>
+
+  <symbol id="historico" viewBox="0 0 64 64">
+    <path fill="#496a70" d="M5 18c0-2 1-3 3-3h15l4 4h23c2 0 3 1 3 3l-3 25H6Z"/>
+    <path fill="#d5b996" d="m12 19 32-9 7 26-32 9Z"/>
+    <path fill="url(#papel)" d="m14 20 31-6 4 25-31 6Z"/>
+    <path fill="#9ca89b" d="m20 23 17-3 .4 2-17 3Zm1 5 12-2 .3 1.8-12 2Z"/>
+    <path fill="url(#salvia)" d="M4 27c0-2 1-3 3-3h23l4 3h20L51 47H9c-2 0-3-1-3-3Z"/>
+    <circle cx="47" cy="43" r="13" fill="#354e57"/>
+    <circle cx="46.5" cy="42.5" r="10" fill="url(#papel)"/>
+    <path d="M46.5 36.5v6l4.5 2.5" fill="none" stroke="#614151" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="produtos" viewBox="0 0 64 64">
+    <path fill="#527176" d="M28 11h27c2 0 4 2 4 5v3h-8Z"/>
+    <path fill="url(#papel)" d="M27 11h27c-2 1-3 3-3 6v32l-4-2-4 2-4-2-4 2-4-2-4 2Z"/>
+    <path d="M32 20h13m-13 6h9m-9 8h13" fill="none" stroke="#7e8a7f" stroke-width="2.4" stroke-linecap="round"/>
+    <path fill="url(#ameixa)" d="M6 35h25v14c0 4-25 4-25 0Z"/>
+    <path fill="#d4a1a8" d="M6 39c7 2 18 2 25 0v5c-8 2-18 2-25 0Z"/>
+    <path fill="#273a40" d="M5 32c0-4 27-4 27 0v5c-5 3-22 3-27 0Z"/>
+    <ellipse cx="18.5" cy="32" rx="13.5" ry="2.7" fill="#536368"/>
+    <ellipse cx="48" cy="50" rx="9" ry="4" fill="#b27c62"/>
+    <ellipse cx="48" cy="48" rx="9" ry="3.5" fill="url(#pessego)"/>
+  </symbol>
+
+  <symbol id="comissao" viewBox="0 0 64 64">
+    <g transform="rotate(-12 36 28)">
+      <path fill="#385a62" d="M16 12h39v28H16Z"/>
+      <path fill="url(#salvia)" d="M12 10h40v26H12Z"/>
+      <path fill="none" stroke="#304f55" stroke-width="3.2" stroke-linecap="round" d="m27 29 10-13"/>
+      <circle cx="26" cy="18.5" r="3.4" fill="#41626a"/><circle cx="38" cy="26.5" r="3.4" fill="#41626a"/>
+    </g>
+    <path fill="#b77e63" d="M5 44h24v7c0 6-24 6-24 0Z"/>
+    <ellipse cx="17" cy="44" rx="12" ry="4.2" fill="url(#pessego)"/>
+    <path fill="#bd8469" d="M23 38h29v11c0 6-29 6-29 0Z"/>
+    <path d="M24 42c5 4 22 4 27 0m-27 5c5 4 22 4 27 0" fill="none" stroke="#e8ba8f" stroke-width="2"/>
+    <ellipse cx="37.5" cy="37.8" rx="14.5" ry="4.7" fill="url(#pessego)"/>
+  </symbol>
+
+  <symbol id="agendamento" viewBox="0 0 64 64">
+    <rect x="5" y="13" width="42" height="31" rx="2.5" fill="#252f39"/>
+    <path fill="url(#ameixa)" d="M8 17h36v23H8Z"/>
+    <path fill="url(#papel)" d="M14 21h23v16H14Z"/>
+    <path fill="#674457" d="M14 20h23v4H14Z"/>
+    <path fill="#bd8b86" d="M18 27h3v3h-3zm6 0h3v3h-3zm6 0h3v3h-3zm-12 5h3v3h-3zm6 0h3v3h-3Z"/>
+    <path fill="#778788" d="M5 42h42l4 5H2Z"/>
+    <path fill="#2d4048" d="M2 47h49l-3 2H5Z"/>
+    <rect x="42" y="27" width="17" height="28" rx="2.5" fill="#263a42"/>
+    <path fill="url(#salvia)" d="M44 31h13v19H44Z"/>
+    <path d="m46.5 40 2.6 2.8 5-6" fill="none" stroke="#2a5552" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="comanda" viewBox="0 0 64 64">
+    <path fill="#3c5357" d="m12 11 32-3 4 44-32 3Z"/>
+    <path fill="url(#papel)" d="m9 13 32-3 4 41-5-2-4 3-5-2-4 3-5-2-5 3Z"/>
+    <path fill="url(#ameixa)" d="m16 10 6-.6a3 3 0 0 1 6-.6l5-.5.7 6.8-17 1.6Z"/>
+    <path d="m17 25 17-1.7m-16.5 8 14-1.4m-13 8 8-.8" stroke="#75877e" stroke-width="2.4"/>
+    <g transform="rotate(8 45 41)">
+      <path fill="#57777a" d="M34 29h22v26H34Z"/>
+      <path fill="url(#salvia)" d="M32 27h22v26H32Z"/>
+      <path d="M37 33h12m-12 5h8m-8 10h12" stroke="#3b565a" stroke-width="2"/>
+    </g>
+  </symbol>
+
+  <symbol id="balcao" viewBox="0 0 64 64">
+    <path fill="#30494b" d="M16 8h15v3H21v5h-5Z"/>
+    <path fill="#647b76" d="M13 15h11v4H13Z"/>
+    <path fill="url(#salvia)" d="M13 19h11l5 6v26c0 3-20 3-20 0V25Z"/>
+    <path fill="url(#papel)" d="M10 28h18v13H10Z"/>
+    <path fill="#58736c" d="m14 35 4-4 4 4-4 4Z"/>
+    <path fill="#8f5a58" d="M33 12h6v7h-6Z"/>
+    <path fill="url(#pessego)" d="M31 19h10l3 6v24c0 3-15 3-15 0V25Z"/>
+    <path fill="#544553" d="M31 10h10v4H31Z"/>
+    <path fill="url(#ameixa)" d="M34 38h24v13c0 5-24 5-24 0Z"/>
+    <ellipse cx="46" cy="38" rx="12.5" ry="3.5" fill="#35474a"/>
+    <path fill="#e6c6b6" d="M35 43c6 2 17 2 22 0v4c-5 2-16 2-22 0Z"/>
+  </symbol>
+
+  <symbol id="desconto" viewBox="0 0 64 64">
+    <path fill="none" stroke="#5d6a62" stroke-width="1.8" d="M43 25C57 21 63 7 54 6c-7-1-8 7-7 12"/>
+    <path fill="url(#pessego)" d="m8 32 24-20 14 3 3 14-24 24Z"/>
+    <path fill="url(#ameixa)" d="m12 38 25-24 14 2 4 13-26 27Z"/>
+    <circle cx="45" cy="22" r="2.5" fill="#f5ddbc"/>
+    <path d="m26 43 8-14" stroke="#fff1d9" stroke-width="2.6" stroke-linecap="round"/>
+    <g fill="none" stroke="#fff1d9" stroke-width="2">
+      <circle cx="25" cy="34" r="2.5"/><circle cx="35" cy="38" r="2.5"/>
+    </g>
+  </symbol>
+
+  <symbol id="cupom-fiscal" viewBox="0 0 64 64">
+    <path fill="url(#papel)" d="M21 9h27l-1 17H20Z"/>
+    <path d="M25 13h17m-17 4h11" stroke="#85918a" stroke-width="1.8"/>
+    <path fill="url(#salvia)" d="M10 19h39l7 7-3 19H7l1-22Z"/>
+    <path fill="#364e54" d="m49 19 7 7-1 17-4 3-2-8Z"/>
+    <path fill="#527175" d="M7 34h44v12H7Z"/>
+    <path fill="#25373e" d="M14 32h30v4H14Z"/>
+    <path fill="url(#papel)" d="M17 35h25l-1 17-4-2-3 3-4-2-3 2-4-2-4 2-4-2Z"/>
+    <path d="M21 40h16m-16 4h10" stroke="#908671" stroke-width="1.7"/>
+    <path fill="#d49b88" d="M11 25h6v3h-6Z"/>
+  </symbol>
+
+  <symbol id="gaveta" viewBox="0 0 64 64">
+    <path fill="#3f555a" d="M25 18h8v10h-8Z"/>
+    <rect x="14" y="8" width="32" height="14" rx="2" fill="#344951"/>
+    <path fill="url(#salvia)" d="M17 11h26v7H17Z"/>
+    <path d="M31 14h9" stroke="#59786e" stroke-width="1.8"/>
+    <path fill="url(#salvia)" d="M14 26h33l7 11-2 7H8l-1-7Z"/>
+    <path fill="#374e54" d="m17 29 4 0-.7 2h-4Zm7 0h4l-.4 2h-4Zm7 0h4v2h-4Zm-16 5h4l-.7 2.2h-4Zm8 0h4l-.3 2.2h-4Zm8 0h4v2.2h-4Z"/>
+    <path fill="url(#ameixa)" d="M7 38h47v10H7Z"/>
+    <path fill="#35494f" d="M12 43h38l5 8-5 4H7v-5Z"/>
+    <path fill="url(#pessego)" d="M8 48h43v6H8Z"/>
+    <path fill="#785a56" d="M25 49h12v2H25Z"/>
+  </symbol>
+
+  <symbol id="ficha-cliente" viewBox="0 0 64 64">
+    <path fill="#bd8a8d" d="m10 18 42-6 3 31-42 6Z"/>
+    <path fill="#527174" d="M7 20h48v31H7Z"/>
+    <path fill="url(#papel)" d="M5 17h49v31H5Z"/>
+    <path fill="url(#ameixa)" d="M9 21h16v22H9Z"/>
+    <circle cx="17" cy="28" r="4.1" fill="#f1cc9e"/>
+    <path fill="#374c51" d="M10.5 40c.8-9 12.2-9 13 0Z"/>
+    <path d="M31 24h16m-16 6h12m-12 6h15" stroke="#82918a" stroke-width="2"/>
+    <path fill="url(#salvia)" d="M53 22h6v7h-6Zm0 9h5v7h-5Z"/>
+  </symbol>
+
+  <symbol id="catalogo" viewBox="0 0 64 64">
+    <path fill="#53394e" d="M5 15c9-3 18-2 26 2 7-5 18-6 27-4v35c-9-2-18-1-26 4-7-4-19-5-27-3Z"/>
+    <path fill="url(#papel)" d="M7 12c9-1 17 0 24 4v32c-6-4-17-5-24-3Z"/>
+    <path fill="url(#pessego)" d="M31 16c8-4 17-5 24-4v32c-9-1-17 1-24 4Z"/>
+    <path fill="url(#ameixa)" d="m11 26 15-4v8l-2 .6v-4l-1 .3v4l-2 .5v-4l-1 .3v4l-2 .5v-4l-1 .3v4l-2 .5v-4l-4 1Z"/>
+    <path d="m36 22 13-2m-13 8 11-2m-11 8 13-2" stroke="#92745e" stroke-width="2" stroke-linecap="round"/>
+    <path fill="#6c8e83" d="M40 12.2 44 11v10l-2-1.3-2 2.3Z"/>
+  </symbol>
+
+  <symbol id="materiais" viewBox="0 0 64 64">
+    <path fill="url(#papel)" d="m6 23 25-11 24 9-24 13Z"/>
+    <path fill="url(#pessego)" d="m6 23 25 11v21L6 43Z"/>
+    <path fill="#b37e6c" d="m31 34 24-13v22L31 55Z"/>
+    <path fill="#a77377" d="m15 19 6-3 26 10-6 3Z"/>
+    <path fill="#975f6e" d="m41 29 6-3v8l-6 3Z"/>
+    <path fill="#f0dec0" d="m10 31 14 6v8l-14-6Z"/>
+    <path d="m13 34 0 4m3-2.8v4m4-2.2v4" stroke="#40535a" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="equipe-barber" viewBox="0 0 64 64">
+    <path fill="#65827e" d="M4 48c1-11 4-16 13-19l8 1c7 3 12 10 13 18Z"/>
+    <path fill="url(#ameixa)" d="m13 31 4-2 2 7 6-1-1-6 3 1 7 19H10Z"/>
+    <path fill="#c99575" d="m13 20 2 9 6 4 7-5-1-11-10-3Z"/>
+    <path fill="#263c43" d="M12 22c-4-7 0-14 8-14 4-1 9 2 10 5l-4 4-7-1-3 8Z"/>
+    <path fill="#34494e" d="M33 31c-2-6-1-18 6-20 11-4 17 5 15 18l3 7-14 3Z"/>
+    <path fill="url(#pessego)" d="M38 20c4 1 7-2 8-4l5 7-2 7-4 3-6-2-2-7Z"/>
+    <path fill="url(#salvia)" d="M24 53c1-13 8-19 15-21l6 4 4-4c8 3 12 10 12 21Z"/>
+    <path fill="#406768" d="m35 34 3-2 3 8 7-1 1-7 3 1 3 21H32Z"/>
+    <path fill="#c0d5c5" d="M40 44h9v4l-4 2-5-2Z"/>
+  </symbol>
+
+  <symbol id="fornecedores" viewBox="0 0 64 64">
+    <path fill="url(#papel)" d="M8 21h43v29H8Z"/>
+    <path fill="#587879" d="M13 29h13v21H13Z"/>
+    <path fill="url(#salvia)" d="M29 29h17v13H29Z"/>
+    <path fill="#304b51" d="M7 47h45v4H7Z"/>
+    <path fill="url(#pessego)" d="M12 12h34l8 12H5Z"/>
+    <path fill="url(#ameixa)" d="M12 12h7l-3 12H5Zm14 0h7l2 12H25Zm14 0h6l8 12H44Z"/>
+    <path fill="#976870" d="M5 24h49v3H5Z"/>
+    <path fill="url(#pessego)" d="m37 41 12-5 12 4-12 6Z"/>
+    <path fill="#cb9777" d="m37 41 12 5v10l-12-5Z"/>
+    <path fill="#996b59" d="m49 46 12-6v10l-12 6Z"/>
+  </symbol>
+
+  <symbol id="planilhas" viewBox="0 0 64 64">
+    <path fill="#557475" d="M12 13h37v40H12Z"/>
+    <path fill="url(#papel)" d="M8 9h35l4 5v36H8Z"/>
+    <path fill="url(#salvia)" d="M13 17h28v7H13Z"/>
+    <path d="M13 26v16h28V26Zm0 8h28m-18-8v16m9-16v16" fill="none" stroke="#8f9f91" stroke-width="1.6"/>
+    <path fill="#46696a" d="M40 31h8v9h9L44 54 31 40h9Z"/>
+    <path fill="url(#salvia)" d="M38 29h8v9h9L42 52 29 38h9Z"/>
+  </symbol>
+
+  <symbol id="entrada-xml" viewBox="0 0 64 64">
+    <path fill="#344f57" d="m5 35 21-9 29 8-20 12Z"/>
+    <g transform="rotate(7 38 26)">
+      <path fill="#57797b" d="M28 7h16l9 8v25l-25 4Z"/>
+      <path fill="url(#papel)" d="M25 7h18l8 8v24L25 43Z"/>
+      <path fill="#b9aa94" d="m43 7 8 8h-8Z"/>
+      <g fill="none" stroke="#536c6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m32 19-3 3 3 3m9-6 3 3-3 3m-4-7-2 8"/>
+        <path d="M30 31h13m-13 4h8" opacity=".55"/>
+      </g>
+    </g>
+    <path fill="url(#pessego)" d="m7 35 24 5 1 17-23-8Z"/>
+    <path fill="#ac7667" d="m31 40 23-7-2 18-20 6Z"/>
+    <path fill="#eed3a6" d="m5 35 20 5-3 6-19-6Z"/>
+    <path fill="url(#salvia)" d="m31 40 23-7 6 5-24 9Z"/>
+    <path fill="#764e52" d="m12 44 7 2 .3 3-7-2Z"/>
+  </symbol>
+
+  <symbol id="consumo-materiais" viewBox="0 0 64 64">
+    <g transform="rotate(22 32 29)">
+      <path fill="#3b5356" d="M29 26c-1-5-4-7-5-10-2-4 1-8 4-9 4-2 11-1 13 3 2 5-3 9-4 16Z"/>
+      <path fill="url(#ameixa)" d="M27 8c4-2 9-1 11 1 3 4-2 8-3 14h-6c-1-5-6-10-2-15Z"/>
+      <path fill="#d5b789" d="M27 23h12v5H27Z"/>
+      <path fill="url(#papel)" d="M27 28h12c1 5 5 8 6 13-5 4-16 5-23 1 1-6 4-9 5-14Z"/>
+      <path d="m28 32-3 8m8-8-1 8m4-8 3 7" fill="none" stroke="#bda58b" stroke-width="1.25" stroke-linecap="round"/>
+    </g>
+    <path fill="#24464d" d="M4 38c2-5 33-8 42-2l-2 4-37 4Z"/>
+    <path fill="url(#salvia)" d="M5 39c6 1 29 0 40-3l-3 9c-3 7-9 10-18 11-9 0-16-4-19-17Z"/>
+    <path fill="#49696c" d="M15 50c7 3 16 3 25-3-3 7-10 9-18 9l-5-1Z"/>
+    <path fill="url(#pessego)" d="M47 35c3 2 8 7 8 10 0 5-7 7-9 3-2-3 1-7 1-13Z"/>
+    <path fill="#c78a77" d="M57 43c1 3 4 5 3 8-2 3-5 1-5-1 0-2 1-4 2-7Z"/>
+  </symbol>
+
+  <symbol id="estoque-minimo" viewBox="0 0 64 64">
+    <path fill="#405960" d="M5 11h4v44H5zm50 0h4v44h-4Z"/>
+    <path fill="url(#salvia)" d="M3 9h57v6H3Z"/>
+    <path fill="#c5a985" d="M3 47h57v5H3Z"/>
+    <path fill="#876e62" d="M3 51h57v3H3Z"/>
+    <g fill="#9baaa4" opacity=".8">
+      <path d="M31 18h6v2h-6zm-2 5h2v5h-2zm8 0h2v5h-2zm-9 8h2v6h-2zm10 0h2v6h-2zm-10 9h2v4h-2zm10 0h2v4h-2Z"/>
+      <path d="M45 18h6v2h-6zm-2 5h2v5h-2zm8 0h2v5h-2zm-9 8h2v6h-2zm10 0h2v6h-2zm-10 9h2v4h-2zm10 0h2v4h-2Z"/>
+    </g>
+    <rect x="16" y="17" width="7" height="5" rx="1.3" fill="#34474c"/>
+    <path fill="url(#ameixa)" d="M16 23h7v3c3 1 4 3 4 5v14c0 3-15 3-15 0V32c0-3 1-5 4-6Z"/>
+    <path fill="url(#papel)" d="M13 32h13v8H13Z"/>
+    <path fill="#788a82" d="M16 35h7v2h-7Z"/>
+  </symbol>
+
+  <symbol id="inventario" viewBox="0 0 64 64">
+    <g transform="rotate(-8 24 31)">
+      <rect x="6" y="11" width="33" height="43" rx="3" fill="#37565c"/>
+      <rect x="9" y="14" width="27" height="36" rx="1.4" fill="url(#papel)"/>
+      <path fill="url(#ameixa)" d="M16 9h4a4 4 0 0 1 8 0h3v7H16Z"/>
+      <circle cx="24" cy="8.5" r="1.4" fill="#e5cfab"/>
+      <g stroke="#56766f" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        <path d="m12 24 2 2 4-5m-6 13 2 2 4-5m-6 11 2 2 4-5m3-15h10m-10 10h7m-7 8h8"/>
+      </g>
+    </g>
+    <path fill="#668489" d="m32 40 14-5 14 5-13 6Z"/>
+    <path fill="url(#salvia)" d="m32 40 15 5v13l-15-5Z"/>
+    <path fill="#4e6f73" d="m47 45 13-5v12l-13 6Z"/>
+    <path fill="#d5ba91" d="m38 38 14 5 3-1-14-5Z"/>
+    <path fill="url(#pessego)" d="m36 29 11-4 11 4-10 5Z"/>
+    <path fill="#dcad84" d="m36 29 12 4v10l-12-4Z"/>
+    <path fill="#ac7669" d="m48 33 10-4v10l-10 4Z"/>
+  </symbol>
+
+  <symbol id="marcas" viewBox="0 0 64 64">
+    <path fill="url(#salvia)" d="m24 11 9-3 23 11 3 10-23 14-12-8Z"/>
+    <path fill="#43646b" d="m35 35 24-10v4L36 43Z"/>
+    <path fill="url(#ameixa)" d="m21 14 10-2 21 19-3 11-17 8-16-24Z"/>
+    <path fill="#61364f" d="m32 46 18-8-1 4-17 8Z"/>
+    <path fill="url(#papel)" d="m10 18 12-4 8 4 10 25-18 12L6 31Z"/>
+    <path fill="#c7b592" d="m22 52 18-12v3L22 55Z"/>
+    <circle cx="17" cy="22" r="2.6" fill="#496469"/>
+    <path d="M18 21c-6-1-7-6-3-10 3-3 9-3 15-1" fill="none" stroke="#445763" stroke-width="2.4" stroke-linecap="round"/>
+    <g transform="rotate(-32 24 37)" fill="#49575b">
+      <path d="M15 31h2v13h-2zm4 0h1v13h-1zm3 0h3v13h-3zm5 0h1v13h-1zm3 0h2v13h-2Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="contas" viewBox="0 0 64 64">
+    <g transform="rotate(-12 24 31)">
+      <path fill="#45646a" d="M5 27 19 14l16 11v21H5Z"/>
+      <path fill="url(#papel)" d="M10 12h15l5 5v20H10Z"/>
+      <path fill="#bda690" d="m25 12 5 5h-5Z"/>
+      <path d="M14 19h8m-8 5h12" stroke="#91a095" stroke-width="1.8" stroke-linecap="round"/>
+      <path fill="url(#salvia)" d="m5 26 15 7 15-8v21H5Z"/>
+      <path fill="#547579" d="m5 46 15-13 15 13Z"/>
+    </g>
+    <g transform="rotate(8 44 38)">
+      <path fill="#765367" d="m28 35 14-11 16 11v17H28Z"/>
+      <path fill="url(#papel)" d="M32 24h16l5 5v15H32Z"/>
+      <path fill="#beaa94" d="m48 24 5 5h-5Z"/>
+      <path d="M35 31h12m-12 4h7" stroke="#9d8c86" stroke-width="1.7" stroke-linecap="round"/>
+      <path fill="url(#ameixa)" d="m28 35 15 7 15-7v17H28Z"/>
+      <path fill="#a35f79" d="m28 52 15-10 15 10Z"/>
+    </g>
+    <path d="M37 12h15m-4-4 4 4-4 4M22 55H9m4-4-4 4 4 4" fill="none" stroke="#476067" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="receita" viewBox="0 0 64 64">
+    <g transform="rotate(8 41 30)">
+      <path fill="#4c676e" d="M26 9h23c4 0 6 3 6 7h-6Z"/>
+      <path fill="url(#papel)" d="M24 9h25c-3 2-3 5-3 9v30l-4-2-4 2-3-2-4 2-3-2-4 2Z"/>
+      <path d="M29 18h12m-12 5h8m-8 6h12m-12 4h11" stroke="#a49b8c" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <path fill="#654359" d="m6 42 12-9 28 5 6 8-12 9-34-5Z"/>
+    <path fill="url(#salvia)" d="m6 40 13-9 28 6-13 11Z"/>
+    <path fill="#47676b" d="m6 40 28 8v5L6 46Z"/>
+    <path fill="#607d7c" d="m34 48 13-11v6l-13 10Z"/>
+    <ellipse cx="26.5" cy="39" rx="5.7" ry="3.3" fill="#d5e2ca"/>
+    <path fill="#ba8164" d="M36 41h23v11c0 5-23 5-23 0Z"/>
+    <path d="M37 45c5 3 16 3 21 0m-21 4c5 3 16 3 21 0" stroke="#efc29b" stroke-width="1.6" fill="none"/>
+    <ellipse cx="47.5" cy="41" rx="11.5" ry="3.7" fill="url(#pessego)"/>
+    <ellipse cx="47.5" cy="41" rx="6.6" ry="1.6" fill="none" stroke="#c18c70" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="fluxo" viewBox="0 0 64 64">
+    <rect x="5" y="10" width="54" height="39" rx="3.3" fill="#2e454e"/>
+    <rect x="8" y="13" width="48" height="32" rx="1.6" fill="url(#papel)"/>
+    <path fill="#b5b9a5" d="M12 21h40v.8H12zm0 8h40v.8H12zm0 9h40v.8H12Z"/>
+    <path fill="#a6bead" opacity=".62" d="M12 35c7 0 8-12 15-12 5 0 5 6 10 6 6 0 8-13 15-13v24H12Z"/>
+    <path d="M12 35c7 0 8-12 15-12 5 0 5 6 10 6 6 0 8-13 15-13" stroke="#446e6b" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M12 31c8-4 12 7 19 7s10-9 21-7" stroke="#a05b75" fill="none" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="37" cy="29" r="2.6" fill="#426268"/>
+    <path fill="#627a7b" d="M27 49h10l2 5H25Z"/>
+    <path fill="url(#salvia)" d="M20 54h24l2 2H18Z"/>
+    <path fill="#385058" d="M18 56h28v2H18Z"/>
+  </symbol>
+
+  <symbol id="dre" viewBox="0 0 64 64">
+    <g transform="rotate(-6 29 32)">
+      <rect x="8" y="9" width="39" height="47" rx="2" fill="#527178"/>
+      <path fill="url(#papel)" d="M12 7h29l8 8v38H12Z"/>
+      <path fill="#c6ab93" d="m41 7 8 8h-8Z"/>
+      <path fill="#496167" d="M16 14h18v2H16Z"/>
+      <path fill="#9daf9e" d="M16 19h12v1.5H16Z"/>
+      <path fill="url(#salvia)" d="M16 24h23v4H16Z"/>
+      <path fill="#b8798b" d="M28 31h11v4H28Z"/>
+      <path fill="#d39a77" d="M23 38h5v4h-5Z"/>
+      <path fill="#475c63" d="M16 45h8v4h-8Z"/>
+      <path d="M39 28v3m-11 4v3m-5 4v3" fill="none" stroke="#808779" stroke-width="1.3"/>
+    </g>
+    <g transform="rotate(29 49 39)">
+      <rect x="47" y="21" width="5" height="28" rx="1.6" fill="url(#ameixa)"/>
+      <path fill="#dfb693" d="m47 49 2.5 8 2.5-8Z"/>
+      <path fill="#384a51" d="m48.7 54 0.8 3 .8-3Z"/>
+      <path fill="#cbac8e" d="M47 25h5v2h-5Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="conciliacao" viewBox="0 0 64 64">
+    <path fill="#45616c" d="m4 23 20-14 21 14v3H4Z"/>
+    <path fill="url(#salvia)" d="m8 22 16-10 16 10Z"/>
+    <circle cx="24" cy="18" r="2.2" fill="#567478"/>
+    <path fill="#718887" d="M8 26h31v2H8Z"/>
+    <path fill="url(#papel)" d="M9 28h5v16H9zm11 0h5v16h-5zm11 0h5v16h-5Z"/>
+    <path fill="#5a7478" d="M7 43h32v3H7zm-3 4h35v3H4Z"/>
+    <path fill="#a58587" d="m34 30 19-3 5 23-20 5Z"/>
+    <path fill="url(#papel)" d="m34 28 18-3 5 24-5-1-3 3-4-1-5 3Z"/>
+    <path d="m38 33 10-2m-9 7 11-2" stroke="#a69786" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="m44 43 3 2.5 5-7" stroke="#4f716e" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 54c3 3 8 4 13 2" stroke="#9a6378" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <path fill="#9a6378" d="m33 53 6 1-4 5Z"/>
+  </symbol>
+
+  <symbol id="notas" viewBox="0 0 64 64">
+    <path fill="#6c8380" d="M15 10h33c4 0 7 4 7 9v2H44Z"/>
+    <path fill="url(#salvia)" d="M11 13h33v37l-4-2-4 2-4-2-4 2-4-2-4 2-4-2-5 2Z"/>
+    <path fill="url(#papel)" d="M15 10h33c-3 2-4 5-4 9v34l-4-2-4 2-4-2-4 2-4-2-4 2-5-2Z"/>
+    <path fill="#59424e" d="M20 17h15v3H20Z"/>
+    <path fill="none" stroke="#889387" stroke-width="2" stroke-linecap="round" d="M21 26h16m-16 5h11m-11 9h9"/>
+    <path fill="#793d5d" d="m38 44-4 11 5-2 3 3 4-10Zm6 1 4 11 3-4 5 1-6-11Z"/>
+    <circle cx="44.5" cy="39.5" r="10" fill="url(#ameixa)"/>
+    <circle cx="44.5" cy="39.5" r="7.2" fill="url(#pessego)"/>
+    <path fill="none" stroke="#79495a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="m41 39.5 2.5 2.5 4.5-5"/>
+  </symbol>
+
+  <symbol id="transporte" viewBox="0 0 64 64">
+    <path fill="#496267" d="m5 19 5-5h27l-4 5Z"/>
+    <path fill="url(#salvia)" d="M5 19h29v23H5Z"/>
+    <path fill="#59797b" d="m34 19 4-5v25l-4 4Z"/>
+    <path d="M10 23v12m5-12v12" fill="none" stroke="#eef2dd" opacity=".55" stroke-width="1.6"/>
+    <path fill="url(#ameixa)" d="M38 22h9c3 0 4 1 6 4l6 10v10H37V25c0-2 0-3 1-3Z"/>
+    <path fill="#354b54" d="M40 26h6c2 0 3 1 4 3l3 5H40Z"/>
+    <path fill="#a9c8be" d="M41 27h4l-3 6h-1Z"/>
+    <path fill="#e8b78f" d="M54 37h5v3h-5Z"/>
+    <path fill="#35444b" d="M4 41h33v3h21v4H5Z"/>
+    <path fill="#28383f" d="M24 46a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm31 0a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+    <g fill="url(#pessego)"><circle cx="17" cy="46" r="3.3"/><circle cx="48" cy="46" r="3.3"/></g>
+  </symbol>
+
+  <symbol id="regra-fiscal" viewBox="0 0 64 64">
+    <path fill="#684056" d="M7 17c8-4 18-5 27-1 8-5 17-6 24-5l-3 33c-9-1-16 0-23 4-8-3-16-3-25 0Z"/>
+    <path fill="url(#papel)" d="M9 14c7-4 17-4 24 0l-1 29c-7-3-15-3-23 0Z"/>
+    <path fill="#ddc9a7" d="M33 14c6-5 17-6 23-5l-3 30c-8 0-15 1-21 4Z"/>
+    <path fill="none" stroke="#95a394" stroke-width="2" stroke-linecap="round" d="M15 20q6-2 12 0m-12 5q6-2 11 0m12-7 11-3"/>
+    <path fill="none" stroke="#935e68" stroke-width="2" d="M46 32c8-3 15-1 13 4-1 2-3 3-7 3"/>
+    <path fill="url(#ameixa)" d="m26 44 16-15 10 2 3 10-16 15a2 2 0 0 1-3 0l-10-10q-1-1 0-2Z"/>
+    <circle cx="48" cy="35.5" r="2.2" fill="#f3d8b7"/>
+    <path d="m34 43 6 6m-3-9 6 6m-3-9 6 6" fill="none" stroke="#efd5be" stroke-width="1.8"/>
+  </symbol>
+
+  <symbol id="dados-nota" viewBox="0 0 64 64">
+    <g transform="rotate(7 39 29)">
+      <path fill="#bba78e" d="M26 9h21l7 8v30H26Z"/>
+      <path fill="url(#papel)" d="M24 8h22l7 8v30H24Z"/>
+      <path fill="#d8b89d" d="M46 8v9l7-1Z"/>
+      <path d="M30 21h15m-15 5h11m-11 6h15" fill="none" stroke="#8a9589" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-6 26 42)">
+      <rect x="6" y="29" width="39" height="25" rx="3" fill="#34575d"/>
+      <rect x="5" y="27" width="39" height="25" rx="3" fill="url(#salvia)"/>
+      <circle cx="15.5" cy="36" r="4" fill="#36565a"/>
+      <path fill="#36565a" d="M9 46c0-4 3-6 6.5-6s6.5 2 6.5 6Z"/>
+      <path d="M26 35h12m-12 5h9m-9 5h6" fill="none" stroke="#527573" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="correcao" viewBox="0 0 64 64">
+    <path fill="#a68a80" d="m5 29 33-6 17 23-35 9Z"/>
+    <path fill="url(#papel)" d="m5 27 34-6 16 23-35 9Z"/>
+    <path d="m12 30 15-3m-12 8 13-3m-6 13 7-2m4-1 7-2" fill="none" stroke="#9eaa99" stroke-width="2" stroke-linecap="round"/>
+    <path fill="#334851" d="m26 30 14-17 12 2 5 6-14 18-11 1-7-5Z"/>
+    <path fill="url(#ameixa)" d="m26 29 5-6 13 2-5 7-10 2Z"/>
+    <path fill="url(#pessego)" d="m31 23 11-14 13 2-11 14Z"/>
+    <path fill="#b98170" d="m44 25 11-14 4 6-11 14Z"/>
+    <path fill="#79415a" d="m39 32 5-7 4 6-5 7Z"/>
+    <path fill="#cba3a1" d="m26 29 13 3 4 6-13-3Z"/>
+    <path fill="#b78175" d="m23 37 3-1 3 2-3 1Zm-4 2 2-1 2 2-3 1Z"/>
+  </symbol>
+
+  <symbol id="pacote-xml" viewBox="0 0 64 64">
+    <path fill="#37565a" d="M7 26h48v23H7Z"/>
+    <path fill="#b8937c" d="m15 18 27-8 8 26-27 8Z"/>
+    <path fill="url(#papel)" d="m20 12 27-4 4 30-27 4Z"/>
+    <path fill="url(#salvia)" d="M14 17h28l5 6v20H14Z"/>
+    <path fill="#507376" d="M41 17v7h6Z"/>
+    <path d="m24 24-4 3 4 3m9-6 4 3-4 3" fill="none" stroke="#38545a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="#af775f" d="m5 28 22 10v17L7 46Z"/>
+    <path fill="url(#pessego)" d="m27 38 29-9-2 18-27 8Z"/>
+    <path fill="#e2bc93" d="m5 28 7-4 15 10v4Z"/>
+    <path fill="#f0ce99" d="m27 38 6-7 28-6-5 8Z"/>
+    <path fill="#8d5365" d="m39 38 7-2-1 9-3-1-4 3Z"/>
+  </symbol>
+
+  <symbol id="arquivo-notas" viewBox="0 0 64 64">
+    <path fill="#324b50" d="m6 21 12-10h34l6 27-10 14H9Z"/>
+    <path fill="#bd947b" d="m12 22 6-7h11l3-3h17l-2 17H12Z"/>
+    <path fill="url(#papel)" d="m11 26 4-7h22l3-3h11l-3 18H11Z"/>
+    <path fill="#a16b77" d="m10 29 4-6h8l4-3h13l2 3h10l-4 16H10Z"/>
+    <path fill="url(#papel)" d="m10 32 4-6h34l-3 14H10Z"/>
+    <path fill="#466970" d="m46 32 12-13v23L47 54Z"/>
+    <path fill="url(#salvia)" d="M6 31h41v21c0 2-1 3-3 3H10c-2 0-3-1-3-3Z"/>
+    <path fill="#587879" d="M7 31h40v3H7Z"/>
+    <rect x="17" y="37" width="20" height="8" rx="1.6" fill="#40595f"/>
+    <path fill="url(#papel)" d="M20 39h14v3H20Z"/>
+    <path fill="none" stroke="#36565a" stroke-width="2.6" stroke-linecap="round" d="M23 48q4 3 8 0"/>
+  </symbol>
+
+  <symbol id="procedimentos-book" viewBox="0 0 64 64">
+    <path d="M55 45V18L45 9l-8 5" fill="none" stroke="#546754" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="55" cy="18" r="2.3" fill="#8b9a84"/>
+    <path fill="#60745a" d="M31 15c1-4 5-6 9-4l2 3-10 6Z"/>
+    <path fill="url(#papel)" d="m31 18 11-6 1.5 2.2-11 6Z"/>
+    <path fill="#475850" d="M16 39h3v12l-2 2h-3Zm28 0h3l3 14h-3Z"/>
+    <path fill="url(#salvia)" d="M6 31h30l10-12c1-2 4-2 7 0l2 3-13 17H6c-3 0-3-7 0-8Z"/>
+    <path fill="#556e63" d="M6 37h35l13-16 2 2-13 18H7Z"/>
+    <path fill="url(#papel)" d="M8 30h16v15l-5 1-10-1V35H7Z"/>
+    <path fill="#c4b58d" d="M9 42c5 1 10 1 15 0v2.5c-5 1-10 1-15 0Z"/>
+    <g transform="rotate(-47 45 23)">
+      <rect x="39" y="20" width="14" height="6" rx="2.7" fill="url(#pessego)"/>
+    </g>
+    <path fill="#78896f" d="M50 45h10v2H50Z"/>
+  </symbol>
+
+  <symbol id="cosmeticos-book" viewBox="0 0 64 64">
+    <path fill="#536855" d="M11 10h18v4H19v5h-4v-6h-4Z"/>
+    <rect x="12" y="17" width="10" height="4" rx="1" fill="#839684"/>
+    <path fill="url(#salvia)" d="M12 21h10c3 1 5 4 5 7v22c0 4-20 4-20 0V28c0-3 2-6 5-7Z"/>
+    <path fill="url(#papel)" d="M9 31h16v12H9Z"/>
+    <path fill="#79886b" d="M13 39c0-4 3-7 8-7-1 4-4 7-8 7Z"/>
+    <path fill="url(#pessego)" d="M33 16h20l-3 27-4 5h-8l-4-6Z"/>
+    <path fill="#d1a184" d="M33 16h20v3H33Z"/>
+    <path fill="#55695a" d="M38 47h9v5h-9Z"/>
+    <path fill="none" stroke="#aa705d" stroke-width="1.5" d="M36 24h12m-10 3h8"/>
+    <path fill="#4b4a4c" d="M28 28c0-4 5-4 5 0v3l2 2v3h-9v-3l2-2Z"/>
+    <path fill="url(#ameixa)" d="M27 36h7l3 4v13c0 3-13 3-13 0V40Z"/>
+    <path fill="url(#papel)" d="M25 42h11v7H25Z"/>
+  </symbol>
+
+  <symbol id="insumos-book" viewBox="0 0 64 64">
+    <path fill="#9aa491" d="m6 36 21-6 18 6v12l-21 6-18-6Z"/>
+    <path fill="url(#papel)" d="m6 33 21-6 18 6-21 6Z"/>
+    <path fill="#e5d8bd" d="m6 33 18 6v12L6 45Z"/>
+    <path fill="#c4b59d" d="m24 39 21-6v12l-21 6Z"/>
+    <path d="m8 38 16 5 18-5m-34 4 16 5 18-5" fill="none" stroke="#a89f87" stroke-width="1.1"/>
+    <g transform="rotate(24 35 25)">
+      <rect x="30" y="7" width="7" height="33" rx="3" fill="url(#pessego)"/>
+      <path fill="#657f6d" d="M30 24h7v13c0 5-7 5-7 0Z"/>
+    </g>
+    <ellipse cx="46" cy="47" rx="13" ry="6" fill="#8f9e91"/>
+    <ellipse cx="46" cy="45" rx="13" ry="5.5" fill="url(#papel)"/>
+    <ellipse cx="44" cy="41.5" rx="12" ry="5" fill="url(#salvia)"/>
+    <ellipse cx="44" cy="40" rx="11.8" ry="4.3" fill="#edeedc"/>
+    <path d="m37 40 4-1.4m2 2.8 5-1.7" stroke="#c3cabb" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="atendimento-book" viewBox="0 0 64 64">
+    <path fill="#263c3d" d="m12 43 8 1 2 11h-4Zm35 2h6l-3 10h-4Z"/>
+    <path fill="#ad7965" d="M15 17h7l1 10-9 1Z"/>
+    <path fill="url(#salvia)" d="m13 23 5 3 4-4c6 3 8 7 9 14l-3 8-21-3c0-9 2-15 6-18Z"/>
+    <path fill="#465940" d="m13 23 5 3 4-4 1 2-5 6-7-5Z"/>
+    <path fill="url(#pessego)" d="M13 12c.5-4 5-6 10-2l1 5 2 3-2 1-1 3c-3 1-6-1-8-4Z"/>
+    <path fill="#39353a" d="M11 17c-3-1-5-4-3-7 1-2 4-3 6-2 2-4 9-4 12 1l-.5 3c-3 1-6-.4-8-1-1 3-2 5-4 7Z"/>
+    <path fill="#60745a" d="m6 34 14 4 12 .4 22-1c5 0 7 3 6 6l-4 5-24 1L5 40Z"/>
+    <path fill="url(#papel)" d="m7 32 13 3 13 2 20-1c4 0 7 2 7 5l-3 3-25 2-26-8Z"/>
+    <path fill="url(#ameixa)" d="M30 34c5-.5 8-2 15-.5l5 2 6 .5 1 6-25 2-10-6Z"/>
+    <path fill="url(#pessego)" d="m22 30 2-2 2 1 2-1 1 2 4 2 2 2-5 4-5-2-3-2Z"/>
+    <path fill="#3b3440" d="M20 30c1-2 3-3 5-2l-2 4c0 2 1 4 4 5-3 1-7-.5-8-3Z"/>
+    <path fill="#ece5d0" d="m22 28 1.5-.5c-1 3-.3 5 2 8l-2-.5c-2-2-2.5-4.5-1.5-7Z"/>
+    <path d="m25 26 4 3 4.5-2.8 2-.3" fill="none" stroke="#d79b79" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="url(#salvia)" d="m23 23 5 3-2 4-5-3Z"/>
+    <path d="m31 30 3-3" fill="none" stroke="#465940" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="m36 38 6-2m-1 5 7-2" fill="none" stroke="#ead3c0" opacity=".5" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="equipe-book" viewBox="0 0 64 64">
+    <path fill="#49343a" d="M36 26c-3-5-3-13 1-17 4-5 11-5 16-.5 4 4 1.7 12.5 4 18l-8 5Z"/>
+    <path fill="#c08969" d="m41 21 7-1 2 11-7 3-5-6Z"/>
+    <path fill="url(#pessego)" d="M38 13c1-4 7-6 12-2l1 5c-1 6-3 8-6 9-4 0-8-6-7-12Z"/>
+    <path fill="#49343a" d="M36 16c-.5-6 3-10 9-10 5 0 8 3 9 9-5-.7-8-4-9-6-1 4-5 6-9 7Z"/>
+    <path fill="url(#salvia)" d="m39 27 4 4 7-4c7 2 9 8 10 23l-5 3H34l-5-3c1-14 4-20 10-23Z"/>
+    <path fill="#465940" d="m39 27 4 4 7-4 2 1-9 7-6-6Z"/>
+    <path d="m49 38 5-.7.4 4.5-5 .6Z" fill="none" stroke="#60745A" stroke-width="1.3"/>
+    <path fill="#324043" d="M9 24c-1-7 2-11 6-13l8-1c5 2 7 5 7 12l-3 8-16 2Z"/>
+    <path fill="#a26954" d="m15 25 7-2 3 10-6 7-5-7Z"/>
+    <path fill="#dba686" d="M12 21c0-5 3-8 9-8l6 6c.5 4-1 9-5 10-5 1-8-2-10-8Z"/>
+    <path fill="#30363b" d="M11 22c-2-1-3-4-2-6-2-3 1-6 4-6 1-2 4-4 7-2 3-2 6 0 7 2 3-.2 5 3 4 5 1 2-.6 4-2 5-3 0-6-2-7-5-1 3-4 5-8 5l1 4-2 1Z"/>
+    <path fill="url(#papel)" d="m13 30 6 4 6-5c8 3 11 8 13 23-7 4-21 6-34 2 0-14 3-22 9-24Z"/>
+    <path fill="#60745A" d="m13 30 6 4 6-5 2 1-8 9-8-7Z"/>
+    <path d="m15 35 4 4 8-8m2 14 1 7" fill="none" stroke="#b8b5a2" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="m9 43 6 .9-.6 4.2c-2 .3-4-.2-5.5-1Z" fill="#94ac9a"/>
+  </symbol>
+
+  <symbol id="catalogo-book" viewBox="0 0 64 64">
+    <path fill="#334845" d="M3 14c9-3 19-2.5 28 2 9-6 17-7 28-6l3 39c-11-.6-19 1-30 6-10-4-19-4-27-3Z"/>
+    <path fill="#83947e" d="M4 12c9-2 19-2 27.5 2.5 8-5 17-6.5 26.5-6l2.5 38c-10 0-20 2.2-29 6-9-3.8-17-4.5-26-3Z"/>
+    <path fill="url(#papel)" d="M6 11c10-2.3 18-1 25.5 3.5L32 49c-8-3.7-16-5-25.5-3.5Z"/>
+    <path fill="url(#papel)" d="M31.5 14.5c7-5 16-7.3 25-6.8l1.9 35.6c-9.7.7-18.8 2.8-26.4 5.7Z"/>
+    <path d="M31.5 15 32 48" fill="none" stroke="#bcac8c" stroke-width="1.3"/>
+    <path fill="url(#salvia)" d="M10.5 17c5.6-1.3 11.4-.2 16.5 2.3l.2 19c-5.8-2.3-11-2.8-16.3-2.1Z"/>
+    <path fill="url(#pessego)" d="M16 20c4-2 7 .2 7.4 3.1l-.3 2.7 1.4 2-1.7 1.1-.2 2.1c-.2 1.2-1.9 1.5-3.5 1.2l.1 4.1-7.3-.8c2.6-1.2 3.8-4 3.8-7.4Z"/>
+    <path fill="#465940" d="M13.9 29.6C10.5 26 12 19.3 16.4 18.4c4-1.2 7 .8 7.5 4.3-2.1-.1-3.9-1-5.1-2.1.3 2.8-.7 4.1-2.5 5.5l-.2 4.8Z"/>
+    <path d="M11.5 40c4.2-.5 7.1 0 10.6 1" fill="none" stroke="#899581" stroke-width="1.4" stroke-linecap="round"/>
+    <path fill="url(#ameixa)" d="M41.8 20c.4-4.1 3.4-6.3 8.2-6.8-.2 4.7-3.7 7.4-8.2 6.8Z"/>
+    <path d="m41 21.6 5.5-5.5" fill="none" stroke="#654c54" stroke-width="1.2" stroke-linecap="round"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="m37.5 26.4 15-3.2m-14.8 9 14.9-3.1m-14.7 9 15-3.1" stroke="#60745A" stroke-width="2"/>
+      <path d="m37.6 28.8 8.5-1.8m-8.3 7.7 8.7-1.8m-8.4 7.7 8.6-1.8" stroke="#b8ad94" stroke-width="1.1"/>
+    </g>
+  </symbol>
+</svg>

@@ -1,0 +1,354 @@
+.produto-pagina #titulo-funcionalidades {
+    display: block;
+    margin-bottom: clamp(18px, 2.6vw, 30px);
+    text-align: center;
+}
+.produto-pagina #titulo-funcionalidades::after { content: none; }
+
+.produto-barber .recursos-catalogo {
+    --aba-tinta: var(--barber-superficie-alta);
+    /* 30/11/2026: na vitrine, a cor das abas inativas e das descrições (antes igual à da aba ativa). */
+    --aba-ativa: var(--barber-borda);
+    --aba-acento: var(--barber-destaque);
+    --aba-icone: var(--barber-borda);
+    --aba-borda: color-mix(in srgb, var(--barber-borda) 28%, var(--barber-branco));
+    --recurso-papel: color-mix(in srgb, var(--barber-borda) 7%, var(--barber-branco));
+}
+.produto-book .recursos-catalogo {
+    --aba-tinta: var(--book-verde-escuro);
+    --aba-ativa: var(--book-salvia);
+    --aba-acento: var(--book-fundo);
+    --aba-icone: var(--book-salvia);
+    --aba-borda: color-mix(in srgb, var(--book-salvia-clara) 43%, var(--book-branco));
+    --recurso-papel: var(--book-fundo);
+}
+.recursos-catalogo { color: var(--aba-tinta); }
+.recursos-catalogo svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.65;
+}
+.recursos-abas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto clamp(22px, 3vw, 32px);
+}
+.recursos-abas a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--aba-borda);
+    border-radius: 999px;
+    background: var(--produto-fundo);
+    color: var(--aba-tinta);
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1.15;
+    text-decoration: none;
+    transition: background-color .16s, border-color .16s, color .16s;
+}
+.recursos-abas a svg { width: 16px; height: 16px; color: var(--aba-icone); }
+@media (hover: hover) {
+    .recursos-abas a:hover { background: var(--recurso-papel); border-color: var(--aba-icone); }
+}
+.recursos-abas a[aria-selected="true"] {
+    color: var(--produto-fundo);
+    background: var(--aba-ativa);
+    border-color: var(--aba-ativa);
+}
+.recursos-abas a[aria-selected="true"] svg { color: var(--aba-acento); }
+.recursos-catalogo :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--aba-tinta);
+    outline-offset: 3px;
+}
+.recursos-painel { scroll-margin-top: 105px; }
+.recursos-painel[hidden],
+.recursos-catalogo:not([data-pronto]) .recursos-painel:not(:first-child):not(:target),
+.recursos-catalogo:not([data-pronto]) .recursos-paineis:has(> :target) > :first-child:not(:target) { display: none; }
+.recurso-situacao {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 2px 8px;
+    border: 1px solid var(--aba-borda);
+    border-radius: 6px;
+    color: var(--aba-tinta);
+    font-size: 12px;
+    line-height: 1.45;
+}
+[data-demonstracao-gif] .captura-comandas :is(img, canvas) { width: 100%; height: auto; margin: 0 auto; }
+[data-demonstracao-gif] .captura-comandas [hidden] { display: none; }
+[data-demonstracao-gif] .captura-controles { padding: 8px 14px; }
+@media (prefers-reduced-motion: no-preference) {
+    .recursos-catalogo[data-pronto] .recursos-painel:not([hidden]) { animation: entrada-recursos .2s ease-out; }
+    @keyframes entrada-recursos { from { opacity: .25; transform: translateY(4px); } }
+}
+@media (max-width: 600px) {
+    .recursos-abas { gap: 6px; }
+    .recursos-abas a { padding-inline: 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .recursos-abas a { transition: none; }
+}
+
+/* 30/11/2026 (dono, com 3 fotos: "deixar os cards iguais ao estilo da segunda foto, mantendo o visual da segunda. Ao
+   clicar em um card, quero que abra igual à terceira foto"; depois, "pode fazer o mesmo com o barber"): a vitrine do Book e do Barber. Título à esquerda, abas de texto com
+   sublinhado, a lista dos itens à esquerda e a tela do item à direita. */
+.produto-pagina #titulo-funcionalidades { text-align: start; }
+.recursos-catalogo-vitrine .recursos-abas {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: clamp(18px, 2.4vw, 30px);
+    margin: 0 0 clamp(20px, 2.6vw, 30px);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--aba-borda);
+    scrollbar-width: none;
+}
+.recursos-catalogo-vitrine .recursos-abas::-webkit-scrollbar { display: none; }
+.recursos-catalogo-vitrine .recursos-abas a,
+.recursos-catalogo-vitrine .recursos-abas a[aria-selected="true"] {
+    flex: none;
+    min-height: 44px;
+    padding: 10px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--aba-ativa);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.recursos-catalogo-vitrine .recursos-abas a[aria-selected="true"] {
+    color: var(--aba-tinta);
+    font-weight: 680;
+    box-shadow: inset 0 -2px 0 var(--aba-tinta);
+}
+@media (hover: hover) {
+    .recursos-catalogo-vitrine .recursos-abas a:hover { background: transparent; color: var(--aba-tinta); }
+}
+.recursos-catalogo-vitrine .recursos-abas a:focus-visible { outline-offset: -2px; }
+.recursos-vitrine {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+}
+.recursos-lista { display: grid; margin: 0; padding: 0; list-style: none; }
+.recursos-lista li + li { border-top: 1px solid var(--aba-borda); }
+.recursos-lista li:has(+ li > [data-escolhido]), .recursos-lista li:has(> [data-escolhido]) + li { border-top-color: transparent; }
+.recurso-item {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--aba-tinta);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .16s, border-color .16s, box-shadow .16s;
+}
+.recurso-item strong { font-size: 16px; font-weight: 680; line-height: 1.3; letter-spacing: -.02em; }
+.recurso-item-texto { color: var(--aba-ativa); font-size: 14px; line-height: 1.45; }
+.recurso-item .recurso-situacao { justify-self: start; margin: 2px 0; }
+.recurso-item[data-escolhido] {
+    border-color: var(--aba-tinta);
+    background: var(--produto-fundo);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--aba-tinta) 10%, transparent);
+}
+.recurso-item-ver { display: none; }
+.recursos-previa {
+    position: sticky;
+    top: 100px;
+    margin: 0;
+}
+.recursos-previa-tela {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border: 1px solid var(--aba-borda);
+    border-radius: 12px;
+    background: var(--recurso-papel);
+    box-shadow: 0 16px 38px color-mix(in srgb, var(--aba-tinta) 12%, transparent);
+}
+.recursos-previa-tela img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    background: var(--produto-fundo);
+    transition: transform .3s ease;
+}
+.recursos-previa-tela svg { width: min(46%, 240px); height: auto; aspect-ratio: 1; }
+.recursos-previa-tela:has(> .recursos-previa-situacao) { align-content: center; gap: 14px; }
+.recursos-previa-situacao {
+    padding: 4px 12px;
+    border: 1px solid var(--aba-borda);
+    border-radius: 99px;
+    background: var(--produto-fundo);
+    color: var(--aba-tinta);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+.recursos-previa-tela img.recursos-previa-larga { object-fit: contain; object-position: center; }
+.recursos-previa[data-com-tela] { cursor: pointer; }
+@media (hover: hover) {
+    .recursos-previa[data-com-tela]:hover .recursos-previa-tela img { transform: scale(1.015); }
+}
+.recursos-previa figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-top: 12px;
+    color: var(--aba-ativa);
+    font-size: 14px;
+}
+.recursos-previa-ver {
+    color: var(--aba-tinta);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+.recursos-previa:not([data-com-tela]) .recursos-previa-ver { display: none; }
+@media (max-width: 899px) {
+    .recursos-vitrine { grid-template-columns: minmax(0, 1fr); }
+    .recursos-previa { display: none; }
+    .recurso-item[data-escolhido] { border-color: transparent; background: transparent; box-shadow: none; }
+    .recursos-lista li:has(> [data-escolhido]) + li, .recursos-lista li:has(+ li > [data-escolhido]) { border-top-color: var(--aba-borda); }
+    .recurso-item-ver {
+        display: inline-flex;
+        gap: 6px;
+        margin-top: 2px;
+        font-size: 14px;
+        font-weight: 650;
+        text-decoration: underline;
+        text-underline-offset: .18em;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .recurso-item, .recursos-previa-tela img { transition: none; }
+}
+
+/* A tela ampliada abre na moldura do painel ("igual à terceira foto"): o fundo do produto, a barra "Painel do Book" ou
+   "Painel do Barber" com "← Voltar" e o nome da tela embaixo. As cores de cada produto vêm de --cp-*. */
+.produto-book .capturas-recursos {
+    --cp-fundo: var(--book-salvia);
+    --cp-borda: var(--book-salvia-clara);
+    --cp-barra: var(--book-verde-escuro);
+    --cp-texto: var(--book-branco);
+    --cp-realce: var(--book-salvia);
+    --cp-foco: var(--book-fundo);
+    --cp-sombra: var(--book-verde-escuro);
+}
+.produto-barber .capturas-recursos {
+    --cp-fundo: var(--barber-superficie-alta);
+    --cp-borda: var(--barber-borda);
+    --cp-barra: var(--barber-fundo-interno);
+    --cp-texto: var(--barber-titulo);
+    --cp-realce: var(--barber-superficie);
+    --cp-foco: var(--barber-destaque);
+    --cp-sombra: var(--barber-fundo);
+}
+.produto-pagina .capturas-recursos > .captura-painel {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(18px, 4vh, 44px) 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--cp-fundo);
+    color: var(--cp-texto);
+    overflow: auto;
+}
+.produto-pagina .capturas-recursos > .captura-painel::backdrop { background: var(--cp-fundo); }
+.captura-painel-interior { width: min(94%, 1500px); margin-inline: auto; }
+.captura-painel-topo { margin: 0; color: var(--cp-texto); font-size: clamp(14px, 1.2vw, 17px); font-weight: 600; line-height: 1.4; }
+.captura-painel-janela {
+    margin: 12px 0 0;
+    overflow: clip;
+    border: 1px solid var(--cp-borda);
+    border-radius: 16px;
+}
+.captura-painel-barra {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    height: 36px;
+    padding-inline: 16px 8px;
+    border-bottom: 1px solid var(--cp-borda);
+    background: var(--cp-barra);
+    color: var(--cp-texto);
+    font: 600 10px/1 system-ui, sans-serif;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+.captura-painel-barra > i {
+    width: 7px;
+    height: 7px;
+    margin-right: 24px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .48;
+    box-shadow: 12px 0, 24px 0;
+}
+.captura-painel-barra button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    margin-left: auto;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--cp-texto);
+    font: 500 13px/1 system-ui, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+}
+.captura-painel-barra button:is(:hover, :focus-visible) { background: var(--cp-realce); }
+.produto-pagina .captura-painel .captura-visor {
+    display: grid;
+    place-items: center;
+    padding: clamp(14px, 3vw, 40px);
+    background: transparent;
+    overflow: auto;
+}
+.produto-pagina .captura-painel .captura-visor img {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100dvh - 290px);
+    border-radius: 10px;
+    box-shadow: 0 22px 50px color-mix(in srgb, var(--cp-sombra) 35%, transparent);
+}
+.captura-painel figcaption { padding: 4px clamp(18px, 4vw, 50px) 24px; }
+.captura-painel h4 { margin: 0; color: var(--cp-texto); font-size: clamp(19px, 2vw, 26px); font-weight: 650; letter-spacing: -.02em; }
+.produto-pagina .captura-painel :is(.captura-visor, button):focus-visible { outline: 2px solid var(--cp-foco); outline-offset: -2px; }
+@media (max-width: 700px) {
+    .produto-pagina .captura-painel .captura-visor { place-items: start; }
+    .produto-pagina .captura-painel .captura-visor img { width: 100%; max-height: none; }
+}
+/* A animação das comandas do Barber dentro da moldura: centralizada e na altura da janela. */
+.captura-painel .captura-comandas { display: grid; place-items: center; padding: clamp(14px, 3vw, 40px); }
+.captura-painel .captura-comandas :is(img, canvas) { width: auto; max-width: 100%; max-height: calc(100dvh - 300px); border-radius: 10px; }
+.captura-painel .captura-controles { padding: 0 clamp(18px, 4vw, 50px) 8px; color: var(--cp-texto); }

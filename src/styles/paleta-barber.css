@@ -1,0 +1,222 @@
+/* Amostras da tela de acesso do Barber: fundo externo, painel e botão Entrar. */
+.pagina-barber {
+    --barber-fundo: #060a08;
+    --barber-fundo-interno: #0f1712;
+    --barber-campo: #0a120d;
+    --barber-superficie: #17221b;
+    --barber-superficie-alta: #203629;
+    --barber-borda: #316245;
+    --barber-borda-forte: #6e8d7b;
+    --barber-destaque: #9ef1ba;
+    --barber-acao: #53e086;
+    --barber-titulo: #f3f7f4;
+    --barber-texto: #b1c6ba;
+    --barber-branco: #fff;
+    --barber-gradiente-acao: linear-gradient(110deg, var(--barber-destaque), var(--barber-acao));
+    --barber-gradiente-superficie: linear-gradient(155deg, var(--barber-borda), var(--barber-superficie-alta) 72%);
+}
+
+.produto-barber.produto-pagina {
+    --produto-fundo: var(--barber-branco);
+    --produto-tinta: var(--barber-superficie-alta);
+    --produto-cor: var(--barber-acao);
+    --produto-destaque: var(--barber-borda);
+    --cartao-fundo: var(--barber-gradiente-superficie);
+    --cartao-borda: var(--barber-borda);
+    --icone-beneficio: var(--barber-destaque);
+    --icone-beneficio-fundo: var(--barber-fundo-interno);
+    --recursos-faixa: var(--produto-fundo);
+    --recursos-titulo: var(--produto-tinta);
+    --recursos-destaque: var(--produto-destaque);
+    --recurso-fundo: var(--cartao-fundo);
+    --recurso-borda: var(--cartao-borda);
+    --icone-recurso-fundo: var(--barber-superficie-alta);
+    --icone-recurso-borda: var(--barber-borda);
+    --icone-recurso: var(--barber-destaque);
+    --linha-passo: var(--barber-borda);
+}
+
+.produto-barber .abertura-com-video {
+    --sombra-video: 6 10 8;
+    --produto-destaque: var(--barber-destaque);
+    background: var(--barber-fundo);
+    color: var(--barber-titulo);
+}
+.produto-barber :is(.produto-introducao, .produto-roteiro, .produto-faq) .produto-teste {
+    background: var(--barber-gradiente-acao);
+    color: var(--barber-fundo);
+}
+.produto-barber :is(.produto-introducao, .produto-roteiro, .produto-faq) .produto-teste:hover {
+    background: var(--barber-destaque);
+}
+.pagina-barber :focus-visible { outline-color: var(--barber-destaque); }
+
+.produto-barber :is(.produto-demo, .produto-planos, .produto-faq) {
+    --demo-texto: var(--barber-titulo);
+    --demo-texto-secundario: var(--barber-texto);
+    --demo-destaque: var(--barber-acao);
+    --demo-link: var(--barber-destaque);
+}
+.produto-barber :is(.produto-planos, .produto-faq) {
+    --demo-fundo: var(--produto-fundo);
+    color-scheme: light;
+}
+.produto-barber :is(.produto-faq, .produto-roteiro) > .produto-teste:focus-visible {
+    outline-color: var(--barber-borda);
+}
+
+.produto-barber .produto-planos {
+    --plano-titulo: var(--barber-titulo);
+    --plano-legenda: var(--barber-texto);
+    --plano-texto: var(--barber-texto);
+    --plano-acento: var(--barber-destaque);
+    --plano-acento-lista: var(--barber-destaque);
+    --plano-borda: var(--barber-borda);
+    --plano-divisor: var(--barber-borda);
+    --plano-fundo: var(--barber-superficie-alta);
+    --plano-destaque-fundo: var(--barber-gradiente-superficie);
+    --plano-destaque-borda: var(--barber-acao);
+    --plano-destaque-sombra: 0 12px 26px color-mix(in srgb, var(--barber-superficie-alta) 18%, transparent);
+    --plano-botao-borda: var(--barber-borda-forte);
+    --plano-botao-fundo: var(--barber-fundo-interno);
+    --plano-botao-hover: var(--barber-superficie-alta);
+    --plano-botao-destaque-borda: var(--barber-acao);
+    --plano-botao-destaque-fundo: var(--barber-gradiente-acao);
+    --plano-botao-destaque-hover: var(--barber-destaque);
+    --plano-botao-sombra: 0 3px 16px color-mix(in srgb, var(--barber-acao) 20%, transparent);
+    --plano-botao-tinta: var(--barber-fundo);
+    --plano-faixa: var(--barber-destaque);
+    border-top-color: var(--barber-borda);
+}
+.produto-barber .planos-cabecalho {
+    --plano-titulo: var(--produto-tinta);
+    --plano-acento: var(--produto-destaque);
+}
+.produto-barber .plano:not(.plano-indicado) .produto-teste { color: var(--barber-destaque); }
+
+.produto-barber .produto-faq {
+    --faq-titulo: var(--produto-destaque);
+    --faq-superficie: var(--barber-gradiente-superficie);
+    --faq-borda: var(--barber-borda);
+    --faq-borda-aberta: var(--barber-borda-forte);
+    --faq-divisor: var(--barber-borda);
+}
+.produto-barber .produto-faq h2 { color: var(--produto-tinta); }
+.produto-barber .perguntas-do-produto summary:focus-visible { outline-color: var(--barber-borda); }
+
+.produto-barber :is(.produto-beneficios, .produto-roteiro) li,
+.produto-barber :is(.produto-beneficios, .produto-roteiro, .perguntas-do-produto) p {
+    color: var(--barber-titulo);
+}
+.produto-barber .roteiro-numero {
+    background-color: var(--barber-fundo-interno);
+}
+
+.produto-barber .capturas-recursos {
+    --captura-base: var(--barber-fundo-interno);
+    --captura-linha: var(--barber-borda);
+    --captura-controle: var(--barber-superficie);
+    --captura-texto: var(--barber-texto);
+    --captura-foco: var(--barber-destaque);
+    --captura-destaque: var(--barber-destaque);
+}
+.produto-barber .captura-legenda {
+    color: var(--barber-titulo);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--barber-superficie-alta) 96%, transparent) 36px, var(--barber-superficie-alta));
+}
+.produto-barber .captura-visor {
+    background: var(--barber-campo);
+}
+.produto-barber .capturas-recursos > [popover] header h4,
+.produto-barber :is(.catalogo-resumo, .agenda-resumo) h5 {
+    color: var(--barber-titulo);
+}
+.produto-barber .capturas-recursos > [popover]::backdrop,
+.produto-barber [data-demonstracao-gif]::backdrop {
+    background: color-mix(in srgb, var(--barber-fundo) 82%, transparent);
+}
+.produto-barber .catalogo-precos > div {
+    border-color: var(--barber-borda);
+}
+.produto-barber .agenda-turno :is(dt, small) {
+    color: var(--barber-texto);
+}
+.produto-barber .agenda-turno dd {
+    color: var(--barber-titulo);
+    border-inline-start-color: var(--barber-destaque);
+    background-color: var(--barber-superficie-alta);
+}
+.produto-barber .card-captura > button:is(:hover, :focus-visible) span,
+.produto-barber .capturas-recursos > [popover] header button:is(:hover, :focus-visible) {
+    color: var(--barber-titulo);
+    border-color: var(--barber-borda-forte);
+    background: var(--barber-superficie-alta);
+}
+.produto-barber .captura-controles button:is(:hover, :focus-visible) {
+    color: var(--barber-acao);
+}
+.produto-barber .captura-controles button:focus-visible,
+.produto-barber .capturas-recursos > [popover] header button:focus-visible,
+.produto-barber .captura-visor:focus-visible {
+    outline: 2px solid var(--captura-foco);
+    outline-offset: -2px;
+}
+
+/* Cabeçalho, rodapé e controles globais da página pública do Barber. */
+.pagina-barber {
+    background-color: var(--barber-branco);
+    scrollbar-color: var(--barber-borda-forte) var(--barber-branco);
+}
+.pagina-barber body {
+    background: var(--barber-branco);
+    color: var(--barber-superficie-alta);
+}
+:is(.pagina-barber, .pagina-barber *)::selection {
+    background-color: var(--barber-destaque);
+    color: var(--barber-fundo);
+}
+:is(.pagina-barber, .pagina-barber *)::-webkit-scrollbar-track { background: var(--barber-branco); }
+:is(.pagina-barber, .pagina-barber *)::-webkit-scrollbar-thumb { background: var(--barber-borda-forte); }
+:is(.pagina-barber, .pagina-barber *)::-webkit-scrollbar-thumb:hover {
+    background: var(--barber-destaque);
+    box-shadow: none;
+}
+
+.pagina-barber :is(.navbar, .navbar-mobile-sheet) {
+    --color-text-75: var(--barber-titulo);
+    --color-primary: var(--barber-destaque);
+    --color-border: var(--barber-borda);
+    background: var(--barber-borda);
+    color: var(--barber-titulo);
+}
+.pagina-barber .navbar-mobile-sheet {
+    --color-primary-10: var(--barber-superficie-alta);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--barber-fundo) 28%, transparent);
+}
+.pagina-barber .navbar-mobile-backdrop {
+    background: radial-gradient(circle at 50% 0%,
+        color-mix(in srgb, var(--barber-acao) 6%, transparent),
+        color-mix(in srgb, var(--barber-fundo) 22%, transparent) 42%,
+        color-mix(in srgb, var(--barber-fundo) 40%, transparent));
+}
+.pagina-barber .skip-link {
+    background: var(--barber-acao);
+    color: var(--barber-fundo);
+}
+
+.pagina-barber .site-footer {
+    --color-border: var(--barber-borda);
+    --color-gray-600: var(--barber-borda-forte);
+    --color-gray-400: var(--barber-texto);
+    --color-text-75: var(--barber-texto);
+    background: var(--barber-superficie-alta);
+    color: var(--barber-titulo);
+}
+.pagina-barber .footer-column h2,
+.pagina-barber .footer-signature { color: var(--barber-titulo); }
+.pagina-barber .footer-bottom { color: var(--barber-texto); }
+.pagina-barber .footer-socials a:is(:hover, :focus-visible) { background: var(--barber-superficie-alta); }
+.pagina-barber .site-footer a:focus-visible { outline-color: var(--barber-destaque); }
+
+/* O “AI” integra a marca institucional e já usava este tom na página do Barber. */
+.pagina-barber .footer-brand-logo { --barber-destaque: #6ee2a0; }

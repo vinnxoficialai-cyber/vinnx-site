@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="pagina-barber">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#316245">
+    <script src="/entrada-divulgacao.js"></script>
+    <title>VINNX Barber | Agenda, comandas e caixa para barbearias | VINNX AI</title>
+    <meta name="description" content="Organize a agenda, feche comandas e acompanhe o caixa da sua barbearia com o VINNX Barber. Experimente grátis.">
+    <link rel="canonical" href="https://vinnxbarber.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="VINNX Barber | Agenda, comandas e caixa para barbearias">
+    <meta property="og:description" content="Organize a agenda, feche comandas e acompanhe o caixa da sua barbearia com o VINNX Barber. Experimente grátis.">
+    <meta property="og:url" content="https://vinnxbarber.com/">
+    <meta property="og:image" content="https://www.vinnxai.com/produtos/agenda-desktop.png">
+    <link rel="icon" type="image/png" href="/logo-verde.png">
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+    <link rel="stylesheet" href="/src/styles/responsive.css">
+    <link rel="stylesheet" href="/src/styles/pages.css">
+    <link rel="stylesheet" href="/src/styles/produtos.css">
+    <link rel="stylesheet" href="/src/styles/planos-produto.css">
+    <link rel="stylesheet" href="/src/styles/como-funciona-lados.css">
+    <link rel="stylesheet" href="/src/styles/demonstracao-admin.css">
+    <link rel="stylesheet" href="/src/styles/paleta-barber.css">
+    <link rel="stylesheet" href="/src/styles/catalogo-recursos.css">
+    <link rel="stylesheet" href="/src/styles/beneficios-produto.css">
+    <link rel="stylesheet" href="/src/styles/banner-acesso.css">
+</head>
+<body class="page-static">
+    <!--#include navbar-->
+    <main id="conteudo" class="produto-pagina produto-barber">
+        <div class="produto-introducao barber-introducao abertura-com-video">
+            <video class="barber-video-fundo" id="video-abertura" muted loop playsinline preload="none"
+                poster="/produtos/santorini-abertura.webp" src="/produtos/santorini-abertura.mp4" aria-hidden="true"></video>
+            <header class="produto-abertura">
+                <h1>Coloque sua barbearia no <span>piloto automático</span></h1>
+                <p>Teste grátis<span data-oferta-prazo></span>. Organize a agenda, feche comandas e acompanhe o caixa da sua barbearia em um só lugar.</p>
+                <ul class="produto-vantagens barber-vantagens" role="list">
+                    <li>Encaixes na agenda</li>
+                    <li>Controle de estoque</li>
+                    <li>Comissões por barbeiro</li>
+                </ul>
+                <a class="produto-teste" href="{{urlComecar}}" target="_blank" rel="noopener noreferrer">Quero testar na minha barbearia <span aria-hidden="true">→</span></a>
+            </header>
+        </div>
+        <div class="produto-interior">
+            <!-- 30/11/2026 (dono: "Quero adicionar uma nova seção de Benefícios/Funcionalidades"): os 11 benefícios no lugar dos 3
+                 de antes; texto e telas em src/data/beneficios-barber.js. -->
+            <!--#include beneficios-produto-->
+            <!--#include banner-acesso-->
+            <section class="produto-funcionalidades" id="funcionalidades" aria-labelledby="titulo-funcionalidades">
+                <h2 id="titulo-funcionalidades" data-i18n-bloco>Funcionalidades do <span>Barber</span></h2>
+                <!--#include catalogo-recursos-->
+                <div class="capturas-recursos">
+                    <div class="agenda-ampliada captura-painel" id="agenda-barber-ampliada" popover role="dialog" aria-labelledby="agenda-barber-legenda">
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Barber</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Barber</span>
+                                    <button type="button" popovertarget="agenda-barber-ampliada" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="agenda-visor captura-visor" tabindex="0" role="region" aria-label="Agenda de demonstração dos três barbeiros">
+                                    <img src="/produtos/agenda-barber-escura-desktop.png" width="1120" height="735" loading="lazy" alt="Agenda de 18 de novembro. Cada coluna mostra os horários de um barbeiro, com os atendimentos confirmados em roxo.">
+                                </div>
+                                <section class="agenda-resumo" aria-labelledby="agenda-horarios-caio">
+                                    <h5 id="agenda-horarios-caio">Horários de Caio Monteiro</h5>
+                                    <dl class="agenda-turno" aria-label="Atendimentos de exemplo de Caio Monteiro">
+                                        <div><dt><time datetime="09:00">09:00</time></dt><dd>Corte degradê <small>45 min</small></dd></div>
+                                        <div><dt><time datetime="10:00">10:00</time></dt><dd>Corte e barba <small>60 min</small></dd></div>
+                                        <div><dt><time datetime="11:15">11:15</time></dt><dd>Barba <small>30 min</small></dd></div>
+                                    </dl>
+                                </section>
+                                <figcaption><h4 id="agenda-barber-legenda">Agenda da equipe</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="captura-painel" id="estoque-barber-ampliado" popover role="dialog" aria-labelledby="estoque-barber-legenda">
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Barber</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Barber</span>
+                                    <button type="button" popovertarget="estoque-barber-ampliado" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="captura-visor" tabindex="0" role="region" aria-label="Estoque de produtos">
+                                    <img src="/produtos/estoque-barber-demo.webp" width="1120" height="735" loading="lazy" alt="Painel com seis produtos fictícios, quantidades disponíveis e alerta de estoque baixo para o óleo de barba.">
+                                </div>
+                                <figcaption><h4 id="estoque-barber-legenda">Estoque de produtos</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="captura-painel" id="comissoes-barber-ampliado" popover role="dialog" aria-labelledby="comissoes-barber-legenda">
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Barber</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Barber</span>
+                                    <button type="button" popovertarget="comissoes-barber-ampliado" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="captura-visor" tabindex="0" role="region" aria-label="Comissões por barbeiro">
+                                    <img src="/produtos/comissoes-barber-demo.webp" width="1120" height="1083" loading="lazy" alt="Demonstrativo de dois profissionais fictícios com R$ 126,00 a pagar e R$ 84,00 já pagos.">
+                                </div>
+                                <figcaption><h4 id="comissoes-barber-legenda">Comissões por barbeiro</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="captura-painel" id="comandas-barber-ampliadas" popover role="dialog" aria-labelledby="comandas-titulo" data-demonstracao-gif>
+                        <div class="captura-painel-interior">
+                            <p class="captura-painel-topo">Admin do VINNX Barber</p>
+                            <figure class="captura-painel-janela">
+                                <div class="captura-painel-barra"><i aria-hidden="true"></i><span>Painel do Barber</span>
+                                    <button type="button" popovertarget="comandas-barber-ampliadas" popovertargetaction="hide" autofocus><span aria-hidden="true">←</span> Voltar</button></div>
+                                <div class="captura-comandas">
+                                    <picture>
+                                        <source media="(prefers-reduced-motion: reduce)" srcset="/produtos/comandas-caixa-capa.webp">
+                                        <img src="/produtos/comandas-caixa-demo.gif" width="944" height="708" loading="lazy" alt="Demonstração da frente de caixa e da fila de comandas do Barber.">
+                                    </picture>
+                                    <canvas id="comandas-animacao" width="944" height="708" role="img" aria-label="Demonstração da frente de caixa e da fila de comandas do Barber" hidden></canvas>
+                                </div>
+                                <div class="captura-controles">
+                                    <span data-troca-ms="6400" data-segunda-etapa="Fila e filtros por barbeiro">Vendas, sangrias e suprimentos</span>
+                                    <button type="button" aria-controls="comandas-animacao" hidden>Pausar</button>
+                                </div>
+                                <figcaption><h4 id="comandas-titulo">Comandas e caixa</h4></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 30/11/2026 (dono: "pode fazer o mesmo no barber"): o "Como funciona" em dois lados, o da barbearia e o do
+                 cliente, no lugar dos 3 passos, como no Book. Só o que o Barber entrega e a página já mostra. -->
+            <section class="produto-lados" id="como-funciona" aria-labelledby="roteiro-titulo">
+                <header class="lados-cabecalho">
+                    <div>
+                        <p class="lados-etiqueta">Como funciona</p>
+                        <h2 id="roteiro-titulo">Gestão do seu lado, praticidade para seus clientes</h2>
+                    </div>
+                    <p>A equipe usa o Barber pelo navegador, no computador ou no celular. O cliente agenda pelo link da barbearia, sem instalar nada.</p>
+                </header>
+                <div class="lados-grade">
+                    <article class="lado lado-clinica">
+                        <span class="lado-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+                        <p class="lado-rotulo">Do lado da barbearia</p>
+                        <h3>Agenda, comandas e caixa em um só painel</h3>
+                        <p>Cadastre os barbeiros e defina o preço e a duração de cada serviço. Encaixe quem chegou sem marcar, feche a comanda com os serviços e os produtos e confira o caixa. Cada barbeiro entra com o próprio acesso e vê a própria agenda e as próprias comissões.</p>
+                        <ul role="list">
+                            <li>Agenda da equipe e encaixes</li>
+                            <li>Comandas e caixa</li>
+                            <li>Controle de estoque</li>
+                            <li>Comissões por barbeiro</li>
+                        </ul>
+                    </article>
+                    <article class="lado lado-cliente">
+                        <span class="lado-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+                        <p class="lado-rotulo">Do lado do seu cliente</p>
+                        <h3>Seu cliente marca na hora que quiser</h3>
+                        <p>Pelo link da barbearia, o cliente escolhe o serviço e um horário livre, mesmo quando todo mundo está cortando. Basta abrir o link.</p>
+                        <ul role="list">
+                            <li>Horários livres na hora</li>
+                            <li>Sinal para reservar, se você quiser cobrar</li>
+                            <li>Sem instalar aplicativo</li>
+                        </ul>
+                    </article>
+                </div>
+                <!--#include teste-barber-->
+            </section>
+            <section class="produto-demo demo-admin demo-admin-barber" id="demonstracao" aria-labelledby="titulo-demonstracao">
+                <header class="demo-admin-intro">
+                    <p class="demo-admin-contexto">Demonstração com dados fictícios</p>
+                    <h2 id="titulo-demonstracao">Admin do Barber</h2>
+                    <p class="demo-intro">Gerencie os serviços da barbearia e os horários da equipe em um só lugar.</p>
+                    <h3>Na rotina da barbearia</h3>
+                    <ul role="list">
+                        <li>Consultar preços e duração dos serviços</li>
+                        <li>Ver a agenda de cada barbeiro</li>
+                        <li>Encontrar um encaixe antes do próximo cliente</li>
+                    </ul>
+                    <a class="ver-produto" href="#ver-produto">Ver produto <span aria-hidden="true">↗</span></a>
+                </header>
+                <div class="demo-admin-palco">
+                    <video id="demo-admin-video" width="1126" height="844" muted playsinline loop preload="none"
+                           src="/produtos/demonstracao-admin-barber.mp4" poster="/produtos/demonstracao-admin-barber.webp"
+                           aria-label="Demonstração do admin do Barber. O catálogo de serviços e a agenda rolam nas telas do computador e do celular."></video>
+                </div>
+            </section>
+            <!--#include planos-produto-->
+            <section class="produto-faq" id="perguntas-frequentes" aria-labelledby="titulo-faq">
+                <h2 id="titulo-faq" data-i18n-bloco>Perguntas <span>Frequentes</span></h2>
+                <div class="perguntas-do-produto">
+                    <details name="perguntas-barber">
+                        <summary>Funciona para barbearias pequenas ou só para as grandes?</summary>
+                        <p>A capacidade varia conforme o plano. <span data-oferta-faq></span> <a href="#planos">Compare os planos do Barber.</a></p>
+                    </details>
+                    <details name="perguntas-barber">
+                        <summary>É difícil de configurar? Preciso de computador?</summary>
+                        <p>Você pode começar pelo celular. Cadastre os barbeiros, defina o preço e a duração dos serviços e ajuste os horários da equipe. Depois, compartilhe o link da agenda com seus clientes.</p>
+                    </details>
+                    <details name="perguntas-barber">
+                        <summary>Meus clientes vão achar estranho pagar antes?</summary>
+                        <p>Se você optar por cobrar um sinal, explique quanto o cliente paga para reservar e quanto fica para o dia do corte. Por exemplo, em um corte de R$ 55 com sinal de R$ 15, ele paga os R$ 40 restantes na barbearia.</p>
+                    </details>
+                    <details name="perguntas-barber">
+                        <summary>E se eu quiser cancelar?</summary>
+                        <p>Na área de cobrança da sua assinatura, escolha <strong>Cancelar renovação</strong>. Você continua com acesso ao Barber até o fim do período já pago.</p>
+                    </details>
+                    <details name="perguntas-barber">
+                        <summary>O dinheiro cai direto na minha conta?</summary>
+                        <p>Se você recebe pelo VINNX Pay, o valor entra no saldo da barbearia. Quando o saldo estiver disponível, abra <strong>Saques</strong> para transferir o dinheiro para a conta bancária cadastrada.</p>
+                    </details>
+                    <details name="perguntas-barber">
+                        <summary>Emite nota fiscal?</summary>
+                        <p>Sim. Com o módulo fiscal ativo e a unidade configurada para emissão, você pode emitir a nota fiscal de serviço (NFS-e) e acompanhar a situação da nota pelo painel.</p>
+                    </details>
+                    <details name="perguntas-barber">
+                        <summary>Tem aplicativo na App Store e no Google Play?</summary>
+                        <p>O aplicativo do VINNX Barber estará disponível em breve na App Store e no Google Play. Enquanto isso, sua equipe já pode usar o Barber pelo navegador do celular, e seus clientes podem agendar pelo link da barbearia.</p>
+                    </details>
+                </div>
+                <!--#include teste-barber-->
+            </section>
+        </div>
+    </main>
+    <!--#include apresentacao-admin-->
+    <!--#include footer-->
+    <script type="module" src="/src/page.js"></script>
+    <script type="module" src="/src/components/video-abertura.js"></script>
+    <script type="module" src="/src/components/animacao-comandas.js"></script>
+    <script type="module" src="/src/components/demonstracao-admin.js"></script>
+    <script type="module" src="/src/components/catalogo-recursos.js"></script>
+</body>
+</html>
