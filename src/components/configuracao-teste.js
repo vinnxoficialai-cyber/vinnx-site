@@ -99,8 +99,8 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
     }
     function atualizarRotuloContinuar() {
         if (etapa === 0) continuar.textContent = unidade.temProximaAba ? 'Próximo' : 'Continuar';
-        else if (etapa === 3) continuar.textContent = 'Confirmar conta e continuar';
-        else continuar.textContent = etapa === 4 ? 'Confirmar conta e conectar' : 'Continuar';
+        else if (etapa === 4) continuar.textContent = 'Confirmar conta e continuar';
+        else continuar.textContent = etapa === 5 ? 'Confirmar conta e conectar' : 'Continuar';
     }
     function mostrarEtapa(indice, focar = true) {
         etapa = Math.min(etapas.length - 1, Math.max(0, indice));
@@ -122,8 +122,9 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
         aviso.textContent = '';
         voltar.hidden = etapa === 0 && !unidade;
         voltar.textContent = etapa === 0 && unidade ? 'Cancelar' : 'Voltar';
-        // 27/11 (dono: "remove o preencher depois"): a etapa Negócio é obrigatória, sem o atalho.
-        depois.hidden = etapa > 3 || etapa === 0;
+        // 27/11 (dono: "remove o preencher depois"): a etapa Negócio é obrigatória, sem o atalho. A Equipe (01/12) também
+        // não tem: sem ninguém na lista, o "Continuar" já segue só com o titular.
+        depois.hidden = etapa > 4 || etapa === 0 || etapa === 3;
         atualizarRotuloContinuar();
         sincronizar();
         salvar();
@@ -206,6 +207,7 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
         if (etapa === 0) return unidade.validar();
         for (const el of atual.querySelectorAll('input,select')) el.setCustomValidity('');
         if (etapa === 2) horarios.validar();
+        if (etapa === 3) profissionais?.validar(cadastro.elements.email.value);
         return form.reportValidity();
     }
 
@@ -236,9 +238,9 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
     // Serviços: segue com o catálogo como está (o modelo do produto já vem marcado). Horários e Regras voltam ao padrão
     // (segunda a sábado, 09:00 às 19:00; grade de 30 min) e seguem. Na etapa Regras isso já confirma a conta e abre o WhatsApp.
     depois.addEventListener('click', () => {
-        if (depois.disabled || etapa > 3 || etapa === 0) return;
+        if (depois.disabled || etapa > 4 || etapa === 0 || etapa === 3) return;
         if (etapa === 2) { horarios.restaurar(); horarios.preparar(); }
-        if (etapa === 3) regras.restaurar();
+        if (etapa === 4) regras.restaurar();
         salvar();
         avancar();
     });
@@ -251,7 +253,7 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
         if (etapa !== 1 && !validar()) return;
         // Quem voltou ao Negócio e preencheu tudo deixa de ter o endereço pendente.
         if (etapa === 0) enderecoPendente = false;
-        if (etapa === 1 || etapa >= 3) {
+        if (etapa === 1 || etapa >= 4) {
             conferindoCatalogo = true;
             const conexaoAtual = conexao;
             sincronizar();
@@ -264,8 +266,14 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
                 return;
             }
         }
-        if (etapa < 3) { mostrarEtapa(etapa + 1); return; }
-        if (etapa === 3) mostrarEtapa(4);
+        if (etapa < 4) { mostrarEtapa(etapa + 1); return; }
+        // Um rascunho retomado volta sem a confirmação da equipe: antes de enviar, a etapa Equipe pede de novo.
+        if (profissionais?.rascunho().length && !profissionais.confirmado()) {
+            mostrarEtapa(3);
+            validar();
+            return;
+        }
+        if (etapa === 4) mostrarEtapa(5);
         const configuracao = {
             versao: 1,
             semEnderecoFixo: false,
@@ -281,8 +289,11 @@ export function iniciarConfiguracaoTeste(pagina, concluir) {
             whatsappSetup: {metodo: 'qr'},
             ...(unidade && !enderecoPendente && {unidade: unidade.payload()}),
             // Quem pulou o Negócio não revisou a equipe: os profissionais ficam para o painel.
-            // "Só eu atendo" (nenhum outro): vai sem a chave, como antes.
-            ...(profissionais && !enderecoPendente && profissionais.rascunho().length && {profissionais: profissionais.payload(horarios.payload())}),
+            // Só o titular (ninguém na lista): vai sem a chave, como antes. Com a equipe (01/12), cada pessoa leva o cargo e o
+            // e-mail de acesso, e a confirmação do dono; nenhuma senha.
+            ...(profissionais && !enderecoPendente && profissionais.rascunho().length && {
+                profissionais: profissionais.payload(horarios.payload()), acessoDaEquipeConfirmado: profissionais.confirmado(),
+            }),
         };
         enviando = true;
         etapas[etapa].disabled = true;

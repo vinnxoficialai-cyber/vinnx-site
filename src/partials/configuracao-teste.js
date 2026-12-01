@@ -91,6 +91,23 @@ function regrasDeAgendamento() {
 }
 
 
+// A equipe com login próprio (01/12/2026; dono: "cada funcionário entra no sistema com o próprio login"; senha: "A: e-mail
+// cria a senha"). A lista é desenhada por src/components/profissionais-configuracao.js. Nenhuma senha é digitada aqui.
+function equipeDoTeste(book) {
+    const acesso = book
+        ? 'Depois do cadastro, cada pessoa recebe no e-mail o link para criar a própria senha e entrar com o próprio login.'
+        : 'Depois do cadastro, cada pessoa recebe no e-mail o login e uma senha de acesso, e entra com o próprio login.';
+    return `<div class="equipe-configuracao" data-profissionais>
+        <p class="configuracao-ajuda">Você já entra como titular e atende na agenda. Cadastre aqui quem mais vai usar o sistema. ${acesso} O que cada um pode fazer segue o cargo, e você ajusta as permissões depois no painel.</p>
+        <p class="configuracao-ajuda" data-limite-profissionais></p>
+        <div class="profissionais-lista" data-lista-profissionais></div>
+        <p class="configuracao-ajuda" data-equipe-vazia>Só você por enquanto. Se preferir, continue e cadastre a equipe depois, no painel.</p>
+        <button type="button" class="configuracao-adicionar" data-adicionar-pessoa>Adicionar pessoa</button>
+        <label class="configuracao-opcao" data-confirmar-equipe hidden><input type="checkbox" data-equipe-confirmada>
+            <span>Confirmo que os e-mails são das pessoas da minha equipe e autorizo o acesso delas ao sistema.</span></label>
+    </div>`;
+}
+
 function etapa(indice, titulo, descricao, campos) {
     const id = 'configuracao-titulo-' + indice;
     return `<fieldset data-etapa="${indice}" aria-labelledby="${id}"${indice ? ' hidden disabled' : ''}>
@@ -103,7 +120,7 @@ function etapa(indice, titulo, descricao, campos) {
 export function configuracaoTeste(marca) {
     const book = marca.nome === 'Book';
     const negocio = book ? 'clínica' : 'barbearia';
-    const etapas = ['Negócio', book ? 'Procedimentos' : 'Serviços', 'Horários', 'Regras', 'WhatsApp'];
+    const etapas = ['Negócio', book ? 'Procedimentos' : 'Serviços', 'Horários', 'Equipe', 'Regras', 'WhatsApp'];
     const progresso = etapas.map((nome, i) => `<li${!i ? ' aria-current="step"' : ''}>
         <span class="configuracao-numero" aria-hidden="true">${i + 1}</span><span>${nome}</span>
     </li>`).join('');
@@ -144,8 +161,9 @@ export function configuracaoTeste(marca) {
                 ${etapa(0, 'Dados do negócio', 'Confira os dados que identificam sua ' + negocio + ' no agendamento. Os campos com * são obrigatórios.', dadosNegocio)}
                 ${etapa(1, etapas[1], 'Marque os itens que sua ' + negocio + ' oferece e ajuste os preços e a duração de cada atendimento.', camposCatalogo(book))}
                 ${etapa(2, 'Horários de atendimento', 'Marque os dias em que sua ' + negocio + ' atende e informe os horários de início e fim.', horariosDaSemana())}
-                ${etapa(3, 'Regras de agendamento', 'Defina como os horários livres aparecem para seus clientes. Em seguida, confirme sua conta para conectar o WhatsApp.', regrasDeAgendamento())}
-                ${etapa(4, 'WhatsApp', 'Confirme sua conta para abrir o QR Code do WhatsApp da sua ' + negocio + ' nesta etapa.', '<p data-conexao-whatsapp role="status">Preparando a conexão do WhatsApp…</p>')}
+                ${etapa(3, 'Equipe', 'Cadastre as pessoas que vão usar o sistema da sua ' + negocio + ', cada uma com o próprio login.', equipeDoTeste(book))}
+                ${etapa(4, 'Regras de agendamento', 'Defina como os horários livres aparecem para seus clientes. Em seguida, confirme sua conta para conectar o WhatsApp.', regrasDeAgendamento())}
+                ${etapa(5, 'WhatsApp', 'Confirme sua conta para abrir o QR Code do WhatsApp da sua ' + negocio + ' nesta etapa.', '<p data-conexao-whatsapp role="status">Preparando a conexão do WhatsApp…</p>')}
                 <p class="configuracao-aviso" data-aviso role="status" aria-live="polite" tabindex="-1"></p>
                 <div class="configuracao-acoes">
                     <button class="configuracao-voltar" type="button" data-voltar hidden>Voltar</button>

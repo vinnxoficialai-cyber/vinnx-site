@@ -131,6 +131,9 @@ function atualizarModalidade() {
     atualizarUrl();
 }
 
+function guardarLimiteDoPlano(plano) {
+    pagina.dataset.limiteProfissionais = String(plano.limites.find(l => l.chave === 'profissionais')?.valor ?? 1);
+}
 function aplicarOferta(nova, alterada) {
     oferta = nova;
     if (!codigo) codigo = nova.planos[0]?.codigo || '';
@@ -161,7 +164,8 @@ async function carregar() {
         const [nova] = await Promise.all([buscarOferta(produto.toLowerCase()), assistente.prepararUnidade()]);
         if (id !== geracao) return;
         aplicarOferta(nova, url.searchParams.has('revisao') && url.searchParams.get('revisao') !== String(nova.revisao));
-        if (!assinando() && escolha() && !ofertaAlterada) assistente.retomar();
+        // O limite de profissionais do plano também na retomada (01/12/2026): sem ele, o rascunho retomado ficava com 1.
+        if (!assinando() && escolha() && !ofertaAlterada) { guardarLimiteDoPlano(escolha()); assistente.retomar(); }
         else if (history.state?.configurando) assistente.voltarAoCadastro();
     } catch {
         if (id === geracao) {
@@ -260,7 +264,7 @@ async function avancar(configuracao = null) {
         if (!assinando() && !configuracao) {
             mensagem.textContent = '';
             botao.disabled = false;
-            pagina.dataset.limiteProfissionais = String(selecionado.limites.find(l => l.chave === 'profissionais')?.valor ?? 1);
+            guardarLimiteDoPlano(selecionado);
             assistente.abrir();
             return;
         }

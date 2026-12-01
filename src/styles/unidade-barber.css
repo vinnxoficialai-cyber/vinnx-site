@@ -115,6 +115,33 @@
 .profissional-dia { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--cfg-linha); border-radius: 999px; cursor: pointer; }
 .profissional-dia:has(input:checked) { border-color: var(--cfg-ativo); }
 .unidade-equipe-linha .unidade-grade { align-items: end; }
+/* A etapa Equipe (01/12/2026): a lista fora das abas da unidade, com os mesmos campos e cartões. */
+.equipe-configuracao { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.equipe-configuracao .configuracao-ajuda { margin: 0; }
+.equipe-configuracao .configuracao-opcao { margin: 0; border-radius: 9px; }
+.equipe-configuracao .configuracao-adicionar { justify-self: start; cursor: pointer; }
+.equipe-configuracao .profissional-atende { display: grid; gap: 12px; }
+/* O cartão de cada pessoa: o "fieldset sem borda" do formulário vale mais que .profissional sozinho. */
+.equipe-configuracao .profissional { padding: 14px 16px; border: 1px solid var(--cfg-linha); border-radius: 10px; }
+.equipe-configuracao .profissionais-lista:empty { display: none; }
+.equipe-configuracao .profissional-atende[hidden] { display: none; }
+.equipe-configuracao .configuracao-campo:has(> :required:enabled) > span::after { content: " *" / ""; color: var(--cfg-foco); }
+.equipe-configuracao select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid var(--cfg-contorno);
+    border-radius: 24px;
+    background-color: var(--cfg-campo);
+    color: var(--cfg-texto);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+.equipe-configuracao select:focus-visible { outline: 3px solid var(--cfg-foco); outline-offset: 3px; }
 .unidade-mapa iframe { margin-top: 12px; min-height: 220px; }
 .unidade-painel a { color: var(--cfg-foco); text-underline-offset: 3px; }
 .unidade-painel iframe { display: block; width: 100%; min-height: 160px; border: 1px solid var(--cfg-linha); border-radius: 14px; }

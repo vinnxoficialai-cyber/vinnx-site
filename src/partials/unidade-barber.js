@@ -71,7 +71,7 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
                 <textarea data-u="notes" rows="3" maxlength="2000" placeholder="Acordos locais e particularidades da operação"></textarea></label>
                 <p class="configuracao-ajuda" data-refazer-notas hidden>Para incluir suas observações, escreva-as novamente.</p></section>`)}
         ${painel('equipe', `<section class="unidade-grupo">
-            <h2>Equipe vinculada</h2><p class="configuracao-ajuda">Defina a função do titular nesta unidade. A equipe também pode ser cadastrada depois, no painel do ${produto}.</p>
+            <h2>Equipe vinculada</h2><p class="configuracao-ajuda">Defina a função do titular nesta unidade. As outras pessoas da equipe você cadastra na etapa Equipe, ou depois, no painel do ${produto}.</p>
             <p data-equipe-contagem aria-live="polite"></p>
             <div class="unidade-equipe-linha">
                 <label class="configuracao-opcao"><input data-u="ownerLinked" type="checkbox" checked><span data-titular-equipe>Titular da conta</span></label>
@@ -83,12 +83,7 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
                 </div>
             </div>
         </section>
-        <section class="unidade-grupo" data-profissionais>
-            <h2>Outros profissionais que atendem</h2>
-            <p class="configuracao-ajuda">Você já entra na agenda como profissional. Aqui ficam os outros que atendem clientes; cada um começa sem acesso ao painel. <span data-limite-profissionais></span></p>
-            <label class="configuracao-campo profissionais-quantidade"><span>Quem mais atende?</span><select data-qtd-profissionais></select></label>
-            <div class="profissionais-lista" data-lista-profissionais></div>
-        </section>`)}
+        ${/* 01/12/2026: "Outros profissionais que atendem" saiu daqui para a etapa Equipe, com o login de cada um. */ ''}`)}
     </div>`;
 }
 
