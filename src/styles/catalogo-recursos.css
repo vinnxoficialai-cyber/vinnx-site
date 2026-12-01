@@ -241,8 +241,35 @@
         text-underline-offset: .18em;
     }
 }
+/* 01/12/2026 (dono: "na versão mobile, quando clicar em cima, o video dessa tela, expandir ali mesmo"): no celular, a tela
+   do item abre logo abaixo dele, na lista (catalogo-recursos.js), e a seta do "Ver tela" passa a apontar para baixo. */
+.recurso-expandido { display: none; }
+@media (max-width: 899px) {
+    .recurso-item { scroll-margin-top: 84px; }
+    .recurso-item[aria-expanded="true"] .recurso-item-ver > span { display: none; }
+    .recurso-item[aria-expanded="true"] .recurso-item-ver::after { content: "↓"; }
+    .recurso-expandido {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows .28s ease, opacity .2s ease;
+    }
+    .recurso-expandido[data-aberto] { grid-template-rows: 1fr; opacity: 1; }
+    .recurso-expandido > div { min-height: 0; overflow: hidden; }
+    .recurso-expandido img {
+        display: block;
+        width: calc(100% - 28px);
+        height: auto;
+        margin: 2px 14px 16px;
+        border: 1px solid var(--aba-borda);
+        border-radius: 10px;
+        background: var(--produto-fundo);
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--aba-tinta) 12%, transparent);
+        cursor: zoom-in;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
-    .recurso-item, .recursos-previa-tela img { transition: none; }
+    .recurso-item, .recursos-previa-tela img, .recurso-expandido { transition: none; }
 }
 
 /* A tela ampliada abre na moldura do painel ("igual à terceira foto"): o fundo do produto, a barra "Painel do Book" ou

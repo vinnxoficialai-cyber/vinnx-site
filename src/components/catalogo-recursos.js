@@ -198,6 +198,87 @@ if (catalogo.classList.contains('recursos-catalogo-vitrine')) {
             if (previa.hasAttribute('data-com-tela')) document.getElementById(previa.dataset.alvo)?.click();
         });
     }
+
+    // 01/12/2026 (dono, com a foto da lista no celular: "Em ver tela, na versão mobile, quando clicar em cima, o video
+    // dessa tela, expandir ali mesmo ... pois expandi para baixo"): no celular, onde a tela ao lado some, o toque no item
+    // abre a tela dele logo abaixo, na própria lista, e fecha a que estava aberta. Tocar de novo fecha. Tocar na imagem
+    // aberta leva ao destino de antes (a tela ampliada ou o painel ao vivo).
+    const celular = matchMedia('(max-width: 899px)');
+    let abrindoDestino = false;
+
+    function telaDoItem(item) {
+        if (item.dataset.captura) {
+            const original = document.getElementById(item.dataset.captura)?.querySelector('img');
+            return original && { src: original.getAttribute('src'), largura: original.getAttribute('width'), altura: original.getAttribute('height'), alt: original.alt };
+        }
+        return item.dataset.previa ? { src: item.dataset.previa, alt: item.dataset.legenda || '' } : null;
+    }
+
+    function fecharExpandido(item) {
+        item.setAttribute('aria-expanded', 'false');
+        const aberto = item.parentElement.querySelector('.recurso-expandido');
+        if (!aberto) return;
+        aberto.removeAttribute('data-aberto');
+        // Sai depois de recolher (a transição do CSS dura .28s).
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) aberto.remove();
+        else setTimeout(() => aberto.remove(), 320);
+    }
+
+    function abrirExpandido(item) {
+        const tela = telaDoItem(item);
+        if (!tela) return false;
+        for (const outro of item.closest('.recursos-lista').querySelectorAll('.recurso-item[aria-expanded="true"]')) {
+            if (outro !== item) fecharExpandido(outro);
+        }
+        item.parentElement.querySelector('.recurso-expandido')?.remove();
+        const caixa = document.createElement('div');
+        caixa.className = 'recurso-expandido';
+        caixa.id = item.id + '-tela';
+        const interior = document.createElement('div');
+        const img = new Image();
+        img.src = tela.src;
+        if (tela.largura) img.width = Number(tela.largura);
+        if (tela.altura) img.height = Number(tela.altura);
+        img.alt = tela.alt;
+        img.decoding = 'async';
+        img.addEventListener('click', () => {
+            abrindoDestino = true;
+            try { item.click(); } finally { abrindoDestino = false; }
+        });
+        interior.append(img);
+        caixa.append(interior);
+        item.after(caixa);
+        item.setAttribute('aria-controls', caixa.id);
+        item.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            caixa.setAttribute('data-aberto', '');
+            const topo = item.getBoundingClientRect().top;
+            if (topo < 90 || topo > innerHeight * .6) item.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }));
+        return true;
+    }
+
+    for (const item of catalogo.querySelectorAll('.recurso-item[data-captura], .recurso-item[data-cena-admin]')) {
+        item.addEventListener('click', evento => {
+            if (abrindoDestino || !celular.matches) return;
+            if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+            const aberto = item.getAttribute('aria-expanded') === 'true';
+            if (!aberto && !telaDoItem(item)) return;
+            // Sem o destino de antes: nem a janela da tela (popovertarget) nem o painel ao vivo (apresentacao-admin.js).
+            evento.preventDefault();
+            evento.stopPropagation();
+            if (aberto) fecharExpandido(item);
+            else abrirExpandido(item);
+        });
+    }
+    // Ao voltar para a largura do computador, a tela ao lado reaparece e as abertas na lista fecham.
+    celular.addEventListener('change', () => {
+        if (celular.matches) return;
+        for (const item of catalogo.querySelectorAll('.recurso-item[aria-expanded]')) {
+            item.removeAttribute('aria-expanded');
+            item.parentElement.querySelector('.recurso-expandido')?.remove();
+        }
+    });
 }
 
 // 30/11/2026 (dono, com um vídeo da vitrine acima: "deixa o card com o mesmo visual que está, mais coloca essa função do
