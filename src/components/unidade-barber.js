@@ -146,7 +146,7 @@ export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, av
         if (!vinculado) campos.ownerManager.checked = false;
         campos.manager.value = campos.ownerManager.checked ? 'owner' : '';
         grupo('[data-papel-equipe]').hidden = !vinculado;
-        grupo('[data-equipe-contagem]').textContent = vinculado ? '1 pessoa vinculada' : 'Nenhuma pessoa vinculada';
+        grupo('[data-equipe-contagem]').textContent = vinculado ? 'Na equipe' : 'Fora da equipe';
     }
     // 30/11/2026 (dono: "na primeira foto vamos remover oq que esta no quadrado"): saiu a "Imagem de capa" da unidade. A
     // imagem da tela do cliente agora é a "Logomarca ou vídeo da tela do cliente" (src/components/midia-cliente.js).

@@ -153,6 +153,50 @@
     line-height: 1.4;
 }
 .equipe-configuracao select:focus-visible { outline: 3px solid var(--cfg-foco); outline-offset: 3px; }
+/* A aba Equipe arrumada (02/12/2026; dono: "da uma arrumada nessa parte ... esta muito desorganizado"): dois blocos com
+   cabeçalho e selo, o titular num cartão, um cartão por pessoa com o título e o "Remover" no alto, o horário à parte. */
+.equipe-cabecalho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-width: 0; }
+.equipe-cabecalho h2 { margin: 0; }
+.unidade-painel .equipe-selo {
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--cfg-linha);
+    border-radius: 999px;
+    background: var(--cfg-campo);
+    color: var(--cfg-secundario);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.unidade-painel .equipe-selo:empty { display: none; }
+.unidade-equipe-linha.equipe-titular { gap: 16px; padding: 16px; border: 1px solid var(--cfg-linha); border-radius: 12px; }
+.equipe-titular > .configuracao-opcao { min-height: 0; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; }
+.equipe-titular > .unidade-grade[hidden] { display: none; }
+.equipe-configuracao .equipe-aviso-email { border-left-width: 4px; }
+.equipe-configuracao .profissional { gap: 16px; padding: 16px; border-radius: 12px; }
+.profissional-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -4px 0 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cfg-linha);
+}
+.profissional-titulo { color: var(--cfg-texto); font-size: 16px; font-weight: 700; }
+.configuracao-teste .profissional-remover { min-height: 36px; padding: 4px 0; }
+.equipe-configuracao .profissional-atende { padding-top: 14px; border-top: 1px dashed var(--cfg-linha); }
+.unidade-painel .profissional-subtitulo { margin: 0; color: var(--cfg-texto); font-size: 14px; font-weight: 650; }
+.unidade-painel .equipe-vazia {
+    margin: 0;
+    padding: 18px 16px;
+    border: 1px dashed var(--cfg-contorno);
+    border-radius: 12px;
+    color: var(--cfg-secundario);
+    font-size: 14px;
+    text-align: center;
+}
+.unidade-painel .equipe-vazia[hidden] { display: none; }
 .unidade-mapa iframe { margin-top: 12px; min-height: 220px; }
 .unidade-painel a { color: var(--cfg-foco); text-underline-offset: 3px; }
 .unidade-painel iframe { display: block; width: 100%; min-height: 160px; border: 1px solid var(--cfg-linha); border-radius: 14px; }

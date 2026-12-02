@@ -40,14 +40,16 @@ export function iniciarProfissionais(area, {salvar, produto}) {
     const atendem = () => itens.filter(p => p.cargo === 'profissional').length;
 
     function desenhar(focarNoUltimo = false) {
-        ajudaLimite.textContent = limite > 1
-            ? `Seu plano inclui até ${limite} profissionais que atendem além de você. Recepção e gerência não contam.`
-            : 'Seu plano inclui 1 profissional que atende além de você. Recepção e gerência não contam.';
+        // 02/12: o limite vira um selo curto no cabeçalho; "recepção e gerência não contam" está no texto logo abaixo.
+        ajudaLimite.textContent = limite > 1 ? `Até ${limite} profissionais que atendem` : 'Até 1 profissional que atende';
         lista.replaceChildren(...itens.map((p, i) => {
             const bloco = document.createElement('fieldset');
             bloco.className = 'profissional';
             bloco.dataset.indice = String(i);
-            bloco.innerHTML = `<legend>Pessoa ${i + 1}</legend>
+            // 02/12: o título e o "Remover" no alto do cartão; o horário de quem atende num bloco à parte.
+            bloco.innerHTML = `<legend class="sr-only">Pessoa ${i + 1}</legend>
+                <div class="profissional-topo"><span class="profissional-titulo" aria-hidden="true">Pessoa ${i + 1}</span>
+                    <button type="button" class="configuracao-link profissional-remover" data-remover-pessoa aria-label="Remover pessoa ${i + 1}">Remover</button></div>
                 <div class="unidade-grade">
                     <label class="configuracao-campo"><span>Nome</span>
                         <input data-p="nome" required minlength="2" maxlength="80" autocomplete="off" placeholder="Nome e sobrenome"></label>
@@ -58,6 +60,7 @@ export function iniciarProfissionais(area, {salvar, produto}) {
                         <input data-p="senha" type="password" required minlength="8" maxlength="72" autocomplete="new-password" spellcheck="false" placeholder="Mínimo de 8 caracteres"></label>
                 </div>
                 <div class="profissional-atende" data-p-atende${p.cargo === 'profissional' ? '' : ' hidden'}>
+                    <p class="profissional-subtitulo">Horário de atendimento</p>
                     <label class="configuracao-opcao"><input type="checkbox" data-p="igual"${p.igual ? ' checked' : ''}>
                         <span>Igual ao horário da ${negocio}</span></label>
                     <div class="profissional-horario" data-p-horario${p.igual ? ' hidden' : ''}>
@@ -69,8 +72,7 @@ export function iniciarProfissionais(area, {salvar, produto}) {
                             <label class="configuracao-campo"><span>Termina</span><select data-p="fim">${opcoes(HORAS.map(h => [h, h]), p.fim)}</select></label>
                         </div>
                     </div>
-                </div>
-                <button type="button" class="configuracao-link" data-remover-pessoa>Remover pessoa ${i + 1}</button>`;
+                </div>`;
             bloco.querySelector('[data-p="nome"]').value = p.nome;
             bloco.querySelector('[data-p="email"]').value = p.email;
             bloco.querySelector('[data-p="senha"]').value = p.senha;
