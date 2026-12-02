@@ -61,8 +61,15 @@ function listaDeRecursos(nomeProduto) {
 // book"; depois, "pode fazer o mesmo no barber"): cards brancos e separados, nas cores de cada produto. Primeiro o preço
 // (no anual, o valor do mês com o preço cheio riscado, o total do ano e a economia), depois o botão e, abaixo, os limites e
 // os recursos. A primeira lista é a dos limites (links-planos.js preenche `card.querySelector('ul')`).
+// 02/12/2026 (dono, sobre a análise da compra: "Sim, preparar"): o card tinha um botão só, "Solicitar teste grátis",
+// e quem queria comprar caía no cadastro do teste. Agora são dois: "Assinar agora" leva ao cadastro já na assinatura
+// (`modalidade=assinatura`, com o plano e o período do card; src/components/cadastro-teste.js abre direto nela) e
+// "Testar grátis" continua levando ao teste. links-planos.js põe plano, revisão e período nos dois.
 function modeloPlano(botaoTeste, comCadastro, nomeProduto) {
-    const botao = comCadastro ? botaoTeste.replace('<a ', '<a data-escolher-plano="teste" ') : botaoTeste;
+    const botao = comCadastro
+        ? `<a class="produto-teste plano-assinar" data-escolher-plano="assinatura" href="{{urlComecar}}?modalidade=assinatura"><span>Assinar agora</span> <span aria-hidden="true">→</span></a>
+        <a class="plano-testar" data-escolher-plano="teste" href="{{urlComecar}}">Testar grátis<span data-oferta-prazo></span></a>`
+        : botaoTeste;
     return `<template><article class="plano">
         <p class="plano-selo">Mais vendido</p>
         <h3></h3>
