@@ -15,14 +15,17 @@ const campo = (chave, rotulo, atributos, extras = '') => `<label class="configur
 // src/components/profissionais-configuracao.js; a senha nunca fica no rascunho.
 // 02/12 (dono: "da uma arrumada nessa parte ... esta muito desorganizado"): cabeçalho com o limite do plano, um texto
 // curto, o aviso do e-mail e um cartão por pessoa; sem ninguém, um quadro vazio acima do botão de adicionar.
+// 02/12 (dono: "nao tem necessidade de rolagem pode ficar tudo na tela"): a aba cabe na janela sem rolar no computador.
+// O texto e o aviso viram um só, o quadro vazio fica ao lado do botão e cada pessoa ocupa uma linha de campos.
 function equipeDoTeste() {
     return `<div class="equipe-configuracao" data-profissionais>
         <div class="equipe-cabecalho"><h2>Outras pessoas da equipe</h2><p class="equipe-selo" data-limite-profissionais></p></div>
-        <p class="configuracao-ajuda">Cada pessoa entra com o próprio e-mail e a senha que você definir aqui, sem precisar de código. O cargo define o que ela pode fazer, e você ajusta as permissões depois no painel. Recepção e gerência não contam no limite do plano.</p>
-        <p class="equipe-aviso-email" role="note"><strong>Use o e-mail real de cada pessoa.</strong> É com esse e-mail e a senha que ela entra no sistema. Com um e-mail inventado ou digitado errado, a pessoa fica sem acesso.</p>
+        <p class="equipe-aviso-email" role="note"><strong>Use o e-mail real de cada pessoa:</strong> é com ele e a senha definida aqui que ela entra no sistema, sem código.</p>
         <div class="profissionais-lista" data-lista-profissionais></div>
-        <p class="equipe-vazia" data-equipe-vazia>Só você por enquanto. Se preferir, continue e cadastre a equipe depois, no painel.</p>
-        <button type="button" class="configuracao-adicionar" data-adicionar-pessoa><span aria-hidden="true">+</span> Adicionar pessoa</button>
+        <div class="equipe-rodape">
+            <p class="equipe-vazia" data-equipe-vazia>Só você por enquanto. Se preferir, cadastre a equipe depois, no painel.</p>
+            <button type="button" class="configuracao-adicionar" data-adicionar-pessoa><span aria-hidden="true">+</span> Adicionar pessoa</button>
+        </div>
         <label class="configuracao-opcao" data-confirmar-equipe hidden><input type="checkbox" data-equipe-confirmada>
             <span>Confirmo que os e-mails são das pessoas da minha equipe e autorizo o acesso delas ao sistema.</span></label>
     </div>`;
@@ -90,9 +93,8 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
                 <textarea data-u="notes" rows="3" maxlength="2000" placeholder="Acordos locais e particularidades da operação"></textarea></label>
                 <p class="configuracao-ajuda" data-refazer-notas hidden>Para incluir suas observações, escreva-as novamente.</p></section>`)}
         ${painel('equipe', `<section class="unidade-grupo">
-            <div class="equipe-cabecalho"><h2>Você na equipe</h2><p class="equipe-selo" data-equipe-contagem aria-live="polite"></p></div>
-            <p class="configuracao-ajuda">Como titular, você entra com o seu e-mail e atende na agenda.</p>
             <div class="unidade-equipe-linha equipe-titular">
+                <h2>Você na equipe <span class="sr-only" data-equipe-contagem aria-live="polite"></span></h2>
                 <label class="configuracao-opcao"><input data-u="ownerLinked" type="checkbox" checked><span data-titular-equipe>Titular da conta</span></label>
                 <div class="unidade-grade" data-papel-equipe>
                     ${/* 30/11/2026 (dono: "pode deixar esse gerente local ja fiz sem mudar pra outro"): a função do titular é sempre Gerente local, sem a lista. */ ''}<div class="configuracao-campo"><span>Função na unidade</span>

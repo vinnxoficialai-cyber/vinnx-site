@@ -41,15 +41,16 @@ export function iniciarProfissionais(area, {salvar, produto}) {
 
     function desenhar(focarNoUltimo = false) {
         // 02/12: o limite vira um selo curto no cabeçalho; "recepção e gerência não contam" está no texto logo abaixo.
-        ajudaLimite.textContent = limite > 1 ? `Até ${limite} profissionais que atendem` : 'Até 1 profissional que atende';
+        ajudaLimite.textContent = limite > 1 ? `Até ${limite} profissionais que atendem; recepção e gerência não contam`
+            : 'Até 1 profissional que atende; recepção e gerência não contam';
         lista.replaceChildren(...itens.map((p, i) => {
             const bloco = document.createElement('fieldset');
             bloco.className = 'profissional';
             bloco.dataset.indice = String(i);
-            // 02/12: o título e o "Remover" no alto do cartão; o horário de quem atende num bloco à parte.
+            // 02/12 ("pode ficar tudo na tela"): cartão baixo, com os campos numa linha, o "×" de remover no canto e o
+            // horário de quem atende numa linha curta embaixo.
             bloco.innerHTML = `<legend class="sr-only">Pessoa ${i + 1}</legend>
-                <div class="profissional-topo"><span class="profissional-titulo" aria-hidden="true">Pessoa ${i + 1}</span>
-                    <button type="button" class="configuracao-link profissional-remover" data-remover-pessoa aria-label="Remover pessoa ${i + 1}">Remover</button></div>
+                <button type="button" class="profissional-remover" data-remover-pessoa aria-label="Remover pessoa ${i + 1}" title="Remover pessoa ${i + 1}"><span aria-hidden="true">×</span></button>
                 <div class="unidade-grade">
                     <label class="configuracao-campo"><span>Nome</span>
                         <input data-p="nome" required minlength="2" maxlength="80" autocomplete="off" placeholder="Nome e sobrenome"></label>

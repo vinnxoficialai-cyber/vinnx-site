@@ -173,18 +173,7 @@
 .equipe-titular > .configuracao-opcao { min-height: 0; padding: 0; border: 0; background: none; font-size: 16px; font-weight: 700; }
 .equipe-titular > .unidade-grade[hidden] { display: none; }
 .equipe-configuracao .equipe-aviso-email { border-left-width: 4px; }
-.equipe-configuracao .profissional { gap: 16px; padding: 16px; border-radius: 12px; }
-.profissional-topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: -4px 0 0;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--cfg-linha);
-}
-.profissional-titulo { color: var(--cfg-texto); font-size: 16px; font-weight: 700; }
-.configuracao-teste .profissional-remover { min-height: 36px; padding: 4px 0; }
+.equipe-configuracao .profissional { border-radius: 12px; }
 .equipe-configuracao .profissional-atende { padding-top: 14px; border-top: 1px dashed var(--cfg-linha); }
 .unidade-painel .profissional-subtitulo { margin: 0; color: var(--cfg-texto); font-size: 14px; font-weight: 650; }
 .unidade-painel .equipe-vazia {
@@ -197,6 +186,47 @@
     text-align: center;
 }
 .unidade-painel .equipe-vazia[hidden] { display: none; }
+/* Tudo na tela (02/12/2026; dono: "nao tem necessidade de rolagem pode ficar tudo na tela"): a aba Equipe mais justa,
+   para caber na janela sem rolar no computador, com o titular numa linha e cada pessoa numa linha de campos. */
+#unidade-equipe { gap: 18px; }
+#unidade-equipe .unidade-grupo { gap: 12px; }
+#unidade-equipe .unidade-grupo + .unidade-grupo { padding-top: 16px; }
+.unidade-equipe-linha.equipe-titular { gap: 12px; padding: 12px 16px; }
+.equipe-titular > h2 { margin: 0; }
+.equipe-configuracao .profissional-atende { padding-top: 8px; }
+.equipe-rodape { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.unidade-painel .equipe-rodape .equipe-vazia { flex: 1 1 18rem; padding: 10px 16px; text-align: start; align-content: center; }
+.equipe-rodape .configuracao-adicionar { flex: none; align-self: center; margin: 0; }
+.equipe-configuracao .profissional { position: relative; gap: 10px; padding: 10px 16px; }
+.configuracao-teste .profissional-remover {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--cfg-linha);
+    border-radius: 50%;
+    background: var(--cfg-campo);
+    color: var(--cfg-secundario);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.configuracao-teste .profissional-remover:hover { border-color: var(--cfg-foco); color: var(--cfg-texto); }
+.equipe-configuracao .profissional input:not([type="checkbox"]), .equipe-configuracao .profissional select { min-height: 42px; }
+.equipe-configuracao .profissional-atende { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 12px; }
+.equipe-configuracao .profissional-atende > .configuracao-opcao { padding-block: 6px; }
+.equipe-configuracao .profissional-horario { flex: 1 1 100%; }
+@media (min-width: 900px) {
+    .unidade-equipe-linha.equipe-titular { grid-template-columns: auto minmax(0, 1fr) minmax(0, 2fr); align-items: center; column-gap: 24px; }
+    .equipe-titular .unidade-grade { align-items: center; }
+    .equipe-titular .configuracao-campo { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+    .equipe-configuracao .profissional { padding-right: 52px; }
+    .equipe-configuracao .profissional > .unidade-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .9fr); gap: 12px 16px; }
+}
 .unidade-mapa iframe { margin-top: 12px; min-height: 220px; }
 .unidade-painel a { color: var(--cfg-foco); text-underline-offset: 3px; }
 .unidade-painel iframe { display: block; width: 100%; min-height: 160px; border: 1px solid var(--cfg-linha); border-radius: 14px; }
