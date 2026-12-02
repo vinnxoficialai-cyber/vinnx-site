@@ -118,6 +118,17 @@
 /* A etapa Equipe (01/12/2026): a lista fora das abas da unidade, com os mesmos campos e cartões. */
 .equipe-configuracao { display: grid; align-content: start; gap: 16px; min-width: 0; }
 .equipe-configuracao .configuracao-ajuda { margin: 0; }
+/* O aviso do e-mail real (02/12/2026; dono: "tem que colocar uma mensagem avisando que o email tem que ser real"). */
+.equipe-configuracao .equipe-aviso-email {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--cfg-ativo);
+    border-radius: 10px;
+    background: var(--cfg-campo);
+    color: var(--cfg-texto);
+    font-size: 14px;
+    line-height: 1.45;
+}
 .equipe-configuracao .configuracao-opcao { margin: 0; border-radius: 9px; }
 .equipe-configuracao .configuracao-adicionar { justify-self: start; cursor: pointer; }
 .equipe-configuracao .profissional-atende { display: grid; gap: 12px; }

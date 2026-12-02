@@ -16,6 +16,7 @@ const campo = (chave, rotulo, atributos, extras = '') => `<label class="configur
 function equipeDoTeste() {
     return `<div class="equipe-configuracao" data-profissionais>
         <p class="configuracao-ajuda">Você já entra como titular e atende na agenda. Cadastre aqui quem mais vai usar o sistema, com o e-mail e a senha de cada pessoa. Depois do cadastro, cada uma entra direto com esse e-mail e essa senha, sem precisar de código. O que cada um pode fazer segue o cargo, e você ajusta as permissões depois no painel.</p>
+        <p class="equipe-aviso-email" role="note"><strong>Use o e-mail real de cada pessoa.</strong> É com esse e-mail e a senha que ela entra no sistema. Com um e-mail inventado ou digitado errado, a pessoa fica sem acesso.</p>
         <p class="configuracao-ajuda" data-limite-profissionais></p>
         <div class="profissionais-lista" data-lista-profissionais></div>
         <p class="configuracao-ajuda" data-equipe-vazia>Só você por enquanto. Se preferir, continue e cadastre a equipe depois, no painel.</p>
