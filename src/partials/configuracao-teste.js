@@ -93,12 +93,11 @@ function regrasDeAgendamento() {
 
 // A equipe com login próprio (01/12/2026; dono: "cada funcionário entra no sistema com o próprio login"; senha: "A: e-mail
 // cria a senha"). A lista é desenhada por src/components/profissionais-configuracao.js. Nenhuma senha é digitada aqui.
-function equipeDoTeste(book) {
-    const acesso = book
-        ? 'Depois do cadastro, cada pessoa recebe no e-mail o link para criar a própria senha e entrar com o próprio login.'
-        : 'Depois do cadastro, cada pessoa recebe no e-mail o login e uma senha de acesso, e entra com o próprio login.';
+// 02/12/2026 (dono: "não precisa chegar código nenhum em e-mail"; "Dono digita no cadastro"): o dono define a senha de
+// cada pessoa aqui, e ela entra direto com o e-mail e essa senha.
+function equipeDoTeste() {
     return `<div class="equipe-configuracao" data-profissionais>
-        <p class="configuracao-ajuda">Você já entra como titular e atende na agenda. Cadastre aqui quem mais vai usar o sistema. ${acesso} O que cada um pode fazer segue o cargo, e você ajusta as permissões depois no painel.</p>
+        <p class="configuracao-ajuda">Você já entra como titular e atende na agenda. Cadastre aqui quem mais vai usar o sistema, com o e-mail e a senha de cada pessoa. Depois do cadastro, cada uma entra direto com esse e-mail e essa senha, sem precisar de código. O que cada um pode fazer segue o cargo, e você ajusta as permissões depois no painel.</p>
         <p class="configuracao-ajuda" data-limite-profissionais></p>
         <div class="profissionais-lista" data-lista-profissionais></div>
         <p class="configuracao-ajuda" data-equipe-vazia>Só você por enquanto. Se preferir, continue e cadastre a equipe depois, no painel.</p>
@@ -161,7 +160,7 @@ export function configuracaoTeste(marca) {
                 ${etapa(0, 'Dados do negócio', 'Confira os dados que identificam sua ' + negocio + ' no agendamento. Os campos com * são obrigatórios.', dadosNegocio)}
                 ${etapa(1, etapas[1], 'Marque os itens que sua ' + negocio + ' oferece e ajuste os preços e a duração de cada atendimento.', camposCatalogo(book))}
                 ${etapa(2, 'Horários de atendimento', 'Marque os dias em que sua ' + negocio + ' atende e informe os horários de início e fim.', horariosDaSemana())}
-                ${etapa(3, 'Equipe', 'Cadastre as pessoas que vão usar o sistema da sua ' + negocio + ', cada uma com o próprio login.', equipeDoTeste(book))}
+                ${etapa(3, 'Equipe', 'Cadastre as pessoas que vão usar o sistema da sua ' + negocio + ', cada uma com o próprio login.', equipeDoTeste())}
                 ${etapa(4, 'Regras de agendamento', 'Defina como os horários livres aparecem para seus clientes. Em seguida, confirme sua conta para conectar o WhatsApp.', regrasDeAgendamento())}
                 ${etapa(5, 'WhatsApp', 'Confirme sua conta para abrir o QR Code do WhatsApp da sua ' + negocio + ' nesta etapa.', '<p data-conexao-whatsapp role="status">Preparando a conexão do WhatsApp…</p>')}
                 <p class="configuracao-aviso" data-aviso role="status" aria-live="polite" tabindex="-1"></p>

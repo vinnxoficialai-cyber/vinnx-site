@@ -3,15 +3,26 @@
 // horário de cada um. O titular já entra na agenda pelo cadastro e não ocupa vaga (27/11).
 // 01/12 (dono: "cada funcionário entra no sistema com o próprio login, sem usar o do dono"; senha: "A: e-mail cria a
 // senha"): a etapa Equipe. Cada pessoa tem nome, cargo e o e-mail de acesso; quem atende (Profissional) tem também os dias
-// e o horário. Nenhuma senha é digitada aqui nem fica no rascunho: depois do cadastro, o produto cria a conta de cada um
-// e manda o acesso para o e-mail dela. O limite do plano conta só quem atende; recepção e gerência não ocupam vaga.
+// e o horário. O limite do plano conta só quem atende; recepção e gerência não ocupam vaga.
+// 02/12 (dono: "não precisa chegar código nenhum em e-mail"; "Dono digita no cadastro"): o dono define aqui a senha de
+// cada pessoa. A senha fica só na memória desta página (nunca no rascunho) e vai no envio ao produto, que a lacra na hora;
+// depois do cadastro a pessoa entra direto com o e-mail e essa senha, sem receber código.
 import { erroEmail, erroNomePessoa } from './validacao-cadastro.js';
+
+const bytes = texto => new TextEncoder().encode(texto).length;
+export function erroSenhaDaEquipe(senha) {
+    if (!senha) return 'Defina a senha de acesso desta pessoa. Por segurança, ela não fica guardada no rascunho.';
+    if (senha.length < 8) return 'A senha precisa ter pelo menos 8 caracteres.';
+    if (bytes(senha) > 72) return 'A senha pode ter até 72 caracteres (letras com acento contam em dobro).';
+    if (/[\u0000-\u001f\u007f]/.test(senha)) return 'A senha não pode ter quebra de linha.';
+    return '';
+}
 
 const DIAS = [[1, 'Seg'], [2, 'Ter'], [3, 'Qua'], [4, 'Qui'], [5, 'Sex'], [6, 'Sáb'], [0, 'Dom']];
 const HORAS = Array.from({length: 48}, (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
 const CARGOS = [['profissional', 'Profissional (atende clientes)'], ['recepcao', 'Recepção'], ['gerente', 'Gerente']];
 const MAXIMO = 50;
-const padrao = () => ({nome: '', cargo: 'profissional', email: '', igual: true, dias: [1, 2, 3, 4, 5, 6], inicio: '09:00', fim: '19:00'});
+const padrao = () => ({nome: '', cargo: 'profissional', email: '', senha: '', igual: true, dias: [1, 2, 3, 4, 5, 6], inicio: '09:00', fim: '19:00'});
 const cargoValido = c => CARGOS.some(([v]) => v === c) ? c : 'profissional';
 
 export function iniciarProfissionais(area, {salvar, produto}) {
@@ -41,8 +52,10 @@ export function iniciarProfissionais(area, {salvar, produto}) {
                     <label class="configuracao-campo"><span>Nome</span>
                         <input data-p="nome" required minlength="2" maxlength="80" autocomplete="off" placeholder="Nome e sobrenome"></label>
                     <label class="configuracao-campo"><span>Cargo</span><select data-p="cargo">${opcoes(CARGOS, p.cargo)}</select></label>
-                    <label class="configuracao-campo unidade-inteiro"><span>E-mail de acesso</span>
+                    <label class="configuracao-campo"><span>E-mail de acesso</span>
                         <input data-p="email" type="email" inputmode="email" required maxlength="254" autocomplete="off" spellcheck="false" placeholder="nome@provedor.com"></label>
+                    <label class="configuracao-campo"><span>Senha de acesso</span>
+                        <input data-p="senha" type="password" required minlength="8" maxlength="72" autocomplete="new-password" spellcheck="false" placeholder="Mínimo de 8 caracteres"></label>
                 </div>
                 <div class="profissional-atende" data-p-atende${p.cargo === 'profissional' ? '' : ' hidden'}>
                     <label class="configuracao-opcao"><input type="checkbox" data-p="igual"${p.igual ? ' checked' : ''}>
@@ -60,6 +73,7 @@ export function iniciarProfissionais(area, {salvar, produto}) {
                 <button type="button" class="configuracao-link" data-remover-pessoa>Remover pessoa ${i + 1}</button>`;
             bloco.querySelector('[data-p="nome"]').value = p.nome;
             bloco.querySelector('[data-p="email"]').value = p.email;
+            bloco.querySelector('[data-p="senha"]').value = p.senha;
             return bloco;
         }));
         vazia.hidden = itens.length > 0;
@@ -87,7 +101,7 @@ export function iniciarProfissionais(area, {salvar, produto}) {
     });
     lista.addEventListener('input', ({target}) => {
         const p = itens[Number(target.closest('[data-indice]')?.dataset.indice)];
-        if (p && (target.dataset.p === 'nome' || target.dataset.p === 'email')) { p[target.dataset.p] = target.value; target.setCustomValidity(''); salvar(); }
+        if (p && ['nome', 'email', 'senha'].includes(target.dataset.p)) { p[target.dataset.p] = target.value; target.setCustomValidity(''); salvar(); }
     });
     lista.addEventListener('change', ({target}) => {
         const bloco = target.closest('[data-indice]');
@@ -121,10 +135,12 @@ export function iniciarProfissionais(area, {salvar, produto}) {
         restaurar(salvos) {
             itens = Array.isArray(salvos) ? salvos.slice(0, MAXIMO).map(s => ({...padrao(), ...s,
                 cargo: cargoValido(s?.cargo), nome: typeof s?.nome === 'string' ? s.nome : '', email: typeof s?.email === 'string' ? s.email : '',
+                senha: '',
                 dias: Array.isArray(s?.dias) && s.dias.length ? s.dias.filter(d => Number.isInteger(d) && d >= 0 && d <= 6) : padrao().dias})) : [];
             desenhar();
         },
-        rascunho: () => itens.map(p => ({...p, dias: [...p.dias]})),
+        // O rascunho nunca leva a senha.
+        rascunho: () => itens.map(({senha, ...p}) => ({...p, dias: [...p.dias]})),
         // As regras de cada pessoa, com o erro no próprio campo (reportValidity da etapa mostra o primeiro).
         validar(emailDoTitular = '') {
             const titular = emailDoTitular.trim().toLowerCase();
@@ -142,6 +158,7 @@ export function iniciarProfissionais(area, {salvar, produto}) {
                     || (correio === titular ? 'Use um e-mail diferente do seu: esta pessoa entra com o próprio login.' : '')
                     || (emails.has(correio) ? 'Este e-mail já está em outra pessoa da equipe.' : ''));
                 emails.add(correio);
+                bloco.querySelector('[data-p="senha"]').setCustomValidity(erroSenhaDaEquipe(p.senha));
                 if (p.cargo === 'profissional') profissionais += 1;
                 cargo.setCustomValidity(p.cargo !== 'profissional' || profissionais <= limite ? '' : limite > 1
                     ? `Seu plano inclui até ${limite} profissionais que atendem além de você. Escolha outro cargo ou remova uma pessoa.`
@@ -155,6 +172,7 @@ export function iniciarProfissionais(area, {salvar, produto}) {
                 nome: p.nome.trim(),
                 cargo: p.cargo,
                 email: p.email.trim().toLowerCase(),
+                senha: p.senha,
                 ...(p.cargo === 'profissional' ? {horarios: p.igual ? horariosDoNegocio.map(({dia, inicio, fim}) => ({dia, inicio, fim}))
                     : [...p.dias].sort((a, b) => a - b).map(dia => ({dia, inicio: p.inicio, fim: p.fim}))} : {}),
             }));
