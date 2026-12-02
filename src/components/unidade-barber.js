@@ -30,7 +30,7 @@ function tipoDoDocumento(pais, pessoa, escolhaUS) {
     return 'none';
 }
 
-export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, avisar, aoTrocarAba }) {
+export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, avisar, aoTrocarAba, validarExtra }) {
     const raiz = form.querySelector('[data-unidade-barber]');
     const grupo = seletor => raiz.querySelector(seletor);
     const campos = Object.fromEntries([...raiz.querySelectorAll('[data-u]')].map(el => [el.dataset.u, el]));
@@ -306,6 +306,8 @@ export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, av
             if (regraDe(el)) conferir(el, indicarErro && painel.contains(el));
             else el.setCustomValidity('');
         }
+        // As regras que moram fora desta peça (a equipe, na aba Equipe): depois da limpeza acima, para não serem apagadas.
+        validarExtra?.();
         const erro = [...painel.querySelectorAll('input,select,textarea')].find(el => el.willValidate && !el.validity.valid);
         if (!erro) return true;
         revelar(erro);

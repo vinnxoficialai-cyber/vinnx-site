@@ -9,6 +9,22 @@ const escolhas = (chave, rotulo, itens, extras = '') => `<label class="configura
 const campo = (chave, rotulo, atributos, extras = '') => `<label class="configuracao-campo" ${extras}><span>${rotulo}</span>
     <input data-u="${chave}" ${atributos}></label>`;
 
+// A equipe com login próprio (01/12/2026; dono: "cada funcionário entra no sistema com o próprio login"). Desde 02/12 o
+// dono define aqui a senha de cada pessoa ("Dono digita no cadastro") e a equipe mora nesta aba Equipe do Negócio, sem
+// passo próprio ("deixar todas as informações aonde esta marcado com a seta"). A lista é desenhada por
+// src/components/profissionais-configuracao.js; a senha nunca fica no rascunho.
+function equipeDoTeste() {
+    return `<div class="equipe-configuracao" data-profissionais>
+        <p class="configuracao-ajuda">Você já entra como titular e atende na agenda. Cadastre aqui quem mais vai usar o sistema, com o e-mail e a senha de cada pessoa. Depois do cadastro, cada uma entra direto com esse e-mail e essa senha, sem precisar de código. O que cada um pode fazer segue o cargo, e você ajusta as permissões depois no painel.</p>
+        <p class="configuracao-ajuda" data-limite-profissionais></p>
+        <div class="profissionais-lista" data-lista-profissionais></div>
+        <p class="configuracao-ajuda" data-equipe-vazia>Só você por enquanto. Se preferir, continue e cadastre a equipe depois, no painel.</p>
+        <button type="button" class="configuracao-adicionar" data-adicionar-pessoa>Adicionar pessoa</button>
+        <label class="configuracao-opcao" data-confirmar-equipe hidden><input type="checkbox" data-equipe-confirmada>
+            <span>Confirmo que os e-mails são das pessoas da minha equipe e autorizo o acesso delas ao sistema.</span></label>
+    </div>`;
+}
+
 function painel(chave, conteudo) {
     return `<div class="unidade-painel" role="tabpanel" id="unidade-${chave}" aria-labelledby="aba-unidade-${chave}" ${chave === 'dados' ? '' : 'hidden'}>${conteudo}</div>`;
 }
@@ -71,7 +87,7 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
                 <textarea data-u="notes" rows="3" maxlength="2000" placeholder="Acordos locais e particularidades da operação"></textarea></label>
                 <p class="configuracao-ajuda" data-refazer-notas hidden>Para incluir suas observações, escreva-as novamente.</p></section>`)}
         ${painel('equipe', `<section class="unidade-grupo">
-            <h2>Equipe vinculada</h2><p class="configuracao-ajuda">Defina a função do titular nesta unidade. As outras pessoas da equipe você cadastra na etapa Equipe, ou depois, no painel do ${produto}.</p>
+            <h2>Equipe vinculada</h2><p class="configuracao-ajuda">Defina a função do titular nesta unidade. As outras pessoas da equipe você cadastra logo abaixo, ou depois, no painel do ${produto}.</p>
             <p data-equipe-contagem aria-live="polite"></p>
             <div class="unidade-equipe-linha">
                 <label class="configuracao-opcao"><input data-u="ownerLinked" type="checkbox" checked><span data-titular-equipe>Titular da conta</span></label>
@@ -83,7 +99,7 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
                 </div>
             </div>
         </section>
-        ${/* 01/12/2026: "Outros profissionais que atendem" saiu daqui para a etapa Equipe, com o login de cada um. */ ''}`)}
+        <section class="unidade-grupo"><h2>Outras pessoas da equipe</h2>${equipeDoTeste()}</section>`)}
     </div>`;
 }
 

@@ -194,7 +194,7 @@
    direita. Antes, da segunda etapa em diante o conteúdo encolhia para uma coluna de 44rem no meio, e os botões iam junto.
    E as listas (procedimentos, horários, regras) ocupam a janela toda, como os campos da primeira etapa (dono, 30/11:
    "pode pegar as informações e preencher a tela"). */
-.configuracao-form > [data-etapa]:not([data-etapa="0"]) > :is(.catalogo-configuracao, .configuracao-horarios, .configuracao-regras, .equipe-configuracao) {
+.configuracao-form > [data-etapa]:not([data-etapa="0"]) > :is(.catalogo-configuracao, .configuracao-horarios, .configuracao-regras) {
     width: 100%;
 }
 .catalogo-grupo, .catalogo-campo-linha { min-width: 0; }
@@ -831,14 +831,13 @@
     .configuracao-progresso { padding: 8px 4px; }
     .configuracao-progresso ol {
         display: grid;
-        /* 6 etapas desde a Equipe (01/12/2026), numa linha só. */
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 0;
     }
-    .pagina-book .configuracao-progresso ol { grid-template-columns: 1fr 1.6fr 1fr 1fr .85fr 1.1fr; }
+    .pagina-book .configuracao-progresso ol { grid-template-columns: 1fr 1.45fr 1fr .85fr 1fr; }
     .configuracao-progresso li {
         min-width: 0;
-        font-size: clamp(9px, 2.6vw, 13px);
+        font-size: clamp(10px, 2.9vw, 13px);
         flex-direction: column;
         gap: 3px;
     }
