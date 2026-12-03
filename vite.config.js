@@ -20,7 +20,10 @@ const ENTRAR_NO_BARBER = '/index.html?entrar=1#/';
 // Book (27/11, dono: "faz o mesmo no book"; "agora confere o book igual"): a entrada do SISTEMA da clínica, como no
 // Barber. Sem sessão, "Sistema da clínica · Acesse seu VinnxBook"; com uma clínica, o painel ali mesmo; várias, a lista
 // da conta; sem clínica, "Acesso indisponível" com "Abrir minha empresa".
-const ENTRAR_NO_BOOK = '/system-book.html';
+// 03/12 (dono: "ao clicar em Fazer login, apareça exatamente o layout da primeira foto", a conta "Acesse seu VinnxBook ·
+// Sua conta e suas clínicas"; escolha "Levar à tela da foto"): a raiz do Book. Depois de entrar, a pessoa abre a clínica
+// em "Suas clínicas"; o system-book.html continua sendo a entrada do app dos profissionais.
+const ENTRAR_NO_BOOK = '/';
 const loginProduto = { Barber: 'https://vinnxbarber.com' + ENTRAR_NO_BARBER, Book: 'https://book.vinnxai.com' + ENTRAR_NO_BOOK };
 const midiaPublica = '/midia-vinnx/';
 const secoesInstitucionais = [
