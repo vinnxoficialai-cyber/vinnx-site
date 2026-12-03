@@ -53,6 +53,7 @@ export function cadastroTeste(marca, voltar, destino, entrar) {
             </fieldset>
             <p class="cadastro-resumo" aria-live="polite"></p>
             <button class="cadastro-enviar" type="submit" disabled>Começar teste grátis</button>
+            <p class="cadastro-legal" data-i18n-bloco>Ao continuar, você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a> e declara ter lido a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
             <p class="cadastro-ja-cliente">Já é cliente? <a href="${entrar}">Entrar na sua conta</a></p>
             <noscript>Ative o JavaScript para conferir o plano e continuar o cadastro.</noscript>
             <div class="cadastro-status" role="status" tabindex="-1" hidden></div>

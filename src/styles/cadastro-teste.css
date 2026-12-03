@@ -258,7 +258,13 @@ button.cadastro-enviar:focus-visible,
 .cadastro-resumo,
 .cadastro-enviar,
 .cadastro-ja-cliente,
+.cadastro-legal,
 .cadastro-status { width: min(100%, 740px); margin-inline: auto; }
+
+/* Aviso de Termos e Política junto do botão (política 1.1, 03/12/2026). */
+.cadastro-legal { margin-top: -10px; text-align: center; font-size: 13px; line-height: 1.5; opacity: 0.8; }
+.cadastro-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cadastro-legal a:focus-visible { outline: 2px solid var(--produto-tinta); outline-offset: 3px; border-radius: 4px; }
 
 .cadastro-ja-cliente { margin-top: -8px; text-align: center; font-size: 15px; line-height: 1.5; }
 .cadastro-ja-cliente a {

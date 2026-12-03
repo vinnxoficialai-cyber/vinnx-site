@@ -1,0 +1,358 @@
+/* =============================================
+   Paginas legais (Privacidade, Termos, Exclusao de dados) - layout de documento
+   Pedido do dono, 03/12/2026: "otimizar o layout ... nao gostei do visual dessas paginas".
+   Vale so dentro de .page-legal; pages.css continua servindo as paginas de produto.
+   Base: 1rem = 12px (html font-size 75% em base.css)
+   ============================================= */
+
+/* base.css termina o body com overflow-x:hidden, que transforma o body em caixa de rolagem e desliga o sumario
+   fixo (sticky). Aqui o corte lateral fica com clip, que corta igual sem criar a caixa. O html ja usa clip. */
+body:has(.page-legal) {
+    overflow-x: clip;
+}
+
+.page.page-legal {
+    max-width: 80rem;
+    padding-bottom: var(--space-28, 7rem);
+}
+
+/* Brilho verde discreto atras do cabecalho, sem roubar a leitura. */
+.page-legal::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 34rem;
+    background: radial-gradient(ellipse 45% 40% at 30% 40%, rgba(34, 197, 94, 0.11), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ---- Cabecalho ---- */
+.page-legal .page-hero {
+    max-width: none;
+    padding-bottom: var(--space-10);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border-light);
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    column-gap: 5rem;
+}
+
+.page-legal .page-hero > * {
+    grid-column: 2;
+    max-width: 52rem;
+}
+
+.page-legal .page-kicker {
+    justify-self: start;
+}
+
+.page-legal .page-title {
+    font-size: clamp(3rem, 5.2vw, 4.6rem);
+    letter-spacing: -0.025em;
+}
+
+.page-legal .page-lead {
+    font-size: 1.6rem;
+    color: var(--color-gray-400);
+}
+
+/* Versao e vigencia como selo, nao como rodape perdido. */
+.page-legal .page-meta {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: var(--space-6);
+    padding: 0.55rem 1.2rem;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 1.1rem;
+    color: var(--color-gray-400);
+}
+
+.page-legal .page-meta::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-20);
+}
+
+/* ---- Corpo: sumario + texto ---- */
+.page-legal .page-body {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 0 5rem;
+}
+
+/* O aviso de traducao ocupa a coluna do texto, sem empurrar o sumario. */
+.page-legal .aviso-traducao {
+    grid-column: 2;
+    max-width: 52rem;
+}
+
+.page-legal .page-toc {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    padding: 0;
+    top: calc(var(--nav-anchor-offset) + 1.5rem);
+    max-height: calc(100vh - var(--nav-anchor-offset) - 3rem);
+    scrollbar-width: none;
+}
+
+.page-legal .page-toc::-webkit-scrollbar {
+    display: none;
+}
+
+.page-legal .page-toc h2 {
+    margin-bottom: var(--space-4);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+/* Trilho vertical: o item da secao em leitura acende em verde. */
+.page-legal .page-toc ol {
+    gap: 0;
+    border-left: 1px solid var(--color-border-light);
+}
+
+.page-legal .page-toc a {
+    position: relative;
+    margin-left: -1px;
+    padding: 0.55rem 1rem 0.55rem 1.4rem;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--color-gray-500);
+}
+
+.page-legal .page-toc a:hover,
+.page-legal .page-toc a:focus-visible {
+    background: none;
+    color: var(--color-text);
+}
+
+.page-legal .page-toc a[aria-current="true"] {
+    color: var(--color-text);
+    border-left-color: var(--color-primary);
+    background: linear-gradient(90deg, var(--color-primary-05), transparent 80%);
+}
+
+/* O botao do sumario so aparece no celular (ver sumario-legal.js). */
+.page-legal .page-toc-toggle {
+    display: none;
+}
+
+/* ---- Texto ---- */
+.page-legal .page-prose {
+    grid-column: 2;
+    max-width: 52rem;
+    font-size: 1.42rem;
+    line-height: 1.8;
+}
+
+.page-legal .page-prose > section {
+    padding-top: var(--space-12);
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.page-legal .page-prose > section:first-child {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+}
+
+.page-legal .page-prose h2 {
+    font-size: 2.1rem;
+    margin-bottom: var(--space-5);
+}
+
+.page-legal .page-prose h3 {
+    font-size: 1.55rem;
+    margin-top: var(--space-8);
+}
+
+.page-legal .page-prose ul {
+    gap: var(--space-3);
+}
+
+.page-legal .page-note {
+    border-left: 3px solid var(--color-primary);
+}
+
+/* Barra de leitura, logo abaixo da navbar. */
+.leitura-progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(var(--progresso, 0));
+    transform-origin: left center;
+    background: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary-glow);
+    z-index: 1001;
+    pointer-events: none;
+}
+
+/* ---- Responsivo ---- */
+@media (max-width: 1023px) {
+    .page-legal .page-hero {
+        display: block;
+    }
+
+    .page-legal .page-hero > * {
+        max-width: 52rem;
+    }
+
+    .page-legal .page-meta {
+        display: inline-flex;
+    }
+
+    .page-legal .page-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .page-legal .aviso-traducao,
+    .page-legal .page-prose,
+    .page-legal .page-toc {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Sumario recolhido num cartao fixo no topo da leitura. */
+    .page-legal .page-toc {
+        position: sticky;
+        top: calc(var(--nav-anchor-offset) - 12px);
+        z-index: 20;
+        margin-bottom: var(--space-10);
+        max-height: none;
+        overflow: visible;
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-lg);
+        background: rgba(10, 12, 14, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .page-legal .page-toc h2 {
+        display: none;
+    }
+
+    .page-legal .page-toc-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        width: 100%;
+        min-height: 48px;
+        padding: 0 var(--space-5);
+        background: none;
+        border: 0;
+        color: var(--color-text);
+        font: inherit;
+        font-size: 1.25rem;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .page-legal .page-toc-toggle span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .page-legal .page-toc-toggle::after {
+        content: "";
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid var(--color-primary);
+        border-bottom: 2px solid var(--color-primary);
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.2s;
+    }
+
+    .page-legal .page-toc.is-aberto .page-toc-toggle::after {
+        transform: rotate(-135deg) translateY(-2px);
+    }
+
+    /* A lista abre por cima do texto: o cartao nao cresce e a leitura nao pula. */
+    .page-legal .page-toc ol {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: var(--space-2);
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-lg);
+        background: #0c0e10;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .page-legal .page-toc.is-aberto ol {
+        display: flex;
+    }
+
+    .page-legal .page-toc a {
+        margin-left: 0;
+        padding: 0.8rem 1rem;
+        border-left: 0;
+        border-radius: var(--radius-sm);
+        font-size: 1.25rem;
+    }
+
+    .page-legal .page-toc a[aria-current="true"] {
+        background: var(--color-primary-10);
+    }
+
+    .page-legal .page-prose > section {
+        scroll-margin-top: calc(var(--nav-anchor-offset) + 6rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .page-legal .page-prose {
+        font-size: 1.36rem;
+    }
+
+    .page-legal .page-prose > section {
+        padding-top: var(--space-10);
+        margin-top: var(--space-10);
+    }
+
+    .page-legal .page-prose h2 {
+        font-size: 1.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leitura-progresso {
+        display: none;
+    }
+}
+
+@media print {
+    .page-legal::before,
+    .page-legal .page-toc,
+    .leitura-progresso {
+        display: none;
+    }
+
+    .page-legal .page-hero,
+    .page-legal .page-body {
+        display: block;
+    }
+}
