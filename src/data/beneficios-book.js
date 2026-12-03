@@ -13,6 +13,16 @@ export default [
         itens: ['Nome e ícone da clínica na tela do celular', 'Agendamento online com os horários livres', 'Histórico, planos e perfil do cliente no mesmo app', 'Endereço próprio ou domínio da clínica'],
         telas: [celular('/produtos/book-beneficio-app.webp', 'App do cliente da Clínica Ipê com os procedimentos para agendar.')],
     },
+    // 03/12/2026 (dono: "pode publicar e fazer o mesmo no book", depois da Loja integrada do Barber): o módulo de loja no estilo do
+    // Shopify, ao lado do App próprio. Ainda não existe no Book: o card diz "Em breve", e a tela é uma ilustração no visual do app do
+    // cliente (tools/telas-book/loja-ilustrativa.html), marcada como prévia.
+    {
+        id: 'loja', icone: 'loja', titulo: 'Loja integrada', situacao: 'Em breve',
+        resumo: 'Em breve: venda seus produtos online e gerencie tudo no Book.',
+        texto: 'Um módulo de loja online dentro do Book, no estilo do Shopify: a clínica cadastra os produtos, vende pela internet e cuida de tudo no mesmo painel da agenda e do caixa.',
+        itens: ['Cadastro dos produtos que a clínica vende', 'Vendas online na loja da clínica', 'Produtos, pedidos e vendas gerenciados no próprio Book'],
+        telas: [celular('/produtos/book-beneficio-loja.webp', 'Prévia ilustrativa da loja da Clínica Ipê no app do cliente, com produtos para comprar.')],
+    },
     {
         id: 'feed', icone: 'feed', titulo: 'Feed próprio da clínica', situacao: 'Disponível em parte',
         resumo: 'Novidades, resultados e promoções da clínica dentro do app do cliente.',
