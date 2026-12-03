@@ -15,13 +15,14 @@ export default [
     },
     // 03/12/2026 (dono: "Coloque a Loja Integrada ao lado do App Próprio da Barbearia ... a versão mobile igual aos outros cards";
     // "um módulo de loja integrado ao Barber, semelhante ao Shopify, onde o cliente possa cadastrar e vender produtos e gerenciar
-    // tudo pelo próprio Barber"). O módulo ainda não existe no Barber: o card diz "Em breve" e não tem tela.
+    // tudo pelo próprio Barber"). O módulo ainda não existe no Barber: o card diz "Em breve", e a tela é uma ilustração no visual do app
+    // do cliente (dono: "nao esta aparecendo a imagem"; tools/telas-barber/loja-ilustrativa.html), marcada como prévia.
     {
         id: 'loja', icone: 'loja', titulo: 'Loja integrada', situacao: 'Em breve',
         resumo: 'Em breve: venda seus produtos online e gerencie tudo no Barber.',
         texto: 'Um módulo de loja online dentro do Barber, no estilo do Shopify: a barbearia cadastra os produtos, vende pela internet e cuida de tudo no mesmo painel da agenda e do caixa.',
         itens: ['Cadastro dos produtos que a barbearia vende', 'Vendas online na loja da barbearia', 'Produtos, pedidos e vendas gerenciados no próprio Barber'],
-        telas: [],
+        telas: [celular('/produtos/barber-beneficio-loja.webp', 'Prévia ilustrativa da loja da Barbearia Ipê no app do cliente, com produtos para comprar.')],
     },
     {
         id: 'feed', icone: 'feed', titulo: 'Feed próprio da barbearia',

@@ -862,6 +862,7 @@ export default {
         "Prévia de uma comanda com os dados do cliente, uma NFS-e de corte degradê por R$ 55 e uma NFC-e de balm para barba por R$ 42.": "Pré-visualização de uma comanda com os dados do cliente, uma NFS-e de corte degradé por R$ 55 e uma NFC-e de bálsamo para barba por R$ 42.",
         "Prévia do vídeo da tela do cliente": "Pré-visualização do vídeo do ecrã do cliente",
         "Prévia dos horários exibidos": "Pré-visualização dos horários apresentados",
+        "Prévia ilustrativa da loja da Barbearia Ipê no app do cliente, com produtos para comprar.": "Pré-visualização ilustrativa da loja da Barbearia Ipê na app do cliente, com produtos para comprar.",
         "Procedimentos e produtos no mesmo plano": "Procedimentos e produtos no mesmo plano",
         "processar cobranças, assinaturas e pagamentos, e emitir documentos fiscais;": "processar cobranças, subscrições e pagamentos, e emitir documentos fiscais;",
         "Processar cobranças, assinaturas e transações, e tokenizar meios de pagamento.": "Processar cobranças, subscrições e transações, e tokenizar meios de pagamento.",

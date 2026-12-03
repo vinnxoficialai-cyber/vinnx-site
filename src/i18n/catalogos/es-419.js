@@ -1805,6 +1805,7 @@ export default {
         "Prévia de uma comanda com os dados do cliente, uma NFS-e de corte degradê por R$ 55 e uma NFC-e de balm para barba por R$ 42.": "Vista previa de una comanda con los datos del cliente, una NFS-e de corte degradado por R$ 55 y una NFC-e de bálsamo para barba por R$ 42.",
         "Prévia do vídeo da tela do cliente": "Vista previa del video de la pantalla del cliente",
         "Prévia dos horários exibidos": "Vista previa de los horarios",
+        "Prévia ilustrativa da loja da Barbearia Ipê no app do cliente, com produtos para comprar.": "Vista previa ilustrativa de la tienda de Barbearia Ipê en la app del cliente, con productos para comprar.",
         "Primeira estrutura digital para organizar atendimento, presença e rotina com velocidade.": "Primera estructura digital para organizar atención, presencia y rutina con rapidez.",
         "Privacidade": "Privacidad",
         "Privacidade e": "Privacidad y",

@@ -1810,6 +1810,7 @@ export default {
         "Prévia de uma comanda com os dados do cliente, uma NFS-e de corte degradê por R$ 55 e uma NFC-e de balm para barba por R$ 42.": "Preview of a ticket with the client's details, an NFS-e for a fade haircut at R$ 55 and an NFC-e for beard balm at R$ 42.",
         "Prévia do vídeo da tela do cliente": "Customer screen video preview",
         "Prévia dos horários exibidos": "Preview of displayed times",
+        "Prévia ilustrativa da loja da Barbearia Ipê no app do cliente, com produtos para comprar.": "Illustrative preview of the Barbearia Ipê store in the client app, with products to buy.",
         "Primeira estrutura digital para organizar atendimento, presença e rotina com velocidade.": "A first digital structure to quickly organize customer service, online presence and daily routine.",
         "Privacidade": "Privacy",
         "Privacidade e": "Privacy and",

@@ -288,7 +288,9 @@
     color: var(--bf-titulo);
     font-size: 12px;
 }
-.produto-pagina .beneficios-previa-texto p { margin: 0; color: var(--bf-texto); font-size: 14.5px; line-height: 1.55; }
+/* 03/12/2026: com .produto-beneficios-11, para valer acima de ".produto-barber :is(.produto-beneficios, ...) p" (produtos.css), que
+   pintava o texto do painel na cor dos títulos (quase branco no fundo claro) no site publicado. */
+.produto-pagina .produto-beneficios-11 .beneficios-previa-texto p { margin: 0; color: var(--bf-texto); font-size: 14.5px; line-height: 1.55; }
 .beneficios-previa-texto ul { display: grid; gap: 7px; margin: 14px 0 0; padding: 0; list-style: none; }
 .produto-pagina .beneficios-previa-texto li { position: relative; padding-left: 22px; color: var(--bf-titulo); font-size: 13.5px; line-height: 1.45; }
 .beneficios-previa-texto li::before {

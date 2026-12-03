@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- 03/12/2026 (dono: "nao esta aparecendo a imagem", sobre o card Loja integrada): a loja integrada ainda não existe no Barber,
+     então a tela do benefício é uma ilustração no visual do app do cliente (Feed da Barbearia Ipê: fundo escuro, verde da marca,
+     a barra de baixo). Produtos e preços fictícios. Captura: node tools/telas-barber/capturar.mjs tools/telas-barber/loja-ilustrativa.html
+     =public/produtos/barber-beneficio-loja.webp@390x844 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja da Barbearia Ipê</title>
+<style>
+  :root { --verde: #18c060; --fundo: #0b0b0b; --cartao: #161716; --borda: #262826; --texto: #f4f4f2; --suave: #a9ada8; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--fundo); color: var(--texto); font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+  main { padding: 58px 20px 0; }
+  h1 { text-align: center; font-size: 40px; font-weight: 800; letter-spacing: -.01em; }
+  h1 span { color: var(--verde); }
+  .traco { width: 80px; height: 4px; margin: 14px auto 16px; border-radius: 4px; background: var(--verde); }
+  .sub { text-align: center; font-size: 15.5px; line-height: 1.45; color: #e9ebe8; }
+  .breve { display: table; margin: 12px auto 0; padding: 4px 12px; border: 1px solid #2f6b47; border-radius: 99px; color: #9fe3bb; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .chips { display: flex; gap: 8px; margin: 22px 0 18px; overflow: hidden; }
+  .chip { flex: none; padding: 9px 18px; border: 1px solid var(--borda); border-radius: 99px; background: #1b1c1b; font-size: 14px; font-weight: 700; }
+  .chip.ativo { border-color: var(--verde); background: var(--verde); color: #062312; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .produto { overflow: hidden; border: 1px solid var(--borda); border-radius: 16px; background: var(--cartao); }
+  .foto { display: grid; place-items: center; height: 132px; background: radial-gradient(circle at 50% 38%, #24382b, #121512 72%); }
+  .foto svg { width: 96px; height: 96px; }
+  .info { padding: 10px 12px 12px; }
+  .nome { font-size: 13.5px; font-weight: 700; line-height: 1.3; min-height: 35px; }
+  .linha { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .preco { color: var(--verde); font-size: 15px; font-weight: 800; }
+  .mais { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--verde); color: #062312; font-size: 20px; font-weight: 800; line-height: 1; }
+  .estoque { margin-top: 3px; color: var(--suave); font-size: 11.5px; }
+  .sacola { position: absolute; top: 16px; right: 20px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 99px; background: rgba(62,64,62,.82); color: #fff; }
+  .sacola b { position: absolute; top: -2px; right: -2px; display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 99px; background: var(--verde); color: #062312; font-size: 11.5px; }
+  .foto { height: 120px; }
+  nav { position: absolute; left: 20px; right: 20px; bottom: 12px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px; border-radius: 34px; background: rgba(62,64,62,.82); backdrop-filter: blur(10px); }
+  nav div { display: grid; justify-items: center; gap: 4px; padding: 7px 0 6px; border-radius: 26px; color: #b9bcb8; font-size: 11.5px; }
+  nav div.ativo { background: rgba(255,255,255,.1); color: #fff; font-weight: 700; }
+  nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Minha <span>Loja</span></h1>
+  <div class="traco"></div>
+  <p class="sub">Os produtos da Barbearia Ipê para cuidar do cabelo e da barba em casa.</p>
+  <span class="breve">Prévia · em breve</span>
+  <div class="chips"><span class="chip ativo">Todos</span><span class="chip">Cabelo</span><span class="chip">Barba</span><span class="chip">Kits</span></div>
+  <div class="grade">
+    <div class="produto">
+      <div class="foto"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="82" rx="30" ry="5" fill="#000" opacity=".45"/><rect x="22" y="40" width="56" height="40" rx="8" fill="#1d1f1d" stroke="#3b3e3b"/><rect x="20" y="30" width="60" height="14" rx="5" fill="#18c060"/><rect x="31" y="52" width="38" height="16" rx="3" fill="#e9e3d3"/><path d="M36 60h28" stroke="#1d1f1d" stroke-width="2"/></svg></div>
+      <div class="info"><p class="nome">Pomada modeladora efeito seco</p><p class="estoque">12 em estoque</p><div class="linha"><span class="preco">R$ 49,90</span><span class="mais">+</span></div></div>
+    </div>
+    <div class="produto">
+      <div class="foto"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="20" ry="4" fill="#000" opacity=".45"/><rect x="36" y="38" width="28" height="46" rx="6" fill="#7a4a1f"/><rect x="42" y="26" width="16" height="14" rx="2" fill="#2b2b2b"/><rect x="45" y="14" width="10" height="14" rx="3" fill="#18c060"/><rect x="39" y="52" width="22" height="20" rx="2" fill="#e9e3d3"/></svg></div>
+      <div class="info"><p class="nome">Óleo para barba amadeirado</p><p class="estoque">8 em estoque</p><div class="linha"><span class="preco">R$ 39,90</span><span class="mais">+</span></div></div>
+    </div>
+    <div class="produto">
+      <div class="foto"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="22" ry="4" fill="#000" opacity=".45"/><rect x="33" y="30" width="34" height="56" rx="9" fill="#e9e3d3"/><rect x="41" y="18" width="18" height="14" rx="3" fill="#1d1f1d"/><rect x="33" y="46" width="34" height="18" fill="#18c060"/><path d="M40 55h20" stroke="#062312" stroke-width="2"/></svg></div>
+      <div class="info"><p class="nome">Shampoo para cabelo e barba</p><p class="estoque">15 em estoque</p><div class="linha"><span class="preco">R$ 34,90</span><span class="mais">+</span></div></div>
+    </div>
+    <div class="produto">
+      <div class="foto"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="84" rx="32" ry="5" fill="#000" opacity=".45"/><rect x="16" y="44" width="68" height="38" rx="6" fill="#1d1f1d" stroke="#3b3e3b"/><path d="M16 56h68" stroke="#18c060" stroke-width="5"/><rect x="26" y="26" width="14" height="22" rx="3" fill="#7a4a1f"/><rect x="44" y="22" width="14" height="26" rx="4" fill="#e9e3d3"/><rect x="62" y="30" width="14" height="18" rx="3" fill="#18c060"/></svg></div>
+      <div class="info"><p class="nome">Kit barba completa</p><p class="estoque">5 em estoque</p><div class="linha"><span class="preco">R$ 119,90</span><span class="mais">+</span></div></div>
+    </div>
+  </div>
+</main>
+<div class="sacola" aria-label="Sacola com 2 produtos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>2</b></div>
+<nav>
+  <div><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Agendar</div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/></svg>Histórico</div>
+  <div><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1.5"/></svg>Feed</div>
+  <div class="ativo"><svg viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg>Loja</div>
+  <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Perfil</div>
+</nav>
+</body>
+</html>
