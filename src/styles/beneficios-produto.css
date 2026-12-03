@@ -143,6 +143,9 @@
     border: 6px solid #111;
     border-radius: 26px;
 }
+/* 03/12/2026: o benefício sem tela (a Loja integrada, em breve) ocupa a janela só com o texto. */
+.beneficio-corpo:has(> .beneficio-telas-0) { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
+.beneficio-corpo .beneficio-telas-0, .beneficios-previa .beneficios-previa-telas-0 { display: none; }
 .beneficio-telas-3 .beneficio-tela-celular { max-width: 200px; }
 .beneficio-telas-3 .beneficio-tela-tela { flex-grow: 2; }
 @media (max-width: 860px) {
