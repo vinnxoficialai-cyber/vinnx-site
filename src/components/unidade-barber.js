@@ -2,6 +2,7 @@ import { paises, estados, fusos, maskCpf, maskCnpj, maskEin, isValidCpf, isValid
 import { erroBairro, erroCapacidade, erroCidade, erroCodigoPostal, erroComplemento, erroDataAbertura, erroEmail, erroEstadoTexto,
     erroLogradouro, erroNomeCurto, erroNomeEmpresa, erroNomePessoa, erroNumeroEndereco, erroTelefone } from './validacao-cadastro.js';
 import { irAoErro, marcarErro, mostraErro } from './erros-dos-campos.js';
+import { buscarCep, cepCompleto } from './endereco-pelo-cep.js';
 
 const formatos = {
     cpf: { mascara: maskCpf, valido: isValidCpf },
@@ -141,6 +142,39 @@ export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, av
         esperaDoMapa = setTimeout(mostrarMapa, 800);
     }
 
+    // O CEP preenche o endereço (08/12/2026; dono: "quando colocar o cep da tem que prencher o a rua o estado"). Só no
+    // Brasil, uma consulta por CEP; a resposta que chega depois de a pessoa mudar o CEP ou o país é descartada.
+    const avisoDoCep = grupo('[data-cep-status]');
+    let ultimoCep = '';
+    let consultaDoCep = 0;
+    function avisarCep(texto) {
+        avisoDoCep.textContent = texto;
+        avisoDoCep.hidden = !texto;
+    }
+    async function preencherPeloCep() {
+        const cep = cepCompleto(campos.zip.value); // só é chamado com o país Brasil (o evento input, mais abaixo)
+        if (!cep) { ultimoCep = ''; avisarCep(''); return; }
+        if (cep === ultimoCep) return;
+        ultimoCep = cep;
+        const minha = ++consultaDoCep;
+        avisarCep('Buscando o endereço do CEP…');
+        const achado = await buscarCep(cep);
+        if (minha !== consultaDoCep || cepCompleto(campos.zip.value) !== cep) return; // trocar o país limpa o CEP
+        if (achado === 'nao-encontrado') { avisarCep('CEP não encontrado. Confira o número ou preencha o endereço.'); return; }
+        if (!achado) { ultimoCep = ''; avisarCep(''); return; }
+        if (achado.logradouro) endereco.value = achado.logradouro;
+        if (achado.bairro) campos.district.value = achado.bairro;
+        if (achado.cidade) campos.city.value = achado.cidade;
+        if (achado.uf && [...campos.state.options].some(opcao => opcao.value === achado.uf)) campos.state.value = achado.uf;
+        avisarCep(achado.logradouro ? 'Endereço preenchido pelo CEP. Confira e informe o número.'
+            : 'Cidade e UF preenchidas pelo CEP. Informe a rua e o bairro.');
+        for (const campo of [endereco, campos.district, campos.city, campos.state, campos.zip]) {
+            if (campo.value.trim() || mostraErro(campo)) conferir(campo, true);
+        }
+        atualizarEndereco();
+        salvar();
+    }
+
     function mostrarEquipe() {
         const vinculado = campos.ownerLinked.checked;
         if (!vinculado) campos.ownerManager.checked = false;
@@ -155,6 +189,8 @@ export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, av
             opcoesRegionais();
             campos.zip.value = '';
             campos.district.value = '';
+            ultimoCep = '';
+            avisarCep('');
         }
         if ([campos.identityMode,campos.documentCountry,campos.usType,campos.personType].includes(target)) {
             campos.document.value = '';
@@ -178,6 +214,7 @@ export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, av
         if (target === campos.notes) notasAnteriores.hidden = true;
         if (target === campos.zip && campos.country.value === 'BR') {
             target.value = documentDigits(target.value).slice(0,8).replace(/^(\d{5})(\d+)/,'$1-$2');
+            preencherPeloCep();
         }
         if (mostraErro(target)) conferir(target, true);
         else if (target.willValidate) target.setCustomValidity('');
@@ -222,6 +259,8 @@ export function iniciarUnidadeBarber(form, { salvar, prepararImagem, ocupado, av
         for (const chave of camposDaUnidade) campos[chave].value = salvo[chave] ?? defaults[chave] ?? '';
         if (!porPais.has(campos.country.value)) campos.country.value = 'BR';
         opcoesRegionais(salvo.state,salvo.timezone);
+        ultimoCep = campos.country.value === 'BR' ? cepCompleto(campos.zip.value) : '';
+        avisarCep('');
         const anterior = salvo.legalIdentity || {};
         campos.legalName.value = anterior.name || '';
         campos.legalTradeName.value = anterior.tradeName || '';

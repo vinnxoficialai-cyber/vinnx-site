@@ -35,6 +35,8 @@ function painel(chave, conteudo) {
     return `<div class="unidade-painel" role="tabpanel" id="unidade-${chave}" aria-labelledby="aba-unidade-${chave}" ${chave === 'dados' ? '' : 'hidden'}>${conteudo}</div>`;
 }
 
+// 08/12/2026 (dono: "quando colocar o cep da tem que prencher o a rua o estado"): o CEP vem antes do logradouro e
+// preenche rua, bairro, cidade e UF (src/components/endereco-pelo-cep.js).
 export function unidadeBarber({ nome, endereco, logo, produto }) {
     const guias = abas.map(([chave, rotulo], i) => `<button type="button" role="tab" id="aba-unidade-${chave}" aria-controls="unidade-${chave}"
         aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-aba-unidade="${chave}">${rotulo}</button>`).join('');
@@ -60,6 +62,8 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
         </section>
         <section class="unidade-grupo"><h2>Endereço e contato</h2>
             ${escolhas('country','País da unidade',opcoes(paises.map(pais => [pais.iso, pais.nome])))}
+            ${campo('zip','CEP','maxlength="16" required autocomplete="postal-code"')}
+            <p class="configuracao-ajuda" data-cep-status role="status" hidden></p>
             ${endereco}
             <fieldset class="unidade-grade" data-endereco-detalhes><legend class="sr-only">Detalhes do endereço</legend>
                 ${campo('number','Número','maxlength="20" required')}
@@ -68,7 +72,6 @@ export function unidadeBarber({ nome, endereco, logo, produto }) {
                 ${campo('city','Cidade','maxlength="100" required autocomplete="address-level2"')}
                 <label class="configuracao-campo"><span data-rotulo-estado>UF</span><select data-u="state" autocomplete="address-level1"></select>
                     <input data-u="stateText" maxlength="80" autocomplete="address-level1" hidden disabled></label>
-                ${campo('zip','CEP','maxlength="16" required autocomplete="postal-code"')}
             </fieldset>
             <div class="unidade-grade">
                 ${escolhas('phoneCountry','País do telefone',paisesComDDI)}
