@@ -2,6 +2,8 @@ import { configuracaoTeste } from './configuracao-teste.js';
 
 // 30/11/2026 (dono: "Pode remover esse voltar agora e deixar pra voltar agora quando clicar no barber"): o topo não tem
 // mais o "← Voltar ao ..."; a marca é que volta (na assinatura, aos planos: src/components/cadastro-teste.js).
+// 08/12/2026 (dono: "pode remover o botao assinar agora e deixar só os sete dias gratis"): o formulário não oferece mais
+// "Assinar agora"; a escolha da modalidade fica escondida, sempre no teste.
 export function cadastroTeste(marca, voltar, destino, entrar) {
     const book = marca.nome === 'Book';
     const produto = marca.nome.toLowerCase();
@@ -17,12 +19,9 @@ export function cadastroTeste(marca, voltar, destino, entrar) {
         </header>
         <form class="cadastro-form" method="post" action="${destino}">
             <input type="hidden" name="revisao">
-            <fieldset class="cadastro-modalidade">
+            <fieldset class="cadastro-modalidade" hidden>
                 <legend class="sr-only">Como deseja começar?</legend>
-                <div class="cadastro-periodos">
-                    <label><input type="radio" name="modalidade" value="teste" checked><span>Testar grátis</span></label>
-                    <label><input type="radio" name="modalidade" value="assinatura"><span>Assinar agora</span></label>
-                </div>
+                <input type="radio" name="modalidade" value="teste" checked hidden>
             </fieldset>
             <p class="oferta-status" role="status" data-oferta-status>Carregando…</p>
             <button type="button" class="oferta-repetir" data-oferta-repetir hidden>Tentar novamente</button>

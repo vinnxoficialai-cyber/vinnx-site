@@ -154,7 +154,9 @@ async function carregar() {
     const url = new URL(location.href);
     codigo = url.searchParams.get('plano') || '';
     periodo = url.searchParams.get('periodo') === 'mensal' ? 'mensal' : 'anual';
-    campos.modalidade.value = url.searchParams.get('modalidade') === 'assinatura' ? 'assinatura' : 'teste';
+    // 08/12/2026 (dono: "deixar só os sete dias gratis"): o cadastro é sempre o teste. Um link antigo com
+    // `modalidade=assinatura` abre o teste grátis, com o plano e o período dele.
+    campos.modalidade.checked = true;
     oferta = null;
     modalidades.disabled = dados.disabled = painel.disabled = false;
     tentar.hidden = true;

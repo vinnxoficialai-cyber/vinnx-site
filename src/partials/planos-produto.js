@@ -65,10 +65,12 @@ function listaDeRecursos(nomeProduto) {
 // e quem queria comprar caía no cadastro do teste. Agora são dois: "Assinar agora" leva ao cadastro já na assinatura
 // (`modalidade=assinatura`, com o plano e o período do card; src/components/cadastro-teste.js abre direto nela) e
 // "Testar grátis" continua levando ao teste. links-planos.js põe plano, revisão e período nos dois.
+// 08/12/2026 (dono: "pode remover o botao assinar agora e deixar só os sete dias gratis"; "coloca o teste como
+// obrigatorio, que so cobrar quando o teste dos sete dias vence"; sem cartão no cadastro): o card volta a ter um botão
+// só, o do teste grátis com o plano e o período do card. A cobrança começa quando o teste vence.
 function modeloPlano(botaoTeste, comCadastro, nomeProduto) {
     const botao = comCadastro
-        ? `<a class="produto-teste plano-assinar" data-escolher-plano="assinatura" href="{{urlComecar}}?modalidade=assinatura"><span>Assinar agora</span> <span aria-hidden="true">→</span></a>
-        <a class="plano-testar" data-escolher-plano="teste" href="{{urlComecar}}">Testar grátis<span data-oferta-prazo></span></a>`
+        ? `<a class="produto-teste" data-escolher-plano="teste" href="{{urlComecar}}"><span>Testar grátis<span data-oferta-prazo></span></span> <span aria-hidden="true">→</span></a>`
         : botaoTeste;
     return `<template><article class="plano">
         <p class="plano-selo">Mais vendido</p>
