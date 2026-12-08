@@ -356,32 +356,21 @@
     }
 }
 
+/* Celular e tablet: o mesmo leque do computador (o do meio na frente, os dois
+   inclinados atrás), com os cards no tamanho de desenho do computador e o
+   conjunto reduzido por inteiro para caber na largura da tela. O fan-cards.js
+   calcula a redução (--fan-zoom) a partir de --fan-largura. */
 @media (max-width: 940px) {
     .fan-container {
-        --card-caption-size: 15px;
-        --card-label-size: 16px;
-        justify-content: flex-start;
-        align-items: stretch;
-        gap: 14px;
-        height: auto;
-        margin-top: 28px;
-        padding: 4px 0 14px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        overscroll-behavior-x: contain;
-        scrollbar-color: var(--color-border) transparent;
-        perspective: none;
-    }
-
-    .fan-container .bento-card {
-        position: relative;
-        flex: 0 0 min(335px, 90%);
-        scroll-snap-align: start;
-    }
-
-    .fan-container .bento-card.card-in,
-    .fan-container.scroll-spread .bento-card.card-in {
-        transform: none;
+        --card-width: 285px;
+        --card-height: 340px;
+        /* abre conforme a tela alarga; abaixo de ~680px fica em 150px e o
+           conjunto é reduzido (--fan-zoom) */
+        --fan-offset: clamp(150px, calc(50vw - 200px), 290px);
+        --fan-spread: 14px;
+        --fan-largura: 660;
+        zoom: var(--fan-zoom, 1);
+        margin-top: 20px;
     }
 }
 

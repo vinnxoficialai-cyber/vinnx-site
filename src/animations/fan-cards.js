@@ -8,6 +8,24 @@ export function initFanCards() {
 
     let ticking = false;
 
+    // Celular e tablet: o leque do computador reduzido por inteiro, sem
+    // virar carrossel. --fan-largura (hero.css) é a largura do leque no
+    // tamanho de desenho; a redução é a fração que cabe na tela.
+    const leque = window.matchMedia('(max-width: 940px)');
+    function ajustarZoom() {
+        if (!leque.matches) {
+            fanContainer.style.removeProperty('--fan-zoom');
+            return;
+        }
+        const largura = parseFloat(getComputedStyle(fanContainer).getPropertyValue('--fan-largura')) || 660;
+        const tela = document.documentElement.clientWidth || window.innerWidth;
+        const zoom = Math.min(1, (tela - 16) / largura);
+        fanContainer.style.setProperty('--fan-zoom', zoom.toFixed(4));
+    }
+    ajustarZoom();
+    window.addEventListener('resize', ajustarZoom);
+    leque.addEventListener?.('change', ajustarZoom);
+
     function handleScroll() {
         const sectionRect = cardsSection.getBoundingClientRect();
         const viewportH = window.innerHeight;
