@@ -11,7 +11,9 @@ import { escolherIdioma } from './src/i18n/idiomas.js';
 const PARTIALS_DIR = resolve(__dirname, 'src/partials');
 const contatoVinnx = 'https://wa.me/5537999996681';
 const institucional = 'https://www.vinnxai.com';
-const paginasPublicas = { barber: 'https://vinnxbarber.com/', book: 'https://book.vinnxai.fun/' };
+// A página de vendas do Book fica no site (dono, 10/12: os links "VINNX Book" saem do book.vinnxai.fun, que vai ser
+// desligado). Não é book.vinnxai.com/: lá a raiz é o login do sistema ("Sua conta e clínicas").
+const paginasPublicas = { barber: 'https://vinnxbarber.com/', book: 'https://www.vinnxai.com/book' };
 // "Faça seu login" no menu das páginas de produto: o login de cada produto (Barber: a conta e as barbearias; Book: a conta e as clínicas).
 // Barber (27/11, dono: "Login do Barber, depois painel"; depois, "deve aparecer a tela da primeira foto" e "Abrir o
 // painel ali mesmo"): `?entrar=1` é o pedido de entrar. Sem sessão, a entrada da loja; com uma loja, o painel ali mesmo,
