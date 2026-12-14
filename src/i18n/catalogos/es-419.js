@@ -1756,6 +1756,7 @@ export default {
         "Para retirar um consentimento já dado, consulte a página de": "Para retirar un consentimiento ya otorgado, consulta la página de",
         "Para solicitar o cancelamento,": "Para solicitar la cancelación,",
         "para transferir o dinheiro para a conta bancária cadastrada.": "para transferir el dinero a la cuenta bancaria registrada.",
+        "para transferir o dinheiro para a conta bancária cadastrada. No Barber você também cadastra as contas bancárias da barbearia, com o banco e o saldo de cada uma.": "para transferir el dinero a la cuenta bancaria registrada. En Barber también puedes registrar las cuentas bancarias de la barbería, con el banco y el saldo de cada una.",
         "Paraguai": "Paraguay",
         "Paraguai (+595)": "Paraguay (+595)",
         "Paraguai (Assunção)": "Paraguay (Asunción)",
