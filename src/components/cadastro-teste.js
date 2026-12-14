@@ -1,3 +1,4 @@
+import './sem-clique-direito.js';
 import { buscarOferta, mostrarCondicoes, parcelas, parcelaAnual, preencherLimites, preco } from '../data/planos-produto.js';
 import { iniciarConfiguracaoTeste } from './configuracao-teste.js';
 import { erroCelular, erroEmail, erroNomeEmpresa, erroNomePessoa } from './validacao-cadastro.js';

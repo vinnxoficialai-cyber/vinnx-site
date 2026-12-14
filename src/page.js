@@ -4,6 +4,7 @@
  * que nao existem aqui e trariam three.js e Spline junto.
  */
 
+import './components/sem-clique-direito.js';
 import { initNavbar } from './components/navbar.js';
 import './components/links-planos.js';
 import { initSumarioLegal } from './components/sumario-legal.js';

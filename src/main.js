@@ -2,6 +2,7 @@
  * Main entry point - imports styles and initializes all modules
  */
 
+import './components/sem-clique-direito.js';
 import { initHeroTimeline } from './animations/hero-timeline.js';
 import { initFanCards } from './animations/fan-cards.js';
 import { initScrollReveal } from './animations/scroll-reveal.js';
