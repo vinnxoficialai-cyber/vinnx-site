@@ -1,0 +1,31 @@
+/* Botão flutuante do WhatsApp, no canto inferior direito (dono, 14/12/2026).
+   O seletor de idioma flutuante fica no canto esquerdo; o menu do celular (z-index 45) cobre o botão. */
+.whatsapp-flutuante {
+    position: fixed;
+    inset-block-end: max(20px, env(safe-area-inset-bottom));
+    inset-inline-end: max(20px, env(safe-area-inset-right));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 22%), 0 2px 6px rgb(0 0 0 / 14%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.whatsapp-flutuante svg { width: 30px; height: 30px; fill: currentColor; }
+.whatsapp-flutuante:hover { background: #1EBE5A; transform: translateY(-2px); box-shadow: 0 10px 24px rgb(0 0 0 / 26%), 0 3px 8px rgb(0 0 0 / 16%); }
+.whatsapp-flutuante:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #128C7E; }
+@media (max-width: 600px) {
+    .whatsapp-flutuante {
+        inset-block-end: max(16px, env(safe-area-inset-bottom));
+        inset-inline-end: max(16px, env(safe-area-inset-right));
+        width: 54px;
+        height: 54px;
+    }
+    .whatsapp-flutuante svg { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .whatsapp-flutuante { transition: none; } .whatsapp-flutuante:hover { transform: none; } }
+@media print { .whatsapp-flutuante { display: none; } }
