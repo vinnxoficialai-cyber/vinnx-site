@@ -7,6 +7,7 @@ const categorias = [
     ['servicos', 'Serviços'],
     // 14/12/2026 (dono: "colocar a recorrencia aqui dentro também"; "faz o mesmo no barber"): o produto sem a lista não mostra a aba.
     ['recorrencia', 'Recorrência'],
+    ['comissoes', 'Comissões'],
     ['pdv', 'PDV'],
     ['estoque', 'Controle de estoque'],
     ['financeiro', 'Financeiro'],

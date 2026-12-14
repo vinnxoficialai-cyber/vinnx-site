@@ -76,3 +76,16 @@ A aba Recorrência (14/12/2026) usou o checkout da `main` do Book. Com `edicao=1
 | `book-recorrencia-horario-fixo.webp` | o mesmo plano, `@1440x1000` `~8 Horário fixo~Oferecer neste plano` |
 | `book-recorrencia-venda.webp` | `/assinaturas/assinantes?modal=subscription&edicao=1` `@1440x1000` `~Cuidado mensal do rosto` |
 | `book-recorrencia-assinantes.webp` | `/assinaturas/assinantes` `@1440x900` (cortada) |
+
+## Aba Comissões (14/12/2026)
+
+Telas de `/comissoes` (as séries de regra e de meta vêm de `isolamento.js`). O painel foi cortado a 820 px, o assistente a 610, as metas a 600, o relatório a 1300 e o app da profissional a 1360.
+
+| Arquivo | Pedido |
+|---|---|
+| `book-comissoes-painel.webp` | `/comissoes` `@1440x900` |
+| `book-comissoes-regras.webp` | `/comissoes` `@1440x900` `~Configuração` |
+| `book-comissoes-tipos.webp` | `/comissoes?edicao=1` `@1440x1000` `~Configuração~Nova regra` |
+| `book-comissoes-metas.webp` | `/comissoes` `@1440x900` `~Configuração~Metas` |
+| `book-comissoes-relatorio.webp` | `/comissoes` `@1440x900` `~Relatórios\|2` |
+| `book-comissoes-profissional.webp` | `/profissional` `@390x844` |

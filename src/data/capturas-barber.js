@@ -4,6 +4,43 @@ import capturasFiscais from './capturas-fiscais-barber.js';
 export default {
     ...capturasFinanceiras,
     ...capturasFiscais,
+    // 14/12/2026: a aba Comissões, com telas reais geradas pelas ferramentas de telas (dados fictícios).
+    'barber-comissoes-painel': {
+        titulo: 'Painel de comissões',
+        imagem: '/produtos/barber-comissoes-painel.webp',
+        largura: 1800, altura: 800,
+        alt: 'Painel de comissões da Barbearia Ipê com o total do mês, o valor a pagar, o pago na folha, o custo sobre a receita e a comissão média.',
+    },
+    'barber-comissoes-regras': {
+        titulo: 'Regras de comissão',
+        imagem: '/produtos/barber-comissoes-regras.webp',
+        largura: 1800, altura: 1125,
+        alt: 'Regras de comissão da barbearia: serviços avulsos a 50%, uma regra própria do Caio Monteiro a 55%, produtos a 10% descontando o custo e venda de assinatura a R$ 20.',
+    },
+    'barber-comissoes-tipos': {
+        titulo: 'Tipos de comissão',
+        imagem: '/produtos/barber-comissoes-tipos.webp',
+        largura: 840, altura: 610,
+        alt: 'Assistente de nova comissão com os tipos serviço avulso, venda de produto, venda de assinatura, serviço de assinatura e assinatura por ciclo.',
+    },
+    'barber-comissoes-metas': {
+        titulo: 'Metas e prêmios',
+        imagem: '/produtos/barber-comissoes-metas.webp',
+        largura: 1800, altura: 600,
+        alt: 'Metas dos barbeiros: produção do mês com duas faixas e prêmio de até R$ 300, e vendas do Clube do Corte com prêmio de R$ 80.',
+    },
+    'barber-comissoes-relatorio': {
+        titulo: 'Relatório de comissões',
+        imagem: '/produtos/barber-comissoes-relatorio.webp',
+        largura: 1800, altura: 1090,
+        alt: 'Relatório de comissões com cada lançamento do barbeiro, a origem, o valor, a situação paga ou pendente e o resumo do mês.',
+    },
+    'barber-comissoes-profissional': {
+        titulo: 'Comissão no app do barbeiro',
+        imagem: '/produtos/barber-comissoes-profissional.webp',
+        largura: 780, altura: 1400,
+        alt: 'Painel do barbeiro no celular com os atendimentos do dia, a produção do mês e a comissão prevista com o valor pendente.',
+    },
     // 14/12/2026: a aba Recorrência, com telas reais do Barber geradas por tools/telas-barber (dados fictícios da Barbearia Ipê).
     'barber-recorrencia-agenda': {
         titulo: 'Assinantes na agenda',

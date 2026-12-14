@@ -71,3 +71,16 @@ Checkout da `main` do Barber (`2fce01fc`). Na agenda, `dados.js` marca Daniel Ro
 | `barber-recorrencia-horario-fixo.webp` | o mesmo plano, `@1440x1000` `~8 Horário fixo~Oferecer neste plano` |
 | `barber-recorrencia-venda.webp` | `/assinaturas/assinantes?modal=subscription` `@1440x1000` `~Corte e barba toda semana` |
 | `barber-recorrencia-assinantes.webp` | `/assinaturas/assinantes` `@1440x900` (cortada) |
+
+## Aba Comissões (14/12/2026)
+
+Telas de `/comissoes`. `?edicao=1` libera o botão Nova regra (o `administra` de `dados.js`). O painel foi cortado a 800 px, o assistente a 610, as metas a 600, o relatório a 1090 e o app do barbeiro a 1400.
+
+| Arquivo | Pedido |
+|---|---|
+| `barber-comissoes-painel.webp` | `/comissoes` `@1440x900` |
+| `barber-comissoes-regras.webp` | `/comissoes` `@1440x900` `~Configuração` |
+| `barber-comissoes-tipos.webp` | `/comissoes?edicao=1` `@1440x1000` `~Configuração~Nova regra` |
+| `barber-comissoes-metas.webp` | `/comissoes` `@1440x900` `~Configuração~Metas` |
+| `barber-comissoes-relatorio.webp` | `/comissoes` `@1440x900` `~Relatórios\|2` |
+| `barber-comissoes-profissional.webp` | `/profissional` `@390x844` |

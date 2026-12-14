@@ -90,7 +90,8 @@ const selection={selectedUnitId:unidade.id,effectiveUnitId:unidade.id,selectedUn
 const filter={...selection,filteredServices:services,filteredCalendarEvents:calendarEvents,filteredClients:clients,filteredMembers:profissionais,filteredComandas:comandas,filteredProducts:products,filteredSubscriptions:empty,filteredTransactions:transactions,selectionIsArchived:false};
 const permitida=()=>true;
 // As telas de benefícios (30/11) mostram os botões de quem administra; as fiscais seguem só de consulta, como foram capturadas.
-const administra=()=>/^#\/(assinaturas|painel|profissional)/.test(location.hash);
+// 14/12/2026: ?edicao=1 libera os botões de quem administra em outra tela (o assistente de Nova regra das comissões).
+const administra=()=>/^#\/(assinaturas|painel|profissional)/.test(location.hash)||/[?&]edicao=1/.test(decodeURIComponent(location.hash));
 const permissoes={isAdminOrManager:true,canAccess:permitida,canViewAllData:permitida,canEdit:administra,canDelete:()=>false,canCreate:administra,
   canPerform:()=>true,effectiveMatrix:{}};
 export const useSelectedUnit=()=>selection,useFilteredData=()=>filter,useAppData=()=>app,usePermissions=()=>permissoes;

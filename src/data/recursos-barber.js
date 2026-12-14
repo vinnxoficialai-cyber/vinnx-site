@@ -84,6 +84,45 @@ export default {
             destino: { tipo: 'captura', id: 'barber-recorrencia-assinantes' },
         },
     ],
+    // 14/12/2026 (dono: "vamos adicionar as comissões aqui também"): telas reais do motor de comissão, com dados fictícios.
+    comissoes: [
+        {
+            titulo: 'Painel de comissões',
+            descricao: 'Veja o total do mês, o que falta pagar, o que já saiu na folha e quanto a comissão pesa sobre a receita.',
+            icone: 'grafico',
+            destino: { tipo: 'captura', id: 'barber-comissoes-painel' },
+        },
+        {
+            titulo: 'Regras de comissão',
+            descricao: 'Defina % ou valor fixo por serviço, produto, plano, unidade ou barbeiro. Cada mudança vira uma nova versão.',
+            icone: 'comissao',
+            destino: { tipo: 'captura', id: 'barber-comissoes-regras' },
+        },
+        {
+            titulo: 'Tipos de comissão',
+            descricao: 'Comissione serviços avulsos, venda de produto, venda de plano e os atendimentos cobertos pelo plano.',
+            icone: 'lista',
+            destino: { tipo: 'captura', id: 'barber-comissoes-tipos' },
+        },
+        {
+            titulo: 'Metas e prêmios',
+            descricao: 'Crie metas de produção ou de planos vendidos, com faixas e prêmio em reais para a equipe.',
+            icone: 'check',
+            destino: { tipo: 'captura', id: 'barber-comissoes-metas' },
+        },
+        {
+            titulo: 'Relatório por profissional',
+            descricao: 'Confira cada lançamento com a origem, o valor e se já foi pago, e o demonstrativo de cada barbeiro.',
+            icone: 'documento',
+            destino: { tipo: 'captura', id: 'barber-comissoes-relatorio' },
+        },
+        {
+            titulo: 'Comissão no app do barbeiro',
+            descricao: 'O barbeiro acompanha a comissão prevista, o que está pendente e o que já recebeu no mês.',
+            icone: 'pessoa',
+            destino: { tipo: 'captura', id: 'barber-comissoes-profissional' },
+        },
+    ],
     pdv: [
         {
             titulo: 'Uma só comanda',

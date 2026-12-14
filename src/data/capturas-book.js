@@ -4,6 +4,43 @@ import pdv from './capturas-pdv-book.js';
 export default {
     ...financeiro,
     ...pdv,
+    // 14/12/2026: a aba Comissões, com telas reais geradas pelas ferramentas de telas (dados fictícios).
+    'book-comissoes-painel': {
+        titulo: 'Painel de comissões',
+        imagem: '/produtos/book-comissoes-painel.webp',
+        largura: 1800, altura: 820,
+        alt: 'Painel de comissões da Clínica Ipê com o total do mês, o valor a pagar, o pago na folha, o custo sobre a receita e a comissão média.',
+    },
+    'book-comissoes-regras': {
+        titulo: 'Regras de comissão',
+        imagem: '/produtos/book-comissoes-regras.webp',
+        largura: 1800, altura: 1380,
+        alt: 'Regras de comissão ativas da clínica: procedimentos faciais a 40%, corpo e massagem a 35%, avaliações a R$ 25, cosméticos a 10%, venda de planos e sessões dos planos.',
+    },
+    'book-comissoes-tipos': {
+        titulo: 'Tipos de comissão',
+        imagem: '/produtos/book-comissoes-tipos.webp',
+        largura: 840, altura: 610,
+        alt: 'Assistente de nova comissão com os tipos serviço avulso, venda de produto, venda de assinatura, serviço de assinatura e assinatura por ciclo.',
+    },
+    'book-comissoes-metas': {
+        titulo: 'Metas e prêmios',
+        imagem: '/produtos/book-comissoes-metas.webp',
+        largura: 1800, altura: 600,
+        alt: 'Metas da equipe: produção do mês com duas faixas e prêmio de até R$ 400, e planos vendidos com prêmio de R$ 120.',
+    },
+    'book-comissoes-relatorio': {
+        titulo: 'Relatório de comissões',
+        imagem: '/produtos/book-comissoes-relatorio.webp',
+        largura: 1800, altura: 1300,
+        alt: 'Relatório de comissões com cada lançamento por profissional, a comanda de origem, o valor, a situação paga ou pendente e o resumo do mês.',
+    },
+    'book-comissoes-profissional': {
+        titulo: 'Comissão no app do profissional',
+        imagem: '/produtos/book-comissoes-profissional.webp',
+        largura: 780, altura: 1360,
+        alt: 'Painel da profissional no celular com os atendimentos do dia, a produção do mês e a comissão prevista com o valor pendente.',
+    },
     // 14/12/2026: a aba Recorrência, com telas reais do Book geradas por tools/telas-book (dados fictícios da Clínica Ipê).
     'book-recorrencia-agenda': {
         titulo: 'Assinantes na agenda',

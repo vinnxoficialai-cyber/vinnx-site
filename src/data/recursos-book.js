@@ -88,6 +88,45 @@ export default {
             destino: { tipo: 'captura', id: 'book-recorrencia-assinantes' },
         },
     ],
+    // 14/12/2026 (dono: "vamos adicionar as comissões aqui também"): telas reais do motor de comissão, com dados fictícios.
+    comissoes: [
+        {
+            titulo: 'Painel de comissões',
+            descricao: 'Veja o total do mês, o que falta pagar, o que já saiu na folha e quanto a comissão pesa sobre a receita.',
+            icone: 'grafico',
+            destino: { tipo: 'captura', id: 'book-comissoes-painel' },
+        },
+        {
+            titulo: 'Regras de comissão',
+            descricao: 'Defina % ou valor fixo por procedimento, produto, plano, unidade ou profissional. Cada mudança vira uma nova versão.',
+            icone: 'comissao',
+            destino: { tipo: 'captura', id: 'book-comissoes-regras' },
+        },
+        {
+            titulo: 'Tipos de comissão',
+            descricao: 'Comissione procedimentos avulsos, venda de produto, venda de plano e as sessões cobertas pelo plano.',
+            icone: 'lista',
+            destino: { tipo: 'captura', id: 'book-comissoes-tipos' },
+        },
+        {
+            titulo: 'Metas e prêmios',
+            descricao: 'Crie metas de produção ou de planos vendidos, com faixas e prêmio em reais para a equipe.',
+            icone: 'check',
+            destino: { tipo: 'captura', id: 'book-comissoes-metas' },
+        },
+        {
+            titulo: 'Relatório por profissional',
+            descricao: 'Confira cada lançamento com a origem, o valor e se já foi pago, e o demonstrativo de cada profissional.',
+            icone: 'documento',
+            destino: { tipo: 'captura', id: 'book-comissoes-relatorio' },
+        },
+        {
+            titulo: 'Comissão no app do profissional',
+            descricao: 'O profissional acompanha a comissão prevista, o que está pendente e o que já recebeu no mês.',
+            icone: 'pessoa',
+            destino: { tipo: 'captura', id: 'book-comissoes-profissional' },
+        },
+    ],
     pdv: [
         {
             titulo: 'Uma comanda por atendimento',
