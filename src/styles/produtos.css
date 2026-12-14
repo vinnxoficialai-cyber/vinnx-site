@@ -1403,3 +1403,19 @@
     line-height: 1.55;
 }
 .perguntas-do-produto a { color: var(--demo-link); text-decoration: underline; text-underline-offset: 3px; }
+/* Resposta com os planos em lista (dono, 14/12/2026): o texto, um plano por linha e o link. */
+.perguntas-do-produto .faq-antes-da-lista { padding-bottom: 10px; }
+.perguntas-do-produto .faq-limites {
+    display: grid;
+    gap: 8px;
+    margin: 0 clamp(18px, 2.8vw, 32px);
+    padding: 0 0 0 1.25em;
+    list-style: disc;
+    color: var(--demo-texto-secundario);
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.5;
+}
+.perguntas-do-produto .faq-limites:empty { display: none; }
+.perguntas-do-produto .faq-limites li::marker { color: var(--demo-link); }
+.perguntas-do-produto .faq-limites strong { color: var(--demo-texto); font-weight: 600; }
+.perguntas-do-produto .faq-depois-da-lista { padding-top: 12px; border-top: 0; }

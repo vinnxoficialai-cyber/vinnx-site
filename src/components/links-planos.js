@@ -69,10 +69,20 @@ if (secao) {
             grade.replaceChildren(...oferta.planos.map((plano, i) => criarCard(plano, oferta, i)));
             grade.classList.toggle('planos-quantidade-variavel', oferta.planos.length !== 3);
             mostrarCondicoes(oferta);
-            faq.textContent = oferta.planos.map(plano => {
-                const limites = plano.limites.map(limiteFormatado).join(', ');
-                return limites ? plano.nome + ' — ' + limites + '.' : plano.nome + '.';
-            }).join(' ');
+            // Um plano por linha (dono, 14/12/2026: "Vamos melhorar, dando espaço"). Cada limite fica num texto próprio,
+            // para o tradutor achar "Clínicas: {1}" e os outros padrões.
+            faq.replaceChildren(...oferta.planos.map(plano => {
+                const item = document.createElement('li');
+                const nome = document.createElement('strong');
+                nome.textContent = plano.nome;
+                item.append(nome);
+                plano.limites.forEach((limite, i) => {
+                    const parte = document.createElement('span');
+                    parte.textContent = limiteFormatado(limite);
+                    item.append(i ? ', ' : ' — ', parte);
+                });
+                return item;
+            }));
             const vazio = !oferta.planos.length;
             periodo.hidden = vazio;
             tentar.hidden = !vazio;
