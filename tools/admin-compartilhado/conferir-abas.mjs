@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const origem = process.argv[2] || 'http://127.0.0.1:4381';
 const { chromium } = createRequire(import.meta.url)(process.argv[3] || 'playwright');
 const navegador = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
-const categoriasDe = produto => ['Serviços', ...(produto === 'Book' ? ['Recorrência'] : []), 'PDV', 'Controle de estoque', 'Financeiro',
+const categoriasDe = () => ['Serviços', 'Recorrência', 'PDV', 'Controle de estoque', 'Financeiro',
     'Cadastros', 'Notas fiscais', 'Meios de pagamento'];
 
 async function conferirPainel(aba, catalogo, largura) {

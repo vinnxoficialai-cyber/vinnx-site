@@ -4,6 +4,43 @@ import capturasFiscais from './capturas-fiscais-barber.js';
 export default {
     ...capturasFinanceiras,
     ...capturasFiscais,
+    // 14/12/2026: a aba Recorrência, com telas reais do Barber geradas por tools/telas-barber (dados fictícios da Barbearia Ipê).
+    'barber-recorrencia-agenda': {
+        titulo: 'Assinantes na agenda',
+        imagem: '/produtos/barber-recorrencia-agenda.webp',
+        largura: 1304, altura: 700,
+        alt: 'Agenda da Barbearia Ipê com a coroa de assinante nos cards dos clientes e as marcas de horário fixo e de agendamento que se repete.',
+    },
+    'barber-recorrencia-plano': {
+        titulo: 'Cadastro do plano',
+        imagem: '/produtos/barber-recorrencia-plano.webp',
+        largura: 1440, altura: 1063,
+        alt: 'Edição do plano Corte e Barba: nome, descrição, recorrência mensal e valor de R$ 189,00, com o plano ativo e disponível para venda.',
+    },
+    'barber-recorrencia-produtos': {
+        titulo: 'Produtos do plano',
+        imagem: '/produtos/barber-recorrencia-produtos.webp',
+        largura: 1440, altura: 1063,
+        alt: 'Etapa Produtos do plano com o óleo para barba incluído e a pomada modeladora e a cera matte com 20% de desconto.',
+    },
+    'barber-recorrencia-horario-fixo': {
+        titulo: 'Horário fixo do assinante',
+        imagem: '/produtos/barber-recorrencia-horario-fixo.webp',
+        largura: 1440, altura: 1063,
+        alt: 'Etapa Horário fixo do plano: reserva semanal ou quinzenal, profissional fixo e carência da reserva na inadimplência.',
+    },
+    'barber-recorrencia-venda': {
+        titulo: 'Venda da assinatura',
+        imagem: '/produtos/barber-recorrencia-venda.webp',
+        largura: 1440, altura: 1063,
+        alt: 'Criação de uma assinatura: escolha do cliente e do plano Corte e Barba entre os três planos da barbearia, antes da cobrança.',
+    },
+    'barber-recorrencia-assinantes': {
+        titulo: 'Assinantes',
+        imagem: '/produtos/barber-recorrencia-assinantes.webp',
+        largura: 1800, altura: 1082,
+        alt: 'Lista de assinantes da Barbearia Ipê com o plano, a próxima cobrança e o uso do ciclo de cada cliente.',
+    },
     'barber-catalogo-servicos': {
         titulo: 'Catálogo de serviços',
         imagem: '/produtos/tela-barber-catalogo-servicos.webp',

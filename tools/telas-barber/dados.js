@@ -172,6 +172,10 @@ const personalTasks=[['Repor pomada no balcão',false],['Confirmar horários de 
   id:'tarefa-'+i,title,assigneeId:profissionais[0].id,completed,history:[],createdAt:dia(Math.max(1,hoje.getDate()-i)),unitId:unidade.id}));
 Object.assign(app,{withdrawals:empty,lastRealtimeAt:undefined});
 if(telaDeBeneficio){
+  // 14/12/2026 (dono, sobre a aba Recorrência: "faz o mesmo no barber"): assinantes com horário fixo do plano e com
+  // agendamento que se repete, para o card da agenda mostrar a marca de cada um.
+  const recorrencia={'Daniel Rocha':['fixedSlotId','horario-fixo-daniel'],'Pedro Lima':['recurrenceId','serie-pedro'],'Hugo Moura':['recurrenceId','serie-hugo']};
+  for(const e of calendarEvents){const r=recorrencia[e.client];if(r)e[r[0]]=r[1];}
   Object.assign(app,{personalTasks,subscriptionPlans,subscriptions,commissions});
   Object.assign(filter,{filteredSubscriptions:subscriptions});
 }

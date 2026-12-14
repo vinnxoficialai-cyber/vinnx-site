@@ -58,3 +58,16 @@ node tools/telas-barber/gerar.mjs <pasta temporária>/barber-cliente.html --clie
 | `barber-beneficio-pacotes.webp` | painel | `/assinaturas/planos` `@1600x660` |
 
 O app do profissional e o painel mostram a hora e o dia em que a captura roda (os horários da tarde do Caio são contados a partir da hora atual).
+
+## Aba Recorrência (14/12/2026)
+
+Checkout da `main` do Barber (`2fce01fc`). Na agenda, `dados.js` marca Daniel Rocha com horário fixo e Pedro Lima e Hugo Moura com agendamento que se repete. A agenda foi recortada da página inteira (x 456, y 213, 1304 × 700), e os assinantes foram cortados a 1082 px de altura. O plano é o Corte e Barba, porque o Clube do Corte mostra um aviso de revisão (a barba com desconto sem teto por ciclo).
+
+| Arquivo | Pedido |
+|---|---|
+| `barber-recorrencia-agenda.webp` | `/agenda` (recortada) |
+| `barber-recorrencia-plano.webp` | `/assinaturas/planos?modal=plan&planId=plano-corte-barba` `@1440x1000` `~1 Detalhes` |
+| `barber-recorrencia-produtos.webp` | o mesmo plano, `@1440x1000` `~5 Produtos` |
+| `barber-recorrencia-horario-fixo.webp` | o mesmo plano, `@1440x1000` `~8 Horário fixo~Oferecer neste plano` |
+| `barber-recorrencia-venda.webp` | `/assinaturas/assinantes?modal=subscription` `@1440x1000` `~Corte e barba toda semana` |
+| `barber-recorrencia-assinantes.webp` | `/assinaturas/assinantes` `@1440x900` (cortada) |

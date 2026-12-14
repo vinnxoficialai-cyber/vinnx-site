@@ -185,6 +185,8 @@ const visaoDasAssinaturas = () => {
 };
 Object.assign(conhecidos, {
   getWeatherData: nada, getBillingConfigs: vazio, getSubscriptionNoticeSettings: async () => ({ cancelamento: null, pausa: null }),
+  // 14/12/2026: a venda da assinatura lê os interesses e as cobranças do assinante (listas vazias, sem rede).
+  getSubscriptionInterests: vazio, getSubscriptionBillingEvents: vazio,
   // Leituras de contadores do menu (badges): sem pendência na demonstração.
   postAuthenticatedJson: async () => ({ success: true }),
   // Sem o resumo oficial do servidor, o app do profissional calcula pelo que tem na tela (o caminho que ele já tem).
