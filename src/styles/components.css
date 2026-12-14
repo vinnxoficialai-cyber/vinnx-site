@@ -91,24 +91,24 @@
     text-underline-offset: 5px;
 }
 
-/* "Faça seu login": ao lado do Começar Agora, nas páginas de produto (quem já é cliente). */
+/* Login das páginas de produto (quem já é cliente): desde 14/12/2026 um ícone de pessoa depois do idioma, no mesmo
+   círculo de 44 px do botão de idioma. */
 .navbar-login {
     display: inline-flex;
+    flex: none;
     align-items: center;
-    min-height: 44px;
-    font-size: clamp(12px, 1vw, 14px);
-    font-weight: 650;
-    text-transform: uppercase;
-    white-space: nowrap;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 10%);
     color: inherit;
-    padding-inline-start: clamp(12px, 1.6vw, 26px);
-    border-inline-start: 1px solid var(--color-border);
+    transition: transform .15s ease, background-color .2s ease;
 }
 
-.navbar-login:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
+.navbar-login:hover { background: rgb(255 255 255 / 18%); }
+.navbar-login:active { transform: scale(.95); }
 
 /* Hamburger (mobile) */
 .navbar-hamburger {

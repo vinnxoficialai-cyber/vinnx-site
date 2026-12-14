@@ -57,6 +57,8 @@ const produtosPorPagina = new Map([
 ]);
 const INCLUDE_PATTERN = /^[ \t]*<!--#include\s+([a-z0-9-]+)\s*-->[ \t]*$/gim;
 
+const iconeLogin = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg>';
+
 function montarNavbar(modelo, produto, inicioProduto) {
     const marca = produto?.marca;
     const arquivoMarca = marca ? 'navbar-marca-produto.html' : 'navbar-marca-vinnx.html';
@@ -70,7 +72,9 @@ function montarNavbar(modelo, produto, inicioProduto) {
         .join('\n            ');
     const login = loginProduto[marca?.nome];
     return modelo.replaceAll('{{linksMenu}}', links)
-        .replace('{{loginMenu}}', login ? `<a class="navbar-login" href="${login}">Faça seu login</a>` : '')
+        // 14/12/2026 (dono: "trocar e colocar um login como um emoji, só um bonequinho"): no computador o login é um
+        // ícone de pessoa depois do idioma; o nome fica no aria-label e no title. No menu do celular segue o texto.
+        .replace('{{loginMenu}}', login ? `<a class="navbar-login" href="${login}" aria-label="Faça seu login" title="Faça seu login">${iconeLogin}</a>` : '')
         .replace('{{loginMenuCelular}}', login ? `<a class="navbar-login-celular" href="${login}">Faça seu login</a>` : '')
         .replace('{{marcaMenu}}', marcaMenu)
         // "Começar Agora" só nas páginas com destino próprio (produto: o cadastro do teste; Vinnx Automação: o contato).

@@ -15,7 +15,6 @@
     .navbar-brand { gap: clamp(4px, 1.4vw, 7px); }
     .navbar-name { font-size: clamp(21px, 6.6vw, 28px); }
     .navbar-cta { padding-inline: 0; border-inline-start: none; }
-    .navbar-login { padding-inline-start: clamp(8px, 1.4vw, 12px); }
     /* Na barra estreita ele empurraria o botão do menu para fora; lá ele aparece dentro do menu do celular. */
     @media (max-width: 640px) { .navbar-login { display: none; } }
 
