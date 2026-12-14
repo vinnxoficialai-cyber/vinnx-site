@@ -4,6 +4,49 @@ import pdv from './capturas-pdv-book.js';
 export default {
     ...financeiro,
     ...pdv,
+    // 14/12/2026: a aba Recorrência, com telas reais do Book geradas por tools/telas-book (dados fictícios da Clínica Ipê).
+    'book-recorrencia-agenda': {
+        titulo: 'Assinantes na agenda',
+        imagem: '/produtos/book-recorrencia-agenda.webp',
+        alt: 'Agenda da Clínica Ipê com a coroa de assinante nos cards dos clientes e as marcas de horário fixo e de agendamento que se repete.',
+        largura: 1304,
+        altura: 700,
+    },
+    'book-recorrencia-plano': {
+        titulo: 'Cadastro do plano',
+        imagem: '/produtos/book-recorrencia-plano.webp',
+        alt: 'Edição do plano Pele em dia: nome, descrição, recorrência mensal e valor de R$ 239,00, com o plano ativo e disponível para venda.',
+        largura: 1440,
+        altura: 1063,
+    },
+    'book-recorrencia-produtos': {
+        titulo: 'Produtos do plano',
+        imagem: '/produtos/book-recorrencia-produtos.webp',
+        alt: 'Etapa Produtos do plano com o gel de limpeza facial incluído uma vez por mês e o sérum hidratante com 10% de desconto.',
+        largura: 1440,
+        altura: 1063,
+    },
+    'book-recorrencia-horario-fixo': {
+        titulo: 'Horário fixo do assinante',
+        imagem: '/produtos/book-recorrencia-horario-fixo.webp',
+        alt: 'Etapa Horário fixo do plano: reserva semanal ou quinzenal, profissional fixo e carência da reserva na inadimplência.',
+        largura: 1440,
+        altura: 1063,
+    },
+    'book-recorrencia-venda': {
+        titulo: 'Venda da assinatura',
+        imagem: '/produtos/book-recorrencia-venda.webp',
+        alt: 'Criação de uma assinatura: escolha do cliente e do plano Pele em dia entre os três planos da clínica, antes da cobrança.',
+        largura: 1440,
+        altura: 1063,
+    },
+    'book-recorrencia-assinantes': {
+        titulo: 'Assinantes',
+        imagem: '/produtos/book-recorrencia-assinantes.webp',
+        alt: 'Lista de assinantes da Clínica Ipê com o plano, a próxima cobrança e o uso do ciclo de cada cliente.',
+        largura: 1800,
+        altura: 960,
+    },
     'book-estoque': {
         titulo: 'Estoque da clínica',
         imagem: '/produtos/book-recursos-estoque.webp',

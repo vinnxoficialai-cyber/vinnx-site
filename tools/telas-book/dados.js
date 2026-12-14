@@ -75,6 +75,10 @@ const agoraMin=hoje.getHours()*60+hoje.getMinutes();
     year:hoje.getFullYear(),month:hoje.getMonth(),date:hoje.getDate(),client,clientName:client,clientId:c.id,serviceId:service.id,serviceName:service.name,
     price:service.price,duration:minutos(endTime)-minutos(startTime),barberId:member.id,barberName:member.name,source:'online'});
 });
+// 14/12/2026 (dono: "colocar a recorrencia ... onde aparece no card do cliente na agenda"): assinantes com horário fixo do
+// plano e com agendamento que se repete, para o card mostrar a marca de cada um.
+const recorrencia={'Alice Luz':['fixedSlotId','horario-fixo-alice'],'Cecília Costa':['recurrenceId','serie-cecilia'],'Lara Melo':['recurrenceId','serie-lara']};
+for(const e of calendarEvents){const r=recorrencia[e.client];if(r)e[r[0]]=r[1];}
 for(const e of calendarEvents){
   if(e.year!==hoje.getFullYear()||e.month!==hoje.getMonth()||e.date!==hoje.getDate())continue;
   e.status=minutos(e.endTime)<=agoraMin?'completed':minutos(e.startTime)<=agoraMin?'in_service':'confirmed';
@@ -198,7 +202,9 @@ const app={settings,loading:false,refresh:async()=>({status:'ok'}),services,cale
 const selection={selectedUnitId:unidade.id,effectiveUnitId:unidade.id,selectedUnit:unidade,setSelectedUnitId:noop,units,activeUnits:units,networkActiveUnitCount:1,onlyOperableUnitId:unidade.id,soleUnitId:unidade.id,isFiltering:true};
 const filter={...selection,filteredServices:services,filteredCalendarEvents:calendarEvents,filteredClients:clients,filteredMembers:profissionais,filteredComandas:comandas,filteredProducts:products,filteredSubscriptions:subscriptions,filteredTransactions:transactions,selectionIsArchived:false};
 const permitida=()=>true;
-const permissoes={isAdminOrManager:true,canAccess:permitida,canViewAllData:permitida,canEdit:()=>false,canDelete:()=>false,canCreate:()=>false,
+// Com edicao=1 na rota, as telas mostram os formulários de cadastro (plano, venda da assinatura); nada é gravado.
+const edicao=typeof location!=='undefined'&&/[?&]edicao=1/.test(decodeURIComponent(location.hash));
+const permissoes={isAdminOrManager:true,canAccess:permitida,canViewAllData:permitida,canEdit:()=>edicao,canDelete:()=>false,canCreate:()=>edicao,
   canPerform:()=>true,effectiveMatrix:{}};
 export const useSelectedUnit=()=>selection,useFilteredData=()=>filter,useAppData=()=>app,usePermissions=()=>permissoes;
 const padrao=(_chave,fallback='')=>fallback;

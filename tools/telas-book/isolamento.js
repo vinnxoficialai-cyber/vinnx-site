@@ -31,6 +31,9 @@ const semRede = () => { throw new Error('Sem rede nas telas do Book.'); };
 export const assertBookStagingClient = semRede, bookStagingOrigin = semRede, bookStagingWorkspaceUrl = semRede, bookStagingSystemUrl = semRede,
   bookStagingSupabaseOrigin = () => '', bookStagingSupabaseFetch = semRede, bookStagingPublicSupabaseFetch = semRede;
 export const isSafeBookStagingUrl = () => false;
+// 14/12/2026: nomes que o Book da main passou a importar de client-boundary (sessão do operador), também sem rede.
+export const bookSystemAuthStorage = () => BOOK_STAGING_PERSONAL_STORAGE, usesBookPersonalControlSession = () => false,
+  bookOperatorClinicUrl = semRede, bookOperatorControlUrl = semRede, bookOperatorAccountDestination = () => null;
 export const currentSessionContext = async () => null, currentTenantInfo = async () => ({ slug: 'clinica-ipe', status: 'active', subscription: null }),
   currentTenantSlug = async () => 'clinica-ipe';
 
@@ -228,6 +231,9 @@ const conhecidos = {
     rejected: { documents: [], totalCount: 0, nextCursor: null }, focus: null, unavailable: [] }),
   getFiscalCatalog: async () => catalogo(),
   listFiscalAccountantLinks: vazio,
+  // 14/12/2026: a venda da assinatura lê os interesses e as cobranças do assinante (listas vazias, sem rede).
+  getSubscriptionInterests: vazio, getSubscriptionBillingEvents: vazio,
+  getSubscriptionNoticeSettings: async () => ({ cancelamento: null, pausa: null }),
   previewComandaEmission: async id => {
     const linha = linhasDaFila.find(l => l.id === id) || linhasDaFila[0];
     const grupos = ['nfse', 'nfce'].map(docType => {

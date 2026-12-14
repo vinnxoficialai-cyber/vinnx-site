@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 const origem = process.argv[2] || 'http://127.0.0.1:4381';
 const { chromium } = createRequire(import.meta.url)(process.argv[3] || 'playwright');
 const navegador = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
-const categorias = ['Serviços', 'PDV', 'Controle de estoque', 'Financeiro', 'Cadastros', 'Notas fiscais', 'Meios de pagamento'];
+const categoriasDe = produto => ['Serviços', ...(produto === 'Book' ? ['Recorrência'] : []), 'PDV', 'Controle de estoque', 'Financeiro',
+    'Cadastros', 'Notas fiscais', 'Meios de pagamento'];
 
 async function conferirPainel(aba, catalogo, largura) {
     assert.equal(await aba.getAttribute('aria-selected'), 'true');
@@ -38,7 +39,8 @@ async function conferirPainel(aba, catalogo, largura) {
 
 async function conferirTeclado(abas) {
     await abas.first().focus();
-    for (const [tecla, indice] of [['End', 6], ['ArrowRight', 0], ['ArrowLeft', 6], ['Home', 0], ['ArrowRight', 1]]) {
+    const ultima = await abas.count() - 1;
+    for (const [tecla, indice] of [['End', ultima], ['ArrowRight', 0], ['ArrowLeft', ultima], ['Home', 0], ['ArrowRight', 1]]) {
         await abas.first().page().keyboard.press(tecla);
         const ativa = abas.nth(indice);
         assert.equal(await ativa.getAttribute('aria-selected'), 'true', tecla);
@@ -107,6 +109,7 @@ async function conferir(produto, largura) {
         assert.equal(await catalogo.locator('.recurso-item:not([data-captura]):not([data-cena-admin])').count(), 0, 'Item sem tela');
         if (produto === 'Barber') assert.equal(await catalogo.locator('.recurso-item:not(button[popovertarget][data-captura])').count(), 0);
         assert.equal(await catalogo.locator('.recurso-item[target], .recurso-item[href]:not([href="#ver-produto"])').count(), 0);
+        const categorias = categoriasDe(produto);
         const abas = catalogo.getByRole('tablist').getByRole('tab');
         const conteudos = new Set();
         const destinos = new Set();
@@ -147,7 +150,7 @@ async function conferir(produto, largura) {
         assert.equal(await pagina.locator('#funcionalidades .funcionalidades-grade').count(), 0);
         assert.equal(await pagina.locator('#funcionalidades + #como-funciona').count(), 1);
         assert.deepEqual(erros, []);
-        console.log(produto, largura + ' px — sete categorias, teclado, telas de todos os itens e vitrine conferidos.');
+        console.log(produto, largura + ' px — ' + categoriasDe(produto).length + ' categorias, teclado, telas de todos os itens e vitrine conferidos.');
         return cor;
     } finally {
         await pagina.close();

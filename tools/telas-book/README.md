@@ -65,3 +65,14 @@ Os benefícios do Book (30/11/2026) usaram estes pedidos. Os quatro primeiros s�
 | `book-beneficio-pacotes.webp` | `/assinaturas/planos` `@1600x680!` |
 
 O horário escolhido na tela do app (`~:00`) é o primeiro horário cheio livre de hoje: depois das 18h não há horário no dia e o pedido precisa de outro clique. O painel e o app do profissional acompanham o relógio de quem captura (a tarde de hoje em `dados.js` muda de estado com a hora).
+
+A aba Recorrência (14/12/2026) usou o checkout da `main` do Book. Com `edicao=1` na rota, `dados.js` libera os formulários de cadastro (nada é gravado). A agenda saiu da página inteira e foi recortada (x 456, y 213, 1304 × 700), e a lista de assinantes foi cortada a 960 px de altura:
+
+| Arquivo | Pedido |
+|---|---|
+| `book-recorrencia-agenda.webp` | `/agenda` (recortada) |
+| `book-recorrencia-plano.webp` | `/assinaturas/planos?modal=plan&planId=plano-pele&edicao=1` `@1440x1000` `~1 Detalhes` |
+| `book-recorrencia-produtos.webp` | o mesmo plano, `@1440x1000` `~5 Produtos` |
+| `book-recorrencia-horario-fixo.webp` | o mesmo plano, `@1440x1000` `~8 Horário fixo~Oferecer neste plano` |
+| `book-recorrencia-venda.webp` | `/assinaturas/assinantes?modal=subscription&edicao=1` `@1440x1000` `~Cuidado mensal do rosto` |
+| `book-recorrencia-assinantes.webp` | `/assinaturas/assinantes` `@1440x900` (cortada) |

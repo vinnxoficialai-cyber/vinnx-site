@@ -5,6 +5,8 @@ import capturasBook from '../data/capturas-book.js';
 
 const categorias = [
     ['servicos', 'Serviços'],
+    // 14/12/2026 (dono: "colocar a recorrencia aqui dentro também"): só o Book tem a aba; o produto sem a lista não a mostra.
+    ['recorrencia', 'Recorrência'],
     ['pdv', 'PDV'],
     ['estoque', 'Controle de estoque'],
     ['financeiro', 'Financeiro'],
@@ -68,8 +70,9 @@ function janelaNoPainel(produto, [id, tela]) {
 
 export function catalogoRecursos(produto) {
     const { recursos, capturas } = produtos[produto];
-    const abas = categorias.map(([id, nome]) => `<a id="aba-${id}" href="#recursos-${id}">${nome}</a>`);
-    const paineis = categorias.map(([id, nome]) =>
+    const doProduto = categorias.filter(([id]) => recursos[id]);
+    const abas = doProduto.map(([id, nome]) => `<a id="aba-${id}" href="#recursos-${id}">${nome}</a>`);
+    const paineis = doProduto.map(([id, nome]) =>
         `<div class="recursos-painel" id="recursos-${id}" aria-label="${nome}">
             <div class="recursos-vitrine">
                 <ul class="recursos-lista" role="list">${recursos[id].map((item, i) => itemDaVitrine(item, `abrir-${id}-${i + 1}`)).join('')}</ul>

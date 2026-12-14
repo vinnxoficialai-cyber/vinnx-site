@@ -48,6 +48,46 @@ export default {
             destino: { tipo: 'captura', id: 'book-agendamento-online-ampliado' },
         },
     ],
+    // 14/12/2026 (dono: "colocar a recorrencia aqui dentro também, tire print, onde aparece no card do cliente na agenda e como
+    // cadastra o produto e a duração onde pode vender para o cliente"): os planos de assinatura do Book, nas telas reais.
+    recorrencia: [
+        {
+            titulo: 'Assinante na agenda',
+            descricao: 'O card do cliente na agenda mostra a coroa de assinante e a marca de horário fixo ou de agendamento que se repete.',
+            icone: 'agenda',
+            destino: { tipo: 'captura', id: 'book-recorrencia-agenda' },
+        },
+        {
+            titulo: 'Plano recorrente',
+            descricao: 'Cadastre o plano com nome, valor e recorrência: mensal, trimestral, semestral ou anual.',
+            icone: 'historico',
+            destino: { tipo: 'captura', id: 'book-recorrencia-plano' },
+        },
+        {
+            titulo: 'Procedimentos e produtos do plano',
+            descricao: 'Defina o que o plano inclui, o desconto e quantos usos o cliente tem em cada ciclo.',
+            icone: 'pacote',
+            destino: { tipo: 'captura', id: 'book-recorrencia-produtos' },
+        },
+        {
+            titulo: 'Horário fixo',
+            descricao: 'Reserve para o assinante um dia e um horário que se repetem toda semana ou a cada quinze dias.',
+            icone: 'relogio',
+            destino: { tipo: 'captura', id: 'book-recorrencia-horario-fixo' },
+        },
+        {
+            titulo: 'Venda da assinatura',
+            descricao: 'Na recepção, escolha o cliente e o plano e defina a cobrança no cartão, no Pix ou presencial.',
+            icone: 'pagamento',
+            destino: { tipo: 'captura', id: 'book-recorrencia-venda' },
+        },
+        {
+            titulo: 'Assinantes e cobranças',
+            descricao: 'Acompanhe quem assina cada plano, a próxima cobrança e o uso do ciclo.',
+            icone: 'pessoa',
+            destino: { tipo: 'captura', id: 'book-recorrencia-assinantes' },
+        },
+    ],
     pdv: [
         {
             titulo: 'Uma comanda por atendimento',
